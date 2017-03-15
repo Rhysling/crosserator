@@ -1,0 +1,105 @@
+﻿@import "../aaa-variables.less";
+@import "../aaa-mixins.less";
+
+
+.ap-editor-errors {
+	color: @state-danger-text;
+	background-color: @state-danger-bg;
+	border: 1px solid @state-danger-border;
+	border-radius: 4px;
+	margin-bottom: 8px;
+	padding: 4px 8px;
+}
+
+.ap-plant-overrides() {
+	border: 1px solid darken( @plant-display-background-color, 20%);
+	margin: 0;
+	padding: 10px;
+	width: 100%;
+}
+
+.ap-plant-menu {
+	background-color: @plant-menu-background-color;
+	.ap-plant-overrides();
+
+	input {
+		margin: 0;
+	}
+}
+
+.ap-plant-display {
+	background-color: @plant-display-background-color;
+	.ap-plant-overrides();
+
+
+	.ap-plant-thumbnail {
+		display: inline-block;
+		width: 150px;
+		text-align: center;
+		margin: 0 10px 0 0;
+	}
+
+	.row {
+		border-bottom: 1px solid @gray-dark;
+
+		&:first-of-type, &:last-of-type {
+			border-bottom: 0;
+		}
+	}
+
+	.ap-disp-label {
+		font-weight: bold;
+	}
+
+
+}
+
+.ap-plant-edit {
+	background-color: @plant-edit-background-color;
+	.ap-plant-overrides();
+
+	.row {
+		border-bottom: 1px solid @gray-dark;
+
+		&:last-of-type {
+			border-bottom: 0;
+		}
+	}
+
+	label {
+		font-weight: bold;
+	}
+
+}
+
+.ap-plant-cross-edit {
+	background-color: spin(@plant-edit-background-color, -60);
+	.ap-plant-overrides();
+}
+
+.ap-plant-pollen {
+	background-color: spin(@plant-edit-background-color, -120);
+	.ap-plant-overrides();
+
+	table {
+		margin: 10px;
+
+		thead {
+			border-bottom: 2px solid @gray-dark;
+		}
+
+		th {
+			font-weight: bold;
+			color: @gray-darker;
+			background-color: #f3f3ea;
+			padding: 4px 8px;
+		}
+
+		td {
+			padding: 4px 8px;
+		}
+
+	}
+
+
+}

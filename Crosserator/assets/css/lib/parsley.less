@@ -1,0 +1,35 @@
+﻿@import "../aaa-variables.less";
+
+input,
+select,
+textarea {
+	&.parsley-success {
+		color: @state-success-text; // was #468847;
+		background-color: @state-success-bg;
+		border: 1px solid @state-success-border; // #D6E9C6;
+	}
+
+	&.parsley-error {
+		color: @state-danger-text; // was #B94A48;
+		background-color: @state-danger-bg;
+		border: 1px solid @state-danger-border; // #EED3D7;
+	}
+}
+
+.parsley-errors-list {
+	margin: 2px 0 3px;
+	padding: 0;
+	list-style-type: none;
+	font-size: 0.9em;
+	line-height: 0.9em;
+	opacity: 0;
+	-moz-transition: all .3s ease-in;
+	-o-transition: all .3s ease-in;
+	-webkit-transition: all .3s ease-in;
+	transition: all .3s ease-in;
+
+	&.filled {
+		opacity: 1;
+	}
+}
+

@@ -1,0 +1,47 @@
+﻿@import "../aaa-variables.less";
+@import "../aaa-mixins.less";
+
+*, *:before, *:after {
+	-moz-box-sizing: border-box;
+	-webkit-box-sizing: border-box;
+	box-sizing: border-box;
+}
+
+body {
+	background-color: @body-background-color;
+	color: @text-color;
+}
+
+a {
+	color: @link-color;
+	text-decoration: none;
+
+	&:hover {
+		color: @link-color-hover;
+	text-decoration: underline;
+	}
+}
+
+.ap-container {
+	background-color: @base-background-color;
+	font-size: @font-size-base;
+	font-family: @font-family-sans-serif;
+
+	position: relative;
+	margin: 20px 20px 10px;
+	padding: 20px;
+	max-width: 1350px;
+	box-shadow: 0 1px 12px 0 rgba(0, 0, 0, 0.5);
+}
+
+header {
+	.ap-banner {
+		float: left;
+	}
+
+	.ap-title {
+		float: right;
+		text-align: right;
+	}
+	.clearfix();
+}

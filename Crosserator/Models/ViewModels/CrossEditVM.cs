@@ -1,0 +1,22 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using Crosserator.Models.Core;
+using Crosserator.Services.FiltersAttributes;
+
+namespace Crosserator.Models.ViewModels
+{
+	[TypeScriptModel]
+	public class CrossEditVM
+	{
+		public Cross Cross { get; set; }
+
+		public string SeedPlantName { get; set; }
+
+
+		public List<NameValueItem> CrossPlantSL { get; set; }
+		public List<NameValueItem> CrossYearSL { get; set; }
+		public List<string> Errors { get; set; }
+	}
+}

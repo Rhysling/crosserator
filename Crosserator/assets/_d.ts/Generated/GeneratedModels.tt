@@ -1,0 +1,296 @@
+﻿<#@ template debug="true" hostspecific="true" language="C#" #>
+<#@ assembly name="System.Core" #>
+<#@ assembly name="$(ProjectDir)\lib\t4\Microsoft.Cci.dll" #>
+<#@ assembly name="$(ProjectDir)\lib\t4\FxCopSdk.dll" #>
+<#@ import namespace="System.Linq" #>
+<#@ import namespace="System.Text" #>
+<#@ import namespace="System.Collections.Generic" #>
+<#@ import namespace="Microsoft.FxCop.Sdk" #>
+<#@ output extension=".d.ts" #>
+<#
+		// Settings ***
+		string projectName= "Crosserator";
+
+		// Path to assembly to examine:
+		//string assemblyPath = Host.ResolveAssemblyReference("$(ProjectDir)") + @"\bin\Debug\" + projectName + ".exe";
+		string assemblyPath = Host.ResolveAssemblyReference("$(ProjectDir)") + @"\bin\" + projectName + ".dll";
+
+		string globalExclusions = "repo,Delete,Exists,Fetch,First,FirstOrDefault,Insert,IsNew,Page,Query,Single,SingleOrDefault,SkipTake,Update";
+		bool camelCaseMembers= true;
+		string indentUnit = "\t"; // "    "
+
+		// End Settings ***
+
+
+		var list = BuildList(assemblyPath, globalExclusions);
+
+		string lastNs = "***";
+		string lastModelName = "***";
+		bool isMethodGroup = false;
+		int i, iLen = list.Count;
+
+		for (i = 0; i < iLen; i += 1)
+		{
+				var mi = list[i];
+
+				if (mi.NamespaceName != lastNs)
+				{
+						if (i > 0)
+						{
+								WriteLine("");
+						}
+						WriteLine("// NAMESPACE -- " + mi.NamespaceName + " ********");
+						WriteLine("");
+						lastNs = mi.NamespaceName;
+				}
+
+				if (mi.ModelName != lastModelName)
+				{
+						WriteLine("interface I" + mi.ModelName + " {");
+						lastModelName = mi.ModelName;
+						isMethodGroup = false;
+				}
+
+				if (mi.IsMethod && !isMethodGroup)
+				{
+						WriteLine(indentUnit + "// ***** Methods *****");
+						isMethodGroup = true;
+				}
+
+				string line = indentUnit + (mi.IsExcluded ? "//Excluded- " : "") + (camelCaseMembers ? ToCamelCase(mi.ItemName) : mi.ItemName) +
+						(mi.IsNullable ? "?" : "") + " : " + mi.TsType + ";";
+
+				WriteLine(line);
+
+				if ((i == (iLen - 1)) || (list[i + 1].ModelName != mi.ModelName))
+				{
+						WriteLine("}");
+						WriteLine("");
+				}
+		}
+#>
+<#+ // Class feature block
+
+		private static List<ModelItem> BuildList(string assemblyPath, string globalExclusions)
+		{
+				var list = new List<ModelItem>();
+				char[] delimiters = " ,;|:".ToCharArray();
+
+				AssemblyNode assembly = AssemblyNode.GetAssembly(assemblyPath);
+
+				var contents = assembly.Types;
+
+				var typeScriptModels = contents.Where(a => (a.Attributes != null) && (a.Attributes.Any(b => b.Type.Name.Name.Contains("TypeScriptModel")))).ToList();
+				var tsModelNames = typeScriptModels.Select(a => a.Name.Name).ToArray();
+
+				foreach (var model in typeScriptModels)
+				{
+						string namespaceName = model.Namespace.Name;
+						string modelName = model.Name.Name;
+						string[] excludedMemberNames = globalExclusions.Split(delimiters);
+						string[] optionalMemberNames = new string[0];
+
+						List<NamedArgument> namedArgs = model.Attributes.Where(a => a.Type.Name.Name.Contains("TypeScriptModel")).First().Expressions
+								.Where(a => a is NamedArgument).Select(a => (NamedArgument)a).ToList();
+
+						if ((namedArgs != null) && (namedArgs.Any()))
+						{
+								string emnValue = namedArgs.Where(a => a.Name.Name == "ExcludeMembersByName").Select(a => a.Value.ToString()).FirstOrDefault();
+								if (!String.IsNullOrWhiteSpace(emnValue))
+										excludedMemberNames = excludedMemberNames.Concat(emnValue.Split(delimiters)).ToArray();
+
+								string omnValue = namedArgs.Where(a => a.Name.Name == "OptionalMembersByName").Select(a => a.Value.ToString()).FirstOrDefault();
+								if (!String.IsNullOrWhiteSpace(omnValue))
+										optionalMemberNames = omnValue.Split(delimiters);
+						}
+
+						BuildMembersForModel(ref list, model, namespaceName, modelName, excludedMemberNames, optionalMemberNames, tsModelNames);
+
+				}
+
+				list = list.Distinct().OrderBy(a => a.NamespaceName).ThenBy(a => a.ModelName).ThenBy(a => a.IsMethod).ThenBy(a => a.ItemName).ToList();
+
+				return list;
+		}
+
+
+		private static void BuildMembersForModel(ref List<ModelItem> list, TypeNode model, string namespaceName, string modelName, string[] excludedMemberNames, string[] optionalMemberNames, string[] tsModelNames)
+		{
+			if (model.BaseType.FullName != "System.Object")
+				BuildMembersForModel(ref list, model.BaseType, namespaceName, modelName, excludedMemberNames, optionalMemberNames, tsModelNames);
+
+			var members = model.Members.Where(a => (a.IsPrivate == false) && (a.IsSpecialName == false) && (a.NodeType == NodeType.Property || a.NodeType == NodeType.Method)).ToList();
+
+			foreach (var t in members)
+			{
+				var pn = t as PropertyNode;
+				if (pn != null)
+				{
+					var mi = new ModelItem
+					{
+						NamespaceName = namespaceName,
+						ModelName = modelName,
+						ItemName = pn.Name.Name,
+						IsMethod = false,
+						SysType = pn.Type.FullName,
+						IsNullable = optionalMemberNames.Any(a => a == pn.Name.Name),
+						IsList = pn.Type.FullName.EndsWith("[]") || pn.Type.FullName.Contains("Generic.List"),
+						IsExcluded = excludedMemberNames.Any(a => a == pn.Name.Name)
+					};
+
+					mi.TsType = MakeTsType(pn.Type.FullName, mi.IsList, tsModelNames);
+
+					list.Add(mi);
+				}
+
+				var mn = t as Method;
+				if (mn != null && !mn.ReturnType.FullName.Contains("Void"))
+				{
+					var mi = new ModelItem
+					{
+						NamespaceName = namespaceName,
+						ModelName = modelName,
+						ItemName = mn.Name.Name,
+						IsMethod = true,
+						SysType = mn.ReturnType.FullName,
+						IsNullable = optionalMemberNames.Any(a => a == mn.Name.Name),
+						IsList = mn.ReturnType.FullName.EndsWith("[]") || mn.ReturnType.FullName.Contains("Generic.List"),
+						IsExcluded = excludedMemberNames.Any(a => a == mn.Name.Name)
+					};
+
+					mi.TsType = MakeTsType(mn.ReturnType.FullName, mi.IsList, tsModelNames);
+
+					list.Add(mi);
+				}
+
+			}
+		}
+
+		// Classes ***
+		private class ModelItem
+		{
+				public string NamespaceName { get; set; }
+				public string ModelName { get; set; }
+				public string ItemName { get; set; }
+				public bool IsMethod { get; set; }
+				public string SysType { get; set; }
+				public string TsType { get; set; }
+				public bool IsNullable { get; set; }
+				public bool IsList { get; set; }
+				public bool IsExcluded { get; set; }
+
+#region equality
+
+				public override bool Equals(Object other)
+				{
+					//Check for null and compare run-time types.
+					if ((other == null) || (!(other is ModelItem)))
+						return false;
+
+					ModelItem comp = (ModelItem)other;
+
+					return (this.NamespaceName == comp.NamespaceName) &&
+						(this.ModelName == comp.ModelName) &&
+						(this.ItemName == comp.ItemName) &&
+						(this.IsMethod == comp.IsMethod) &&
+						(this.SysType == comp.SysType) &&
+						(this.TsType == comp.TsType) &&
+						(this.IsNullable == comp.IsNullable) &&
+						(this.IsList == comp.IsList) &&
+						(this.IsExcluded == comp.IsExcluded);
+				}
+
+				public override int GetHashCode()
+				{
+					string val = this.NamespaceName + this.ModelName + this.ItemName + this.SysType + this.TsType;
+					return val.GetHashCode();
+				}
+
+				public bool Equals(ModelItem comp)
+				{
+					if (comp == null)
+						return false;
+
+					return (this.NamespaceName == comp.NamespaceName) &&
+						(this.ModelName == comp.ModelName) &&
+						(this.ItemName == comp.ItemName) &&
+						(this.IsMethod == comp.IsMethod) &&
+						(this.SysType == comp.SysType) &&
+						(this.TsType == comp.TsType) &&
+						(this.IsNullable == comp.IsNullable) &&
+						(this.IsList == comp.IsList) &&
+						(this.IsExcluded == comp.IsExcluded);
+				}
+
+				public static bool operator ==(ModelItem a, ModelItem b)
+				{
+					// If both are null, or both are same instance, return true.
+					if (System.Object.ReferenceEquals(a, b))
+						return true;
+
+					// Have to cast to object, otherwise you recursively call this == operator.
+					object oa = (object)a;
+					object ob = (object)b;
+
+					// If both are null, return true.
+					if ((oa == null) && (ob == null))
+						return true;
+
+					// If one is null, but not both, return false.
+					if ((oa == null) || (ob == null))
+						return false;
+
+					// Return true if the fields match:
+					return a.Equals(b);
+				}
+
+				public static bool operator !=(ModelItem a, ModelItem b)
+				{
+					return !(a == b);
+				}
+
+#endregion
+		}
+
+
+		// Utilities ***
+
+		private static string MakeTsType(string sysType, bool isList, string[] customTypes)
+		{
+				string tsType = "any";
+
+				if (sysType.Contains("System.Bool")) tsType = "boolean";
+
+				else if (sysType.Contains("System.Byte")) tsType = "number";
+				else if (sysType.Contains("System.Decimal")) tsType = "number";
+				else if (sysType.Contains("System.Double")) tsType = "number";
+				else if (sysType.Contains("System.Single")) tsType = "number";
+				else if (sysType.Contains("System.Int")) tsType = "number";
+
+				else if (sysType.Contains("System.Char")) tsType = "string";
+				else if (sysType.Contains("System.String")) tsType = "string";
+				else if (sysType.Contains("System.Guid")) tsType = "string";
+
+				else
+				{
+					string ct = customTypes.FirstOrDefault(a => sysType.EndsWith("." + a) || sysType.EndsWith("." + a + ">") || sysType.EndsWith("." + a + "[]"));
+					if (ct != null)
+						tsType = "I" + ct;
+				}
+
+				if (isList) tsType += "[]";
+
+				return tsType;
+		}
+
+
+		public static string ToCamelCase(string strIn)
+		{
+				// If there are 0 or 1 characters, just return the string.
+				if (strIn == null || strIn.Length < 2)
+						return strIn;
+
+				return strIn.Substring(0, 1).ToLower() + strIn.Substring(1);
+		}
+
+#>

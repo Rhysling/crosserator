@@ -1,0 +1,181 @@
+﻿@import "../aaa-variables.less";
+@import "../aaa-mixins.less";
+
+
+.ap-plantlist-filter {
+	background-color: @filter-background-color;
+	border: 1px solid @gray-dark;
+	> div {
+		margin: 5px;
+	}
+}
+
+.ap-plantlist-wrapper {
+	.clearfix();
+}
+
+.ap-plantlist {
+	border: 1px solid @gray-dark;
+	float: left;
+	overflow-x: hidden;
+	overflow-y: scroll;
+	width: 450px;
+
+	tr.ap-seedplant-row {
+		border-top: 2px solid @gray-darker;
+
+		td {
+			padding: 5px 3px 0 0;
+		}
+		td:first-of-type {
+			padding-left: 3px;
+		}
+
+		img {
+			height: 14px;
+			width: auto;
+		}
+
+		&:first-of-type {
+			border-top: 0;
+		}
+	}
+
+	tr.ap-cross-row {
+		td {
+			padding: 0 3px 0 0;
+		}
+		td:first-of-type {
+			padding-left: 8px;
+		}
+
+		&:last-of-type {
+			border-bottom: 0;
+			margin-bottom: 4px;
+		}
+	}
+
+	table {
+		//border: 1px solid black;
+		//font-size: 10pt;
+		//font-family: Verdana, Arial, Helvetica, sans-serif;
+		background-color: White;
+	}
+
+	.ap-row-edit {
+		background-color:@plant-edit-row-background-color;
+	}
+
+	.ap-row-display {
+		background-color:@plant-display-row-background-color;
+	}
+
+	tr:hover {
+		background-color: @gray-lighter;
+	}
+
+}
+
+.ap-plantlist-aside {
+	overflow-y: scroll;
+	// height: 100%; (set in js)
+}
+
+
+.ap-plantlist-filter-cover {
+	background-color: rgba(0, 0, 0, 0.4);
+	z-index: 1000;
+	position: absolute;
+	top: 0;
+	left: 0;
+	display: none;
+}
+
+.ap-plantlist-cover {
+	background-color: rgba(0, 0, 0, 0.4);
+	z-index: 1000;
+	position: absolute;
+	top: 0;
+	left: 0;
+	display: none;
+}
+
+// JUNK BELOW *****
+
+	//		a {
+	//			color: #0000ff;
+	//			text-decoration : none;
+	//		}
+	//		a:hover {
+	//			color: Red;
+	//			text-decoration: underline
+	//		}
+
+			a img {
+				border-width: 0;
+			}
+
+
+			.pictureFrame {
+				BORDER-TOP: #999999 2px solid;
+				BORDER-LEFT: #999999 2px solid;
+				BORDER-BOTTOM: 2px solid #003333;
+				BORDER-RIGHT: #003333 2px solid;
+				padding-top : 0;
+				padding-bottom : 0;
+			}
+			.titleH1 {
+				font-size : 14pt;
+				font-weight : bold;
+				font-family:Times New Roman, Serif;
+				color : #000404;
+			}
+			.titleH2 {
+				font-size: 11pt;
+				font-weight: bold;
+				color: #004040;
+				background-color: #f3f3ea;
+			}
+			
+			.titleEnd {
+				color : #8B4513;
+			}
+
+			.headerTD {
+				font-family: Verdana, Arial, Helvetica, sans-serif;
+				font-size: 10pt;
+				font-weight: bold;
+				font-style:normal;
+				color: black;
+				background-color: #f3f3ea;
+			}
+			.sideTD {
+			  font-family: Verdana, Arial, Helvetica, sans-serif;
+			  font-size: 10pt;
+				font-weight: bold;
+				font-style:normal;
+				color: black;
+			}
+
+			.headerTDsmall {
+				font-family: Verdana, Arial, Helvetica, sans-serif;
+				font-size: 8pt;
+				font-weight: bold;
+				font-style:normal;
+				color: black;
+				background-color: #f3f3ea;
+			}
+			
+			
+			.footerText {
+				font-family: Trebuchet MS;
+				font-size: 10pt;
+				line-height: 12px;
+				word-spacing: normal;
+				color: #ffffff;
+				background-color: #184588;
+			}
+			
+			.footerText a {
+				color: #ffffff;
+			}

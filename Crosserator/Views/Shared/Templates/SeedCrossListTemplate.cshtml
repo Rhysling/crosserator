@@ -1,0 +1,44 @@
+﻿@* SeedCrossDTO *@
+<script id="tplList" type="text/template">
+	<table>
+		<tbody>
+			{{#seedSummaries:i}}
+			<tr class="ap-seedplant-row{{ (seedItemMode ? ((seedItemMode == "edit") ? " ap-row-edit" : " ap-row-display") : "") }}">
+				<td colspan="3">
+					<a href="#" class="js-plant-detail{{ (plantStatusId != 1)  ? " failed" : "" }}" data-plantid="{{plantId}}" data-setmode="display">{{plantName}}</a>
+					{{#if pictureIdsArray}}
+						{{#pictureIdsArray}}
+						<img src="/PlantPics/Thumbs/thm_{{.}}.jpg" alt="" />
+						{{/pictureIdsArray}}
+					{{/if}}
+				</td>
+				<td class="small">
+					{{#if (pollenCount > 0)}}
+					<a href="#" class="js-aspollen-list" data-plantid="{{plantId}}">Pollen({{pollenCount}})</a>
+					{{/if}}
+				</td>
+				<td><a href="#" class="js-edit-cross" data-plantid="{{plantId}}" data-genusid="{{genusId}}" data-crossid="0">Add&nbsp;Cross</a></td>
+			</tr>
+			{{#crossSummaries:j}}
+			<tr class="ap-cross-row{{ (crossItemMode ? ((crossItemMode == "edit") ? " ap-row-edit" : " ap-row-display") : "") }}">
+				<td class="small {{ isFailed  ? "failed" : "" }}">{{pollenPlantName}}</td>
+				<td class="small">{{crossNumberYear}}-{{crossNumber}}</td>
+				<td class="small">{{crossDateDisp}}</td>
+				<td class="small">{{threadColor}}</td>
+				<td class="small"><a href="#" class="js-edit-cross" data-plantid="{{plantId}}" data-genusid="{{genusId}}" data-crossid="{{crossId}}">Edit Cross</a></td>
+			</tr>
+			{{/crossSummaries}}
+			{{/seedSummaries}}
+			{{^seedSummaries}}
+			<tr class="ap-seedplant-row">
+				<td colspan="5" class="alert"><div style="width: 400px;">Filter returns no plants.</div></td>
+			</tr>
+			{{/seedSummaries}}
+			{{#if isRowLimited}}
+			<tr class="ap-seedplant-row">
+				<td colspan="5" class="alert">Narrow search to see more rows.</td>
+			</tr>
+			{{/if}}
+		</tbody>
+	</table>
+</script>

@@ -1,0 +1,6 @@
+﻿CREATE TABLE [dbo].[Keys] (
+    [KeyId] VARCHAR (50)   NOT NULL,
+    [Value] VARCHAR (4095) NOT NULL,
+    CONSTRAINT [PK_Keys] PRIMARY KEY CLUSTERED ([KeyId] ASC)
+);
+

@@ -1,0 +1,12 @@
+﻿@using Newtonsoft.Json
+@using Crosserator.Models.ViewModels
+@using Crosserator.Services
+
+@{
+	var jsonSerializerSettings = new JsonSerializerSettings { ContractResolver = new Newtonsoft.Json.Serialization.CamelCasePropertyNamesContractResolver() };
+	var json = JsonConvert.SerializeObject(new PlantListFilterVM(), AppSettings.IsProduction ? Formatting.None : Formatting.Indented, jsonSerializerSettings);
+}
+
+<script id="jsonPlantListFilterVM" type="application/json">
+	@Html.Raw(json)
+</script>

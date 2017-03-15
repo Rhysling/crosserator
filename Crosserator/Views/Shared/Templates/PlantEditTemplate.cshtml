@@ -1,0 +1,186 @@
+﻿<div class="ap-plant-edit sk-container{{ (mode != "edit") ? " u-hidden" : "" }}">
+	<form id="frmEditPlant">
+		<h5>Add / Edit Plant</h5>
+		<hr class="u-full-width" />
+		{{#if errors}}
+		<div class="ap-editor-errors">
+			{{#errors}}
+			<div class="ap-error">{{.}}</div>
+			{{/errors}}
+		</div>
+		{{/if}}
+
+		<div class="row">
+			<div class="two columns">
+				<label for="plantName">Plant Name</label>
+			</div>
+			<div class="ten columns">
+				<input class="u-full-width" type="text" placeholder="Plant Name" id="plantName" value="{{plant.plantName}}"
+							 data-parsley-required="true"
+							 data-parsley-required-message="Required"
+							 data-parsley-length="[2, 200]"
+							 data-parsley-length-message="Between 2 and 200 characters"
+							 data-parsley-uniquename="true"
+							 data-parsley-uniquename-message="This plant name is already used"
+							 data-parsley-trigger="focusout" />
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="two columns">
+				<label for="genus">Genus</label>
+			</div>
+			<div class="ten columns">
+				<select value="{{plant.genusId}}" id="genus">
+					{{#genusSL}}
+					<option value="{{value}}">{{name}}</option>
+					{{/genusSL}}
+				</select>
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="two columns">
+				<label for="origin">Origin</label>
+			</div>
+			<div class="ten columns">
+				<input class="u-full-width" type="text" id="origin" value="{{plant.origin}}" />
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="two columns">
+				<label for="photo">Photo</label>
+			</div>
+			<div class="ten columns">
+				<input class="u-full-width" type="text" id="photo" value="{{plant.photo}}" />
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="two columns">
+				<label for="sepals">Sepals</label>
+			</div>
+			<div class="ten columns">
+				<input class="u-full-width" type="text" id="sepals" value="{{plant.sepals}}" />
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="two columns">
+				<label for="reverse">Reverse</label>
+			</div>
+			<div class="ten columns">
+				<input class="u-full-width" type="text" id="reverse" value="{{plant.reverse}}" />
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="two columns">
+				<label for="nectaries">Nectaries</label>
+			</div>
+			<div class="ten columns">
+				<input class="u-full-width" type="text" id="nectaries" value="{{plant.nectaries}}" />
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="two columns">
+				<label for="other">Other</label>
+			</div>
+			<div class="ten columns">
+				<input class="u-full-width" type="text" id="other" value="{{plant.other}}" />
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="two columns">
+				<label for="plantForm">Plant Form</label>
+			</div>
+			<div class="two columns">
+				<select value="{{plant.formId}}" id="plantForm" style="width:100%;">
+					{{#plantFormSL}}
+					<option value="{{value}}">{{name}}</option>
+					{{/plantFormSL}}
+				</select>
+			</div>
+			<div class="eight columns">
+				<input class="u-full-width" type="text" id="formNote" value="{{plant.formNote}}" />
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="two columns">
+				<label for="foliage">Foliage</label>
+			</div>
+			<div class="ten columns">
+				<input class="u-full-width" type="text" id="foliage" value="{{plant.foliage}}" />
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="two columns">
+				<label for="notes">Notes</label>
+			</div>
+			<div class="ten columns">
+				<textarea class="u-full-width" id="notes" value="{{plant.notes}}"></textarea>
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="two columns">
+				<label for="acquiredFrom">Acquired From</label>
+			</div>
+			<div class="ten columns">
+				<input class="u-full-width" type="text" id="acquiredFrom" value="{{plant.acquiredFrom}}" />
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="two columns">
+				<label for="acquiredDateDisp">Acquired Date</label>
+			</div>
+			<div class="ten columns">
+				<input class="u-full-width" type="text" placeholder="mm/dd/yy(yy)" id="acquiredDateDisp" value="{{plant.acquiredDateDisp}}"
+							 data-parsley-required="false"
+							 data-parsley-datetime="true"
+							 data-parsley-datetime-message="Must be a valid date"
+							 data-parsley-trigger="focusout" />
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="two columns">
+				<label for="plantStatus">Status</label>
+			</div>
+			<div class="ten columns">
+				<select value="{{plant.plantStatusId}}" id="plantStatus">
+					{{#plantStatusSL}}
+					<option value="{{value}}">{{name}}</option>
+					{{/plantStatusSL}}
+				</select>
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="two columns">
+				Created<br />
+				Modified
+			</div>
+			<div class="ten columns">
+				{{ plant.createDateDisp }}<br />
+				{{ plant.modifiedDateDisp }}
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="two columns">
+				&nbsp;
+			</div>
+			<div class="ten columns">
+				<button type="submit" class="button-primary js-edit-save">Save</button> - <a href="#" class="js-plant-detail" data-setmode="display">Cancel</a>
+			</div>
+		</div>
+
+	</form>
+</div>

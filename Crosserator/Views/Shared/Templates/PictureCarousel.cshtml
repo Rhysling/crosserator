@@ -1,0 +1,32 @@
+﻿@* Data Shape
+
+	Just pictureIds (for now)
+
+*@
+<div id="picture-carousel-id" class="carousel slide ap-modal-carousel" data-interval="false">
+	<button type="button" class="close js-close" data-dismiss="modal"><span class="fa fa-times fa-2x"></span></button>
+	@* Indicators *@
+	<ol class="carousel-indicators">
+		{{#plant.pictureIds:i}}
+		<li data-target="#picture-carousel-id" data-slide-to="{{i}}" {{ (i == 0) ? ' class="active"' : "" }}></li>
+		{{/plant.pictureIds:i}}
+	</ol>
+
+	@* Wrapper for slides *@
+	<div class="carousel-inner">
+		{{#plant.pictureIdsArray:i}}
+		<div class="item{{ (i == 0) ? " active" : "" }}">
+			<img src="/PlantPics/Pics/{{.}}.jpg" alt="" />
+			<div class="carousel-caption"></div>
+		</div>
+		{{/plant.pictureIdsArray:i}}
+	</div>
+
+	@* Controls *@
+	<a class="left carousel-control" href="#picture-carousel-id" role="button" data-slide="prev">
+		<span class="fa fa-chevron-left fa-2x"></span>
+	</a>
+	<a class="right carousel-control" href="#picture-carousel-id" role="button" data-slide="next">
+		<span class="fa fa-chevron-right fa-2x"></span>
+	</a>
+</div>

@@ -1,0 +1,24 @@
+﻿<div class="ap-plant-pollen sk-container{{ (mode != "pollen") ? " u-hidden" : "" }}">
+	<table>
+		<thead>
+			<tr>
+				<th>With Seed Plant</th>
+				<th>CrossNumber</th>
+				<th>CrossDate</th>
+				<th>Thread</th>
+				<th></th>
+			</tr>
+		</thead>
+		<tbody>
+			{{#crossListForPollen:i}}
+			<tr>
+				<td class="{{ isFailed  ? "failed" : "" }}">{{seedPlantName}}</td>
+				<td>{{crossNumberYear}}-{{crossNumber}}</td>
+				<td>{{crossDateDisp}}</td>
+				<td>{{threadColor}}</td>
+				<td><a href="#" class="js-edit-cross" data-plantid="{{seedPlantId}}" data-genusid="{{plant.genusId}}" data-crossid="{{crossId}}">Edit Cross</a></td>
+			</tr>
+			{{/crossListForPollen}}
+		</tbody>
+	</table>
+</div>

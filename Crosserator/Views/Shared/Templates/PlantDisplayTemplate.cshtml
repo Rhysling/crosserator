@@ -1,0 +1,145 @@
+﻿<div class="ap-plant-display sk-container{{ (mode != "display") ? " u-hidden" : "" }}">
+
+	<div class="row">
+		<div class="twelve columns">
+			&nbsp;
+		</div>
+	</div>
+
+	<div class="row" style="margin-bottom:20px;">
+		<div class="twelve columns">
+			{{#plant.pictureIdsArray:i}}
+			<div class="ap-plant-thumbnail">
+				<a href="#" data-pictureid="{{.}}" data-pictureindex="{{i}}" class="js-show-picture"><img src="/PlantPics/Thumbs/thm_{{.}}.jpg" alt="" /></a>
+				<a href="#" data-pictureid="{{.}}" data-pictureindex="{{i}}" class="js-delete-picture">Delete</a>
+			</div>
+			{{/plant.pictureIdsArray}}
+			<div class="ap-plant-menu">
+				<input type="file" id="inpNewPicture" name="newpicture" />
+				<a href="#" data-plantid="{{plant.plantId}}" class="js-add-picture u-disabled">Add Picture</a>
+			</div>
+		</div>
+	</div>
+
+	<div class="row">
+		<div class="three columns ap-disp-label">
+			Origin
+		</div>
+		<div class="nine columns ap-disp-value">
+			{{plant.origin}}
+		</div>
+	</div>
+
+	<div class="row">
+		<div class="three columns ap-disp-label">
+			Photo
+		</div>
+		<div class="nine columns ap-disp-value">
+			{{plant.photo}}
+		</div>
+	</div>
+
+	<div class="row">
+		<div class="three columns ap-disp-label">
+			Sepals
+		</div>
+		<div class="nine columns ap-disp-value">
+			{{plant.sepals}}
+		</div>
+	</div>
+
+	<div class="row">
+		<div class="three columns ap-disp-label">
+			Reverse
+		</div>
+		<div class="nine columns ap-disp-value">
+			{{plant.reverse}}
+		</div>
+	</div>
+
+	<div class="row">
+		<div class="three columns ap-disp-label">
+			Nectaries
+		</div>
+		<div class="nine columns ap-disp-value">
+			{{plant.nectaries}}
+		</div>
+	</div>
+
+	<div class="row">
+		<div class="three columns ap-disp-label">
+			Other
+		</div>
+		<div class="nine columns ap-disp-value">
+			{{plant.other}}
+		</div>
+	</div>
+
+	<div class="row">
+		<div class="three columns ap-disp-label">
+			Plant Form
+		</div>
+		<div class="nine columns ap-disp-value">
+			{{ formNameFromId(plant.formId) }} - {{plant.formNote}}
+		</div>
+	</div>
+
+	<div class="row">
+		<div class="three columns ap-disp-label">
+			Foliage
+		</div>
+		<div class="nine columns ap-disp-value">
+			{{plant.foliage}}
+		</div>
+	</div>
+
+	<div class="row">
+		<div class="three columns ap-disp-label">
+			Notes
+		</div>
+		<div class="nine columns ap-disp-value">
+			{{plant.notes}}
+		</div>
+	</div>
+
+	<div class="row">
+		<div class="three columns ap-disp-label">
+			Acquired From
+		</div>
+		<div class="nine columns ap-disp-value">
+			{{plant.acquiredFrom}}
+		</div>
+	</div>
+
+	<div class="row">
+		<div class="three columns ap-disp-label">
+			Acquired Date
+		</div>
+		<div class="nine columns ap-disp-value">
+			{{plant.acquiredDateDisp}}
+		</div>
+	</div>
+
+	<div class="row">
+		<div class="three columns ap-disp-label">
+			Status
+		</div>
+		<div class="nine columns ap-disp-value">
+			{{ statusNameFromId(plant.plantStatusId) }}
+		</div>
+	</div>
+
+	<div class="row">
+		<div class="three columns ap-disp-label">
+			Created<br />
+			Modified
+		</div>
+		<div class="nine columns ap-disp-value">
+			{{plant.createDateDisp}}<br />
+			{{ plant.modifiedDateDisp }}
+		</div>
+	</div>
+
+	<br />
+
+</div>

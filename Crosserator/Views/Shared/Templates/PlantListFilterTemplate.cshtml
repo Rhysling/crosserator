@@ -1,0 +1,28 @@
+﻿@* PlantListFilterVM *@
+<script id="tplFilter" type="text/template">
+	<div class="clearfix">
+		<div class="u-pull-left">
+			<select id="selGenusFilter" value="{{filterValues.genusId}}">
+				{{#genusSL}}
+				<option value="{{value}}">{{name}}</option>
+				{{/genusSL}}
+			</select>
+
+			<a href="#" class="js-plant-detail" data-setmode="edit" data-plantid="0" data-list-index="-1">Add Plant</a>
+		</div>
+
+		<div class="alert u-pull-right">
+
+		</div>
+	</div>
+	<div>
+		Filter: <input type="text" value="{{filterValues.plantNameLike}}" /> -
+		<select value="{{filterValues.status}}">
+			{{#statusSL}}
+			<option value="{{value}}">{{name}}</option>
+			{{/statusSL}}
+		</select>
+		Include Failed: <input type="checkbox" checked="{{filterValues.includeFailed}}"> --
+		<a href="#" class="js-list-refresh">Refresh</a>
+	</div>
+</script>

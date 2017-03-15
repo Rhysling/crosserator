@@ -1,0 +1,85 @@
+﻿@using UtilitiesMaster.ExtensionMethods
+@model Crosserator2.Models.ViewModels.HomeIndexVM
+@{
+	ViewBag.Title = "Index";
+	string lastSeedPlantName = "";
+	bool isFirst = true;
+	int i, iLen;
+}
+<div class="ap-plantlist-filter">
+	<div>
+		@Html.DropDownListFor(m => m.Filter.FilterValues.GenusId, Model.Filter.GenusSL, new { @class = "float-left" }) --
+		<a href="#" class="js-add-plant float-right">Add Plant</a>
+	</div>
+	<div>
+		Filter: @Html.TextBoxFor(m => m.Filter.FilterValues.PlantNameLike) -
+		@Html.DropDownListFor(m => m.Filter.FilterValues.Status, Model.Filter.StatusSL) -
+		Include Failed: @Html.CheckBoxFor(m => m.Filter.FilterValues.IncludeFailed) --
+		<a href="#" class="js-list-refersh">Refresh</a>
+		@if (Model.SeedPollenSummaryList.Count > 99)
+		{ <text>&nbsp;</text> <span class="alert alert-danger">Results limited to 200 rows.</span> }
+	</div>
+</div>
+
+<div class="ap-plantlist-wrapper">
+
+	<div class="ap-plantlist">
+		<table>
+			<tbody>
+				@foreach (var r in Model.SeedPollenSummaryList)
+				{
+					if (r.SeedPlantName != lastSeedPlantName)
+					{
+						if (!isFirst)
+						{
+							<tr class="ap-spacer-row"><td colspan="5"> </td></tr> }
+							<tr class="ap-seedplant-row">
+								<td colspan="3">
+									<a href="#" class="js-edit-plant" data-plantid="@r.SeedPlantId">@r.SeedPlantName</a>
+									@if (!r.SeedPlantPictureIds.IsBlank())
+									{
+										string[] ids = r.SeedPlantPictureIds.Split(',');
+										iLen = ids.Length;
+										for (i = 0; i < iLen; i += 1)
+										{
+											<img src="/PlantPics/Thumbs/thm_@(ids[i]).jpg" alt="" />
+										}
+									}
+								</td>
+
+
+
+								<td>
+									@if (r.SeedPlantPollenCount > 0)
+									{ <a href="#" class="js-goto-pollenplantview" data-plantid="@r.SeedPlantId">Pollen (@r.SeedPlantPollenCount)</a> }
+								</td>
+								<td><a href="#" class="js-add-cross" data-plantid="@r.SeedPlantId">Add&nbsp;Cross</a></td>
+							</tr>
+									lastSeedPlantName = r.SeedPlantName;
+									isFirst = false;
+					}
+					else
+					{
+						<tr class="ap-cross-row">
+							<td class="small @((r.IsFailed ?? false) ? "failed" : "")">@r.PollenPlantName</td>
+							<td class="small">@(r.CrossNumberYear)-@(r.CrossNumber)</td>
+							<td class="small">@(r.CrossDate.HasValue ? r.CrossDate.Value.ToString("d") : "No date")</td>
+							<td class="small">@r.ThreadColor</td>
+							<td class="small"><a href="#" class="js-edit-cross" data-crossid="@r.CrossId">Edit Cross</a></td>
+						</tr>
+					}
+				}
+			</tbody>
+		</table>
+	</div>
+
+	<div class="ap-plantlist-aside">
+
+
+	</div>
+
+</div>
+
+@section scripts {
+	<script type="text/javascript" src="~/assets/js/Home-Index.js"></script>
+}
