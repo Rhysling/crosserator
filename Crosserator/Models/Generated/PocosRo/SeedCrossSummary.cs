@@ -19,6 +19,9 @@ namespace Crosserator.Models
 		[NPoco.Column] 
 		public int GenusId { get; set; }
 
+		[NPoco.Column]
+		public int UserId { get; set; }
+
 		[NPoco.Column] 
 		public int SeedPlantId { get; set; }
 

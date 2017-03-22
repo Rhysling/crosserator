@@ -11,9 +11,9 @@ namespace Crosserator.Repositories
 	{
 		// Scalars
 
-		public bool IsUniquePlantName(int plantId, string proposedName)
+		public bool IsUniquePlantName(int plantId, int userId, string proposedName)
 		{
-			var count = db.ExecuteScalar<int>("SELECT COUNT(1) FROM Plants WHERE ((PlantId <> @0) AND (PlantName = @1) AND (IsDeleted = 0))", plantId, proposedName.Trim());
+			var count = db.ExecuteScalar<int>("SELECT COUNT(1) FROM Plants WHERE ((PlantId <> @0) AND (UserId = @1) AND (PlantName = @2) AND (IsDeleted = 0))", plantId, userId, proposedName.Trim());
 			return count == 0;
 		}
 
@@ -24,10 +24,10 @@ namespace Crosserator.Repositories
 
 		// Lists
 
-		public List<Models.Core.NameValueItem> AllIdsNamesForGenus(int genusId)
+		public List<Models.Core.NameValueItem> AllIdsNamesForGenus(int genusId, int userId)
 		{
-			string sql = "SELECT CAST(PlantId AS varchar(50)) AS [Value], PlantName AS Name FROM Plants WHERE ((GenusId = @0) AND (IsDeleted = 0)) ORDER BY PlantName";
-			return db.Fetch<Models.Core.NameValueItem>(sql, genusId);
+			string sql = "SELECT CAST(PlantId AS varchar(50)) AS [Value], PlantName AS Name FROM Plants WHERE ((GenusId = @0) AND (UserId = @1) AND (IsDeleted = 0)) ORDER BY PlantName";
+			return db.Fetch<Models.Core.NameValueItem>(sql, genusId, userId);
 		}
 
 		public List<Models.Core.NameValueItem> AllIdsNames()

@@ -21,6 +21,9 @@ namespace Crosserator.Models
 		public int PlantId { get; set; }
 
 		[NPoco.Column]
+		public int UserId { get; set; }
+
+		[NPoco.Column]
 		[StringLength(255)]
 		[Required()]
 		[UniquePlantName()]

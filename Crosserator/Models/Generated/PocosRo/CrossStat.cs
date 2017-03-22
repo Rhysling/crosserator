@@ -9,6 +9,9 @@ namespace Crosserator.Models
 	public partial class CrossStat : CrosseratorDB.Record<CrossStat>
 	{
 		[NPoco.Column]
+		public int UserId { get; set; }
+
+		[NPoco.Column]
 		public int GenusId { get; set; }
 
 		[NPoco.Column]

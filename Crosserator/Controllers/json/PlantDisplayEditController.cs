@@ -8,10 +8,12 @@ using Crosserator.Models;
 using Crosserator.Models.ViewModels;
 using Crosserator.Repositories;
 using Crosserator.Services.MvcHelpers;
+using Microsoft.AspNet.Identity;
 
 namespace Crosserator.Controllers.json
 {
 	[AjaxOnly]
+	[Authorize]
 	public class PlantDisplayEditController : Controller
 	{
 		// GET: json/PlantDisplayEdit/GetItem/5
@@ -44,8 +46,10 @@ namespace Crosserator.Controllers.json
 		// GET: json/PlantDisplayEdit/GetIsUniqueName/?plantid=2&plantname=foo
 		public JsonNetResult GetIsUniqueName(int plantid, string plantname)
 		{
+			int userId = User.Identity.GetUserId<int>();
+
 			using (var db = new PlantDb())
-				return new JsonNetResult(db.IsUniquePlantName(plantid, plantname));
+				return new JsonNetResult(db.IsUniquePlantName(plantid, userId, plantname));
 		}
 
 
@@ -57,6 +61,9 @@ namespace Crosserator.Controllers.json
 			if (ModelState.IsValid)
 			{
 				DateTime nw = DateTime.Now;
+
+				if (plant.UserId == 0)
+					plant.UserId = User.Identity.GetUserId<int>();
 
 				if (plant.PlantId == 0)
 					plant.CreateDate = nw;

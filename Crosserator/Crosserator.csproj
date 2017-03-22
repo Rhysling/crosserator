@@ -419,6 +419,7 @@
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="Models\Generated\PocosRo\CrossStat.cs" />
+    <Compile Include="Models\Generated\PocosRo\CrossSummary.cs" />
     <Compile Include="Models\Generated\PocosRo\SeedPlantStat.cs" />
     <Compile Include="Models\Generated\PocosRw\AspNetRole.cs" />
     <Compile Include="Models\Generated\PocosRw\AspNetUserClaim.cs" />
@@ -434,7 +435,6 @@
     <Compile Include="Models\Generated\Enums\PlantStatusEnum.cs" />
     <Compile Include="Models\Core\PlantListFilter.cs" />
     <Compile Include="Models\Generated\PocosRo\CrossCount.cs" />
-    <Compile Include="Models\Generated\PocosRo\CrossSummary.cs" />
     <Compile Include="Models\Generated\PocosRo\PlantDetail.cs" />
     <Compile Include="Models\Generated\PocosRo\PollenCount.cs" />
     <Compile Include="Models\Generated\PocosRo\SeedPlantSummary.cs">
@@ -507,6 +507,7 @@
     <Content Include="Views\Account\Manage.cshtml" />
     <Content Include="Views\Account\ForgotPassword.cshtml" />
     <Content Include="Views\Account\ForgotPasswordConfirmation.cshtml" />
+    <Content Include="Views\Home\Index2.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

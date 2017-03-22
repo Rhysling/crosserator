@@ -9,6 +9,9 @@ namespace Crosserator.Models
 	public partial class SeedPlantStat : CrosseratorDB.Record<SeedPlantStat>
 	{
 		[NPoco.Column]
+		public int UserId { get; set; }
+
+		[NPoco.Column]
 		public int GenusId { get; set; }
 
 		[NPoco.Column]

@@ -11,13 +11,14 @@ namespace Crosserator.Repositories
 {
 	public class SeedCrossSummaryDb : RepositoryBase
 	{
-		public SeedPollenListVM FilteredList(PlantListFilter filter)
+		public SeedPollenListVM FilteredList(PlantListFilter filter, int userId)
 		{
 			int ROW_LIMIT = 400;
 
 			var sql = new System.Text.StringBuilder();
 
 			sql.Append($@"SELECT TOP {ROW_LIMIT} [GenusId]
+				,[UserId]
 				,[SeedPlantId]
 				,[SeedPlantName]
 				,[PlantStatusId]
@@ -39,6 +40,9 @@ namespace Crosserator.Repositories
 
 			// GenusId
 			withClauses.Add($"(GenusId = {filter.GenusId})");
+
+			// UserId
+			withClauses.Add($"(UserId = {userId})");
 
 			// Filter on Name
 			if (!String.IsNullOrWhiteSpace(filter.PlantNameLike))

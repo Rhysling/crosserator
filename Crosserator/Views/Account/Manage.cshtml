@@ -8,13 +8,6 @@
 	<form action="" class="pure-form pure-form-aligned" role="form" id="frmVw" v-cloak>
 		<fieldset>
 			<div class="pure-control-group">
-				<label>&nbsp;</label>
-				<div class="ap-values text-failed">
-					Error message here.
-				</div>
-			</div>
-
-			<div class="pure-control-group">
 				<label>Your Name</label>
 				<div class="ap-values" v-show="!isEditDisplayName">
 					{{displayName}} -- <a href="#" @@click.prevent="editDisplayName" :class="editDisabledClass">Edit</a>

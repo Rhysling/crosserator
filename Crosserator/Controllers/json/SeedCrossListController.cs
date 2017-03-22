@@ -7,17 +7,21 @@ using Crosserator.Services.FiltersAttributes;
 using Crosserator.Models.Core;
 using Crosserator.Repositories;
 using Crosserator.Services.MvcHelpers;
+using Microsoft.AspNet.Identity;
 
 namespace Crosserator.Controllers.json
 {
 	[AjaxOnly]
+	[Authorize]
 	public class SeedCrossListController : Controller
 	{
 		// GET: json/SeedCrossList/GetList - filter from uri
 		public JsonNetResult GetList(PlantListFilter filter)
 		{
+			int userId = User.Identity.GetUserId<int>();
+
 			using (var db = new SeedCrossSummaryDb())
-				return new JsonNetResult(db.FilteredList(filter));
+				return new JsonNetResult(db.FilteredList(filter, userId));
 		}
 
 		// GET: json/SeedCrossList/GetListForPollenPlant/?pollenPlantId=99

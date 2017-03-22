@@ -8,10 +8,12 @@ using Crosserator.Models;
 using Crosserator.Models.ViewModels;
 using Crosserator.Repositories;
 using Crosserator.Services.MvcHelpers;
+using Microsoft.AspNet.Identity;
 
 namespace Crosserator.Controllers.json
 {
 	[AjaxOnly]
+	[Authorize]
 	public class CrossEditController : Controller
 	{
 		// GET: CrossEdit/Details/5
@@ -24,7 +26,8 @@ namespace Crosserator.Controllers.json
 
 			using (var db = new PlantDb())
 			{
-				vm.CrossPlantSL = db.AllIdsNamesForGenus(genusId);
+				int userId = User.Identity.GetUserId<int>();
+				vm.CrossPlantSL = db.AllIdsNamesForGenus(genusId, userId);
 				vm.CrossPlantSL.Insert(0, new Models.Core.NameValueItem { Name = "[choose]", Value = "0" });
 				vm.SeedPlantName = db.GetName(seedPlantId);
 			}

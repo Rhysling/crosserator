@@ -155,10 +155,10 @@ namespace Crosserator.Controllers
 			vm.InitJson = JsonConvert.SerializeObject(new { userId = uid, displayName = displayName, email = user.Email }, Formatting.None);
 
 			using (var db = new SeedPlantStatDb())
-				vm.SeedPlantStats = db.All();
+				vm.SeedPlantStats = db.FindForUserId(uid);
 
 			using (var db = new CrossStatDb())
-				vm.CrossStats = db.All();
+				vm.CrossStats = db.FindForUserId(uid);
 
 			return View(vm);
 		}
