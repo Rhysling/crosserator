@@ -4,28 +4,30 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Microsoft.AspNet.Identity;
-using CloudantIdentity.Models;
+using Crosserator.Repositories.Core;
+using Crosserator.Models;
+using UtilitiesMaster.ExtMethods.ExtString;
 
 namespace CloudantIdentity.Stores
 {
-	public partial class UserStore : IUserEmailStore<User, string>
+	public partial class UserStore : RepositoryBase, IUserEmailStore<AspNetUser, int>
 	{
-		public Task<string> GetEmailAsync(User user)
+		public Task<string> GetEmailAsync(AspNetUser user)
 		{
 			throw new NotImplementedException();
 		}
 
-		public Task<bool> GetEmailConfirmedAsync(User user)
+		public Task<bool> GetEmailConfirmedAsync(AspNetUser user)
 		{
 			throw new NotImplementedException();
 		}
 
-		public Task SetEmailAsync(User user, string email)
+		public Task SetEmailAsync(AspNetUser user, string email)
 		{
 			throw new NotImplementedException();
 		}
 
-		public Task SetEmailConfirmedAsync(User user, bool confirmed)
+		public Task SetEmailConfirmedAsync(AspNetUser user, bool confirmed)
 		{
 			throw new NotImplementedException();
 		}

@@ -3,11 +3,13 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNet.Identity;
-using CloudantIdentity.Models;
+using Crosserator.Repositories.Core;
+using Crosserator.Models;
+using UtilitiesMaster.ExtMethods.ExtString;
 
-namespace CloudantIdentity.Stores
+namespace Crosserator.Repositories.IdentityStore
 {
-	public partial class UserStore : IUserLockoutStore<User, string>
+	public partial class UserStore : IUserLockoutStore<AspNetUser, int>
 	{
 		// *** Plug to short circuit lockout ***
 

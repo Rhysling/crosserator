@@ -1,4 +1,5 @@
 ﻿@using Crosserator
+@using System.Security.Claims
 @{
 	string controllerName = ViewContext.RouteData.Values["Controller"].ToString();
 	string actionName = ViewContext.RouteData.Values["Action"].ToString();
@@ -28,9 +29,22 @@
 <body>
 	<div class="ap-container">
 		<header>
-			<img class="ap-banner" src="~/assets/images/top-banner.png" alt="Plant Cross Manager" />
+		@if (Request.IsAuthenticated)
+		{
+			<a href="/"><img class="ap-banner" src="~/assets/images/crosserator-280x40.png" alt="Plant Cross Manager" /></a>
+		}
+		else
+		{
+			<img class="ap-banner" src="~/assets/images/crosserator-280x40.png" alt="Plant Cross Manager" />
+		}
 			<div class="ap-title">
-				<span class="small">v2.0</span>
+			@if (Request.IsAuthenticated)
+			{
+				var prinicpal = (ClaimsPrincipal)System.Threading.Thread.CurrentPrincipal;
+				string displayName = prinicpal.Claims.Where(c => c.Type == "DisplayName").Select(c => c.Value).SingleOrDefault();
+				<h6>Welcome <span id="spnDisplayName">@displayName!</span></h6>
+				<a href="/Account/Manage">Account</a> <text>-</text> <a href="/Account/LogOff">Log out</a>
+			}
 			</div>
 		</header>
 		<hr />
@@ -38,8 +52,9 @@
 			@RenderBody()
 		</div>
 		<hr />
-		<footer>
-			<p>&copy; @DateTime.Now.Year - Botanica Plants</p>
+		<footer class="clearfix">
+			<div class="pull-left">&copy; @DateTime.Now.Year - Botanica Plants</div>
+			<div class="pull-right small">v2.0</div>
 		</footer>
 	</div>
 	@(Crosserator.Services.SquishBundles.BaseJs())

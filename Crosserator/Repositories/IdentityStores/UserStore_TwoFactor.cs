@@ -3,21 +3,22 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNet.Identity;
-using CloudantIdentity.Models;
+using Crosserator.Repositories.Core;
+using Crosserator.Models;
 
-namespace CloudantIdentity.Stores
+namespace Crosserator.Repositories.IdentityStore
 {
-	public partial class UserStore : IUserTwoFactorStore<User, string>
+	public partial class UserStore : RepositoryBase, IUserTwoFactorStore<AspNetUser, int>
 	{
 		// *** Plug to short circuit ***
-		public Task<bool> GetTwoFactorEnabledAsync(User user)
+		public async Task<bool> GetTwoFactorEnabledAsync(AspNetUser user)
 		{
-			return Task.FromResult(false);
+			return await Task.FromResult(false);
 		}
 
-		public Task SetTwoFactorEnabledAsync(User user, bool enabled)
+		public async Task SetTwoFactorEnabledAsync(AspNetUser user, bool enabled)
 		{
-			return null;
+			await Task.FromResult(0);
 		}
 	}
 }

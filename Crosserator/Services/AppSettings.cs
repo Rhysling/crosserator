@@ -14,11 +14,6 @@ namespace Crosserator.Services
 			{
 				if (_connectionString == null)
 				{
-					_connectionString = ConfigurationManager.AppSettings["connectionString"];
-
-					if (_connectionString != null)
-						return _connectionString;
-
 					if (IsProduction)
 					{
 						_connectionString = Environment.GetEnvironmentVariable("CROSSERATOR_DB_PROD");
@@ -37,6 +32,48 @@ namespace Crosserator.Services
 				return _connectionString;
 			}
 		}
+
+
+		private static string _mailgunAuthValue = null;
+		public static string MailgunAuthValue
+		{
+			get
+			{
+				if (_mailgunAuthValue == null)
+				{
+					_mailgunAuthValue = Environment.GetEnvironmentVariable("MAILGUN_AUTH_VALUE");
+
+					if (_mailgunAuthValue == null)
+						throw new ArgumentNullException("MAILGUN_AUTH_VALUE environment variable is missing.");
+				}
+				return _mailgunAuthValue;
+			}
+		}
+
+		private static string _mailgunFromDomain = null;
+		public static string MailgunFromDomain
+		{
+			get
+			{
+				if (_mailgunFromDomain == null)
+					_mailgunFromDomain = ConfigurationManager.AppSettings["mailgunFromDomain"];
+
+				return _mailgunFromDomain;
+			}
+		}
+
+		private static string _mailgunFromAddress = null;
+		public static string MailgunFromAddress
+		{
+			get
+			{
+				if (_mailgunFromAddress == null)
+					_mailgunFromAddress = ConfigurationManager.AppSettings["mailgunFromAddress"];
+
+				return _mailgunFromAddress;
+			}
+		}
+
 
 		private static bool _isProductionIsSet = false;
 		private static bool _isProductionValue = false;

@@ -5,7 +5,7 @@
 			{{#seedSummaries:i}}
 			<tr class="ap-seedplant-row{{ (seedItemMode ? ((seedItemMode == "edit") ? " ap-row-edit" : " ap-row-display") : "") }}">
 				<td colspan="3">
-					<a href="#" class="js-plant-detail{{ (plantStatusId != 1)  ? " failed" : "" }}" data-plantid="{{plantId}}" data-setmode="display">{{plantName}}</a>
+					<a href="#" class="js-plant-detail{{ (plantStatusId != 1)  ? " text-failed" : "" }}" data-plantid="{{plantId}}" data-setmode="display">{{plantName}}</a>
 					{{#if pictureIdsArray}}
 						{{#pictureIdsArray}}
 						<img src="/PlantPics/Thumbs/thm_{{.}}.jpg" alt="" />
@@ -21,7 +21,7 @@
 			</tr>
 			{{#crossSummaries:j}}
 			<tr class="ap-cross-row{{ (crossItemMode ? ((crossItemMode == "edit") ? " ap-row-edit" : " ap-row-display") : "") }}">
-				<td class="small {{ isFailed  ? "failed" : "" }}">{{pollenPlantName}}</td>
+				<td class="small {{ isFailed  ? "text-failed" : "" }}">{{pollenPlantName}}</td>
 				<td class="small">{{crossNumberYear}}-{{crossNumber}}</td>
 				<td class="small">{{crossDateDisp}}</td>
 				<td class="small">{{threadColor}}</td>

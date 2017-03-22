@@ -3,13 +3,14 @@
 /// <reference path="dwb-pubsub.d.ts" />
 /// <reference path="ractive.d.ts" />
 /// <reference path="parsleyjs.d.ts" />
-/// <reference path="sweetalert.d.ts" />
+/// <reference path="sweet-alert.d.ts" />
+
 /// <reference path="generated/manualmodels.d.ts" />
-/// <reference path="../../scripts/typings/jquery/jquery.d.ts" />
-/// <reference path="../../scripts/typings/lodash/lodash.d.ts" />
-/// <reference path="../../scripts/typings/toastr/toastr.d.ts" />
+/// <reference path="../../node_modules/@types/jquery/index.d.ts" />
+/// <reference path="../../node_modules/@types/lodash/index.d.ts" />
+/// <reference path="../../node_modules/@types/toastr/index.d.ts" />
 
-
+/// <reference path="../../node_modules/@types/es6-promise/index.d.ts" />
 
 declare var ap: Iap;
 
@@ -18,6 +19,10 @@ interface Iap {
 	action: string;
 	buildNumber: number;
 	isProduction: boolean;
+
+	initData: any;
+
+	pageAccountManage: any;
 
 	ui: {
 		init(): void;

@@ -38,19 +38,19 @@ namespace Crosserator.Services
 				//.Add("~/assets/lib/modernizr-2.8.1.custom.js")
 
 				// Libraries
-				.Add("~/Scripts/jquery-3.1.1.js")
+				.Add("~/assets/js/npmlib/jquery.js")
 				.Add("~/assets/js/lib/dwb-pubsub.js")
-				.Add("~/Scripts/lodash.js")
+				.Add("~/assets/js/npmlib/lodash.js")
 				//.Add("~/assets/js/lib/jquery.whenAll.js")
 				.Add("~/assets/js/lib/ractive-0.8.1.js")
 				.Add("~/assets/js/lib/parsley-2.0.7.js")
 
-				.Add("~/assets/js/lib/sweet-alert.js")
+				.Add("~/assets/components/sweet-alert/sweet-alert.js")
 				.Add("~/assets/components/carousel-modal/js/bootstrap-carousel.js")
 				.Add("~/assets/components/carousel-modal/js/ap-modal-carousel.js")
 				//.Add("~/assets/lib/jquery.timeago-1.1.0.js")
 				//.Add("~/assets/lib/jquery.signalR-1.0.1.min.js")
-				.Add("~/Scripts/toastr.js");
+				.Add("~/assets/js/npmlib/toastr.js");
 
 			if (AppSettings.IsProduction)
 			{
@@ -80,19 +80,25 @@ namespace Crosserator.Services
 			}
 		}
 
-		public static MvcHtmlString Charting()
+		public static MvcHtmlString ApAccountManageJs()
 		{
-			var bun = Bundle.JavaScript()
-				.Add("~/assets/components/highstock/highstock.js")
-				.Add("~/assets/components/highstock/modules/exporting.js");
-
 			if (AppSettings.IsProduction)
 			{
-				return bun.ForceRelease().MvcRender("~/assets/bundles/Charting_#.js");
+				var bun = Bundle.JavaScript()
+					.Add("~/assets/js/npmlib/vue.min.js")
+					.Add("~/assets/js/ap/ap-page-account-manage.js")
+					.Add("~/assets/js/ap/ap.js");
+
+				return bun.ForceRelease().MvcRender("~/assets/bundles/ApAccountManage_#.js");
 			}
 			else
 			{
-				return bun.ForceDebug().MvcRender("~/assets/bundles/Charting_#.js");
+				var bun = Bundle.JavaScript()
+					.Add("~/assets/js/npmlib/vue.js")
+					.Add("~/assets/js/ap/ap-page-account-manage.js")
+					.Add("~/assets/js/ap/ap.js");
+
+				return bun.ForceDebug().MvcRender("~/assets/bundles/ApAccountManage_#.js");
 			}
 		}
 

@@ -2,5 +2,25 @@
   {
     "outputFile": "assets/css/aaa-ap.css",
     "inputFile": "assets/css/aaa-ap.less"
+  },
+  {
+    "outputFile": "assets/css/lib/pure.css",
+    "inputFile": "assets/css/lib/pure.less"
+  },
+  {
+    "outputFile": "assets/css/lib/pure-buttons-core.css",
+    "inputFile": "assets/css/lib/pure-buttons-core.less"
+  },
+  {
+    "outputFile": "assets/css/lib/pure-buttons.css",
+    "inputFile": "assets/css/lib/pure-buttons.less"
+  },
+  {
+    "outputFile": "assets/css/npmlib/toastr.css",
+    "inputFile": "assets/css/npmlib/toastr.less"
+  },
+  {
+    "outputFile": "assets/components/sweet-alert/sweet-alert.css",
+    "inputFile": "assets/components/sweet-alert/sweet-alert.less"
   }
 ]

@@ -4,10 +4,10 @@
 .alert {
 	font-weight: bold;
 	font-style: italic;
-	.failed();
+	.text-failed();
 }
 
-.failed {
+.text-failed {
 	color: @state-danger-text;
 }
 
@@ -15,3 +15,53 @@
 	font-size: @font-size-small;
 }
 
+/* TABLE modifiers - overrides Sheleton settings */
+
+table {
+	tr.tr-noborder {
+		th, td {
+			border: none;
+			padding-bottom: 4px;
+		}
+	}
+
+	tr.tr-crossstats {
+		table {
+			background-color: #eef;
+			border: 1px solid #E1E1E1;
+		}
+
+		th, td {
+			font-size: 1.0rem;
+			padding: 2px 8px;
+			text-align: right;
+			border-bottom: 1px solid #E1E1E1;
+		}
+
+		td:first-of-type {
+			font-style: italic;
+			font-weight: bold;
+		}
+
+		tr {
+			td:last-of-type {
+				border: none;
+			}
+		}
+	}
+}
+
+thead {
+	tr.tr-super {
+		th {
+			padding-top: 6px;
+			padding-bottom: 0;
+			border-bottom: none;
+
+			&.th-cover {
+				text-align: center;
+				border-bottom: 1px solid #e1e1e1;
+			}
+		}
+	}
+}

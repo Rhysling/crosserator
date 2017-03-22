@@ -1,0 +1,126 @@
+﻿@model Crosserator.Models.ViewModels.AccountManageViewModel
+@{
+	ViewBag.Title = "Manage Your Account";
+}
+<div class="ap-manage">
+	<h5>@ViewBag.Title</h5>
+
+	<form action="" class="pure-form pure-form-aligned" role="form" id="frmVw" v-cloak>
+		<fieldset>
+			<div class="pure-control-group">
+				<label>&nbsp;</label>
+				<div class="ap-values text-failed">
+					Error message here.
+				</div>
+			</div>
+
+			<div class="pure-control-group">
+				<label>Your Name</label>
+				<div class="ap-values" v-show="!isEditDisplayName">
+					{{displayName}} -- <a href="#" @@click.prevent="editDisplayName" :class="editDisabledClass">Edit</a>
+				</div>
+				<div class="ap-values" v-show="isEditDisplayName">
+					<input type="text" v-model="newDisplayName" /> -- <a href="#" @@click.prevent="saveDisplayName">Save</a> - <a href="#" @@click.prevent="cancelDisplayName">Cancel</a>
+				</div>
+			</div>
+
+			<div class="pure-control-group">
+				<label>Email</label>
+				<div class="ap-values" v-show="!isEditEmail">
+					{{email}} -- <a href="#" @@click.prevent="editEmail" :class="editDisabledClass">Edit</a>
+				</div>
+				<div class="ap-values" v-show="isEditEmail">
+					<input type="email" v-model="newEmail" /> -- <a href="#" @@click.prevent="saveEmail">Save</a> - <a href="#" @@click.prevent="cancelEmail">Cancel</a>
+				</div>
+			</div>
+
+			<div class="pure-control-group">
+				<label>Change Password</label>
+				<div class="ap-values" v-show="!isEditPw">
+					<a href="#" @@click.prevent="editPw" :class="editDisabledClass">Change Password</a>
+				</div>
+				<div class="ap-values" v-show="isEditPw">
+					<input type="password" placeholder="Old password" v-model="oldPw" /><br />
+					<input type="password" placeholder="New password" v-model="newPw" /><br />
+					<input type="password" placeholder="Confirm password" v-model="newPwConfirm" /><br />
+					-- <a href="#" @@click.prevent="savePw">Save</a> - <a href="#" @@click.prevent="cancelPw">Cancel</a>
+				</div>
+			</div>
+		</fieldset>
+	</form>
+	<br />
+
+	<div class="ap-manage-stats">
+		<h5>Stats</h5>
+
+		<table>
+			<thead>
+			<tr class="tr-super">
+				<th>&nbsp;</th>
+				<th colspan="3">&nbsp;</th>
+				<th colspan="3" align="center" class="th-cover" style="">Pictures</th>
+			</tr>
+			<tr>
+				<th>Genus</th>
+				<th class="u-text-right">Live</th>
+				<th class="u-text-right">Sold</th>
+				<th class="u-text-right">Dead</th>
+				<th class="u-text-right">Live</th>
+				<th class="u-text-right">Sold</th>
+				<th class="u-text-right">Dead</th>
+			</tr>
+			</thead>
+			<tbody>
+				@foreach (var p in Model.SeedPlantStats) {
+				var cs = Model.CrossStats.Where(a => a.GenusId == p.GenusId).OrderByDescending(a => a.CrossNumberYear).ToList();
+					<tr class="@(cs.Any()? "tr-noborder" : null)">
+						<td>@p.Genus</td>
+						<td align="right" class="u-text-right">@p.Live</td>
+						<td align="right" class="u-text-right">@p.Sold</td>
+						<td align="right" class="u-text-right">@p.Dead</td>
+						<td align="right" class="u-text-right">@p.LivePics</td>
+						<td align="right" class="u-text-right">@p.SoldPics</td>
+						<td align="right" class="u-text-right">@p.DeadPics</td>
+					</tr>
+
+					if (cs.Any()) {
+					<tr class="tr-crossstats">
+						<td>Crosses</td>
+						<td colspan="6">
+							<table>
+								<thead>
+								<tr>
+									<th>Year</th>
+									<th>Ok</th>
+									<th>Failed</th>
+								</tr>
+								</thead>
+								<tbody>
+								@foreach (var c in cs) { 
+								<tr>
+									<td>@c.CrossNumberYear</td>
+									<td class="u-text-right">@c.OkCount</td>
+									<td class="u-text-right">@c.FailedCount</td>
+								</tr>
+								}
+								</tbody>
+							</table>
+						</td>
+					</tr>
+					}
+
+				}
+			</tbody>
+		</table>
+
+	</div>
+</div>
+
+<script type="text/javascript">
+	var ap = ap || {};
+	ap.initData = @Html.Raw(Model.InitJson);
+</script>
+
+@section scripts {
+	@(Crosserator.Services.SquishBundles.ApAccountManageJs())
+}

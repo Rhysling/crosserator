@@ -1,0 +1,49 @@
+﻿@using Crosserator.Models.ViewModels
+@model LoginViewModel
+@{
+	ViewBag.Title = "Log In";
+}
+<div class="ap-login">
+	<h5>@ViewBag.Title</h5>
+
+		<form action="/Account/Login" method="post" class="pure-form pure-form-aligned" role="form">
+			@Html.AntiForgeryToken()
+			@Html.ValidationSummary(true, "", new { @class = "text-failed" })
+			<fieldset>
+				<div class="pure-control-group">
+					@Html.LabelFor(m => m.Email)
+					@Html.TextBoxFor(m => m.Email, new { @type = "email", placeholder = "Email Address" })
+					@Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-failed" })
+				</div>
+
+				<div class="pure-control-group">
+					@Html.LabelFor(m => m.Password)
+					@Html.PasswordFor(m => m.Password, new { @type = "password", placeholder = "Password" })
+					@Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-failed" })
+				</div>
+
+				<div class="pure-controls">
+					<label for="RememberMe" class="pure-checkbox">
+						@Html.CheckBoxFor(m => m.RememberMe) Remember me
+					</label>
+
+					<button type="submit" class="pure-button pure-button-primary">Log In</button>
+				</div>
+			</fieldset>
+
+			@*
+	<p>
+		@Html.ActionLink("Register as a new user", "Register")
+	</p>
+			*@
+				<p>
+					@Html.ActionLink("Forgot your password?", "ForgotPassword")
+				</p>
+			
+		</form>
+		@*
+		<section id="socialLoginForm">
+			@Html.Partial("_ExternalLoginsListPartial", new ExternalLoginListViewModel { ReturnUrl = ViewBag.ReturnUrl })
+		</section>
+		*@
+</div>

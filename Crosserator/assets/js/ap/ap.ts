@@ -15,9 +15,14 @@
 
 			//if (ap.templateManager) ap.templateManager.init();
 
-			ap.ui.init();
-			ap.seedcrosslist.init();
-			ap.plantdisplayedit.init();
+			if (ap.ui)
+				ap.ui.init();
+
+			if (ap.seedcrosslist)
+				ap.seedcrosslist.init();
+
+			if (ap.plantdisplayedit)
+				ap.plantdisplayedit.init();
 
 			// Launch ****
 			var pageModuleName = "page" + ap.controller + ap.action;

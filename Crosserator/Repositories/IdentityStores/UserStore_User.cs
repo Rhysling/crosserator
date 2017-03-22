@@ -10,7 +10,7 @@ using UtilitiesMaster.ExtMethods.ExtString;
 
 namespace Crosserator.Repositories.IdentityStore
 {
-	public partial class UserStore : RepositoryBase, IUserStore<AspNetUser, int>
+	public partial class UserStore : RepositoryBase, IUserStore<AspNetUser, int>, IUserPasswordStore<AspNetUser, int>, IUserEmailStore<AspNetUser, int>, IUserLockoutStore<AspNetUser, int>
 	{
 
 		public async Task CreateAsync(AspNetUser user)
@@ -67,11 +67,103 @@ namespace Crosserator.Repositories.IdentityStore
 			return (user.Id == id);
 		}
 
-
 		public async Task UpdateAsync(AspNetUser user)
 		{
 			await db.UpdateAsync(user).ConfigureAwait(false);
 		}
+
+
+#region " Password Store "
+		public async Task<string> GetPasswordHashAsync(AspNetUser user)
+		{
+			return await Task.FromResult<string>(user.PasswordHash);
+		}
+
+		public async Task<bool> HasPasswordAsync(AspNetUser user)
+		{
+			return await Task.FromResult<Boolean>(user.PasswordHash.IsNotEmpty());
+		}
+
+		public async Task SetPasswordHashAsync(AspNetUser user, string passwordHash)
+		{
+			user.PasswordHash = passwordHash;
+			await Task.FromResult<Object>(null);
+		}
+#endregion
+
+#region " Email Store "
+		public async Task<string> GetEmailAsync(AspNetUser user)
+		{
+			return await Task.FromResult<string>(user.Email);
+		}
+
+		public async Task<bool> GetEmailConfirmedAsync(AspNetUser user)
+		{
+			return await Task.FromResult<bool>(user.EmailConfirmed);
+		}
+
+		public async Task SetEmailAsync(AspNetUser user, string email)
+		{
+			user.Email = email;
+			await Task.FromResult(0);
+		}
+
+		public async Task SetEmailConfirmedAsync(AspNetUser user, bool confirmed)
+		{
+			user.EmailConfirmed = confirmed;
+			await Task.FromResult(0);
+		}
+
+
+		public async Task UpdateUserNameEmailAsync(int userId, string email)
+		{
+			string sql = "UPDATE AspNetUsers SET Email = @1, UserName = @1 WHERE (Id = @0)";
+			await db.ExecuteAsync(sql, userId, email);
+		}
+
+		public async Task<bool> IsUniqueUserNameEmailAsync(int userId, string email)
+		{
+			return (0 == await db.ExecuteScalarAsync<int>("SELECT COUNT(Id) FROM AspNetUsers WHERE (Id <> @0) AND (Email = @1)", userId, email));
+		}
+
+#endregion
+
+#region " Lockout Store "
+		public Task<DateTimeOffset> GetLockoutEndDateAsync(AspNetUser user)
+		{
+			throw new NotImplementedException();
+		}
+
+		public async Task SetLockoutEndDateAsync(AspNetUser user, DateTimeOffset lockoutEnd)
+		{
+			await Task.FromResult(0);
+		}
+
+		public async Task<int> IncrementAccessFailedCountAsync(AspNetUser user)
+		{
+			return await Task.FromResult(0);
+		}
+
+		public Task ResetAccessFailedCountAsync(AspNetUser user)
+		{
+			throw new NotImplementedException();
+		}
+
+		public async Task<int> GetAccessFailedCountAsync(AspNetUser user)
+		{
+			return await Task.FromResult(0);
+		}
+
+		public async Task<bool> GetLockoutEnabledAsync(AspNetUser user)
+		{
+			return await Task.FromResult(false);
+		}
+
+		public Task SetLockoutEnabledAsync(AspNetUser user, bool enabled)
+		{
+			throw new NotImplementedException();
+		}
+#endregion
 
 	}
 }

@@ -10,15 +10,11 @@ namespace Crosserator.Controllers
 	public class HomeController : Controller
 	{
 		// GET: Home
+		[Authorize]
 		public ActionResult Index()
 		{
 			return View();
 		}
 
-		// GET: LogIn
-		public ActionResult LogIn()
-		{
-			return View();
-		}
 	}
 }

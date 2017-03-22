@@ -35,3 +35,4 @@ _ReSharper*/
 *.jbf
 OldVB
 packages/
+node_modules/

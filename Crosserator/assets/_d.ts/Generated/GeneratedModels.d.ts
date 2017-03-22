@@ -26,7 +26,6 @@ interface ICross {
 	//Excluded- first : ICross;
 	//Excluded- firstOrDefault : ICross;
 	//Excluded- insert : any;
-	//Excluded- isNew : boolean;
 	//Excluded- page : ICross;
 	//Excluded- query : ICross;
 	//Excluded- single : ICross;
@@ -46,7 +45,6 @@ interface ICrossCount {
 	//Excluded- first : ICrossCount;
 	//Excluded- firstOrDefault : ICrossCount;
 	//Excluded- insert : any;
-	//Excluded- isNew : boolean;
 	//Excluded- page : ICrossCount;
 	//Excluded- query : ICrossCount;
 	//Excluded- single : ICrossCount;
@@ -76,7 +74,6 @@ interface ICrossSummary {
 	//Excluded- first : ICrossSummary;
 	//Excluded- firstOrDefault : ICrossSummary;
 	//Excluded- insert : any;
-	//Excluded- isNew : boolean;
 	//Excluded- page : ICrossSummary;
 	//Excluded- query : ICrossSummary;
 	//Excluded- single : ICrossSummary;
@@ -120,7 +117,6 @@ interface IPlantDetail {
 	//Excluded- first : any;
 	//Excluded- firstOrDefault : any;
 	//Excluded- insert : any;
-	//Excluded- isNew : boolean;
 	//Excluded- page : any;
 	//Excluded- query : any;
 	//Excluded- single : any;
@@ -141,7 +137,6 @@ interface IPlantPicture {
 	//Excluded- first : IPlantPicture;
 	//Excluded- firstOrDefault : IPlantPicture;
 	//Excluded- insert : any;
-	//Excluded- isNew : boolean;
 	//Excluded- page : IPlantPicture;
 	//Excluded- query : IPlantPicture;
 	//Excluded- single : IPlantPicture;
@@ -161,7 +156,6 @@ interface IPollenCount {
 	//Excluded- first : IPollenCount;
 	//Excluded- firstOrDefault : IPollenCount;
 	//Excluded- insert : any;
-	//Excluded- isNew : boolean;
 	//Excluded- page : IPollenCount;
 	//Excluded- query : IPollenCount;
 	//Excluded- single : IPollenCount;
@@ -197,7 +191,6 @@ interface ISeedCrossSummary {
 	//Excluded- first : ISeedCrossSummary;
 	//Excluded- firstOrDefault : ISeedCrossSummary;
 	//Excluded- insert : any;
-	//Excluded- isNew : boolean;
 	//Excluded- page : ISeedCrossSummary;
 	//Excluded- query : ISeedCrossSummary;
 	//Excluded- single : ISeedCrossSummary;
@@ -223,7 +216,6 @@ interface ISeedPlantSummary {
 	//Excluded- first : ISeedPlantSummary;
 	//Excluded- firstOrDefault : ISeedPlantSummary;
 	//Excluded- insert : any;
-	//Excluded- isNew : boolean;
 	//Excluded- page : ISeedPlantSummary;
 	//Excluded- query : ISeedPlantSummary;
 	//Excluded- single : ISeedPlantSummary;
@@ -250,6 +242,13 @@ interface IPlantListFilter {
 
 // NAMESPACE -- Crosserator.Models.ViewModels ********
 
+interface IAccountChangeValueViewModel {
+	confirmNewValue : string;
+	newValue : string;
+	oldValue : string;
+	userId : number;
+}
+
 interface ICrossEditVM {
 	cross : ICross;
 	crossPlantSL : INameValueItem[];
@@ -274,6 +273,12 @@ interface IPlantListFilterVM {
 	filterValues : IPlantListFilter;
 	genusSL : INameValueItem[];
 	statusSL : INameValueItem[];
+}
+
+interface IResultVM {
+	errors : string[];
+	isSuccess : boolean;
+	value : any;
 }
 
 interface ISeedPollenListVM {
