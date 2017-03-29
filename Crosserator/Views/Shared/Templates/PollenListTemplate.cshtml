@@ -1,24 +1,26 @@
-﻿<div class="ap-plant-pollen sk-container{{ (mode != "pollen") ? " u-hidden" : "" }}">
-	<table>
-		<thead>
-			<tr>
-				<th>With Seed Plant</th>
-				<th>CrossNumber</th>
-				<th>CrossDate</th>
-				<th>Thread</th>
-				<th></th>
-			</tr>
-		</thead>
-		<tbody>
-			{{#crossListForPollen:i}}
-			<tr>
-				<td class="{{ isFailed  ? "text-failed" : "" }}">{{seedPlantName}}</td>
-				<td>{{crossNumberYear}}-{{crossNumber}}</td>
-				<td>{{crossDateDisp}}</td>
-				<td>{{threadColor}}</td>
-				<td><a href="#" class="js-edit-cross" data-plantid="{{seedPlantId}}" data-genusid="{{plant.genusId}}" data-crossid="{{crossId}}">Edit Cross</a></td>
-			</tr>
-			{{/crossListForPollen}}
-		</tbody>
-	</table>
-</div>
+﻿@* List<SeedCrossSummary> *@
+
+<script id="tplPollenList" type="text/template">
+	<div class="ap-plant-pollen sk-container" v-show="mode == 'pollen'">
+		<table>
+			<thead>
+				<tr>
+					<th>With Seed Plant</th>
+					<th>CrossNumber</th>
+					<th>CrossDate</th>
+					<th>Thread</th>
+					<th></th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr v-for="c in crossListForPollen">
+					<td :class="{ 'text-failed': c.isFailed }">{{c.seedPlantName}}</td>
+					<td>{{c.crossNumberYear}}-{{c.crossNumber}}</td>
+					<td>{{c.crossDateDisp}}</td>
+					<td>{{c.threadColor}}</td>
+					<td><a href="#" :data-plantid="c.seedPlantId" :data-genusid="c.genusId" :data-crossid="c.crossId" @@click.prevent="editCross">Edit Cross</a></td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+</script>

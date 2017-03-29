@@ -1,0 +1,98 @@
+﻿@* crossEditVM *@
+
+<script id="tplCrossEdit" type="text/template">
+	<div class="ap-crossedit sk-container" v-show="mode == 'cross'">
+		<form id="frmEditCross">
+			<h5>{{ (cross.crossId == 0) ? "Add" : "Edit" }} Cross for <strong>{{ seedPlantName }}</strong></h5>
+			<hr class="u-full-width" />
+			<template v-if="errors && errors.length">
+				<div class="ap-editor-errors" v-for="e in errors">
+					<div class="ap-error">{{e}}</div>
+				</div>
+			</template>
+
+			<div class="row">
+				<div class="two columns">
+					<label for="pollenPlant">Pollen Plant</label>
+				</div>
+				<div class="ten columns">
+					<select v-model="cross.pollenPlantId" id="pollenPlant">
+						<option v-for="c in crossPlantSL" :value="c.value">{{c.name}}</option>
+					</select>
+				</div>
+			</div>
+
+			<div class="row">
+				<div class="two columns">
+					<label for="crossNumber">Cross Number</label>
+				</div>
+				<div class="ten columns">
+					<select v-model="cross.crossNumberYear" id="crossYear" name="crossYear">
+						<option v-for="y in crossYearSL" :value="y.value">{{y.name}}</option>
+					</select>
+					<input type="text" id="crossNumber" name="crossNumber" v-model="cross.crossNumber" />
+					| Failed:&nbsp;<input type="checkbox" v-model="cross.isFailed" name="isFailed" />
+				</div>
+			</div>
+
+			<div class="row">
+				<div class="two columns">
+					<label for="crossDateDisp">Cross Date</label>
+				</div>
+				<div class="ten columns">
+					<input type="text" placeholder="mm/dd/yy(yy)" id="crossDateDisp" name="crossDateDisp" v-model="cross.crossDateDisp" />
+				</div>
+			</div>
+
+			<div class="row">
+				<div class="two columns">
+					<label>Thread Color</label>
+				</div>
+				<div class="ten columns">
+					<input class="u-full-width" type="text" v-model="cross.threadColor" />
+				</div>
+			</div>
+
+			<div class="row">
+				<div class="two columns">
+					<label>Cross Notes</label>
+				</div>
+				<div class="ten columns">
+					<textarea class="u-full-width" v-model="cross.crossNotes"></textarea>
+				</div>
+			</div>
+
+			<div class="row">
+				<div class="two columns">
+					<label>Outcome Notes</label>
+				</div>
+				<div class="ten columns">
+					<textarea class="u-full-width" v-model="cross.outcomeNotes"></textarea>
+				</div>
+			</div>
+
+			<div class="row">
+				<div class="two columns">
+					Created<br />
+					Modified
+				</div>
+				<div class="ten columns">
+					{{ cross.createDateDisp }}<br />
+					{{ cross.modifiedDateDisp }}
+				</div>
+			</div>
+
+			<div class="row">
+				<div class="two columns">
+					&nbsp;
+				</div>
+				<div class="ten columns">
+					<button type="submit" class="button-primary" @@click.prevent="saveCross">Save</button> -
+					<a href="#" @@click.prevent="cancelCross">Cancel</a> &nbsp;--&nbsp;
+					<a href="#" @@click.prevent="deleteCross">Delete</a>
+				</div>
+			</div>
+
+		</form>
+	</div>
+</script>

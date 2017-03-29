@@ -6,14 +6,19 @@
     var launchOnReady = function () {
         $(document).ready(function () {
             // Any prelaunch activity here ***
-            Ractive.DEBUG = !ap.isProduction;
             //if (ap.templateManager) ap.templateManager.init();
             if (ap.ui)
                 ap.ui.init();
-            if (ap.seedcrosslist)
-                ap.seedcrosslist.init();
-            if (ap.plantdisplayedit)
-                ap.plantdisplayedit.init();
+            if (ap.vwSeedCrossList)
+                ap.vwSeedCrossList.init();
+            if (ap.vwDisplayEdit)
+                ap.vwDisplayEdit.init();
+            if (ap.vwCrossEdit)
+                ap.vwCrossEdit.init();
+            if (ap.vwPollenList)
+                ap.vwPollenList.init();
+            if (ap.vwFilter)
+                ap.vwFilter.init();
             // Launch ****
             var pageModuleName = "page" + ap.controller + ap.action;
             // Launch init call based on view if required

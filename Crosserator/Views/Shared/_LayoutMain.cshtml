@@ -26,33 +26,35 @@
 		ap.isProduction = @Crosserator.Services.AppSettings.IsProduction.ToString().ToLower();
 	</script>
 </head>
-<body>
+<body class="viewport">
 	<div class="ap-container">
 		<header>
-		@if (Request.IsAuthenticated)
-		{
-			<a href="/"><img class="ap-banner" src="~/assets/images/crosserator-280x40.png" alt="Plant Cross Manager" /></a>
-		}
-		else
-		{
-			<img class="ap-banner" src="~/assets/images/crosserator-280x40.png" alt="Plant Cross Manager" />
-		}
-			<div class="ap-title">
-			@if (Request.IsAuthenticated)
-			{
-				var prinicpal = (ClaimsPrincipal)System.Threading.Thread.CurrentPrincipal;
-				string displayName = prinicpal.Claims.Where(c => c.Type == "DisplayName").Select(c => c.Value).SingleOrDefault();
-				<h6>Welcome <span id="spnDisplayName">@displayName!</span></h6>
-				<a href="/Account/Manage">Account</a> <text>-</text> <a href="/Account/LogOff">Log out</a>
-			}
+			<div style="width: 100%" class="clearfix">
+				@if (Request.IsAuthenticated)
+				{
+					<a href="/"><img class="ap-banner" src="~/assets/images/crosserator-280x40.png" alt="Plant Cross Manager" /></a>
+				}
+				else
+				{
+					<img class="ap-banner" src="~/assets/images/crosserator-280x40.png" alt="Plant Cross Manager" />
+				}
+				<div class="ap-title">
+					@if (Request.IsAuthenticated)
+					{
+						var prinicpal = (ClaimsPrincipal)System.Threading.Thread.CurrentPrincipal;
+						string displayName = prinicpal.Claims.Where(c => c.Type == "DisplayName").Select(c => c.Value).SingleOrDefault();
+						<h6>Welcome <span id="spnDisplayName">@displayName!</span></h6>
+						<a href="/Account/Manage">Account</a> <text>-</text> <a href="/Account/LogOff">Log out</a>
+					}
+				</div>
 			</div>
+			<hr />
 		</header>
-		<hr />
-		<div>
+		<div class="ap-main">
 			@RenderBody()
 		</div>
-		<hr />
 		<footer class="clearfix">
+			<hr />
 			<div class="pull-left">&copy; @DateTime.Now.Year - Botanica Plants</div>
 			<div class="pull-right small">v2.0</div>
 		</footer>

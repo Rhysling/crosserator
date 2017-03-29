@@ -14,6 +14,11 @@ namespace Crosserator.Models
 	[ExplicitColumns]
 	public partial class SeedPlantSummary : CrosseratorDB.Record<SeedPlantSummary>
 	{
+		public SeedPlantSummary()
+		{
+			ViewMode = "";
+		}
+
 		[NPoco.Column] 
 		public int GenusId { get; set; }
 
@@ -32,9 +37,9 @@ namespace Crosserator.Models
 		[NPoco.Column] 
 		public int PollenCount { get; set; }
 
-
 		public List<CrossSummary> CrossSummaries { get; set; }
 
+		public string ViewMode { get; set; } // "display" | "edit" | "" (normal)
 
 		public int[] PictureIdsArray
 		{
@@ -46,5 +51,6 @@ namespace Crosserator.Models
 				return PictureIds.Split(',').Select(a => Int32.Parse(a)).ToArray();
 			}
 		}
+
 	}
 }

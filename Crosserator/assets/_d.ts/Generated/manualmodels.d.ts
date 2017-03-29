@@ -1,10 +1,14 @@
-﻿interface IUIMode {
+﻿type UIModeType = "display" | "edit" | "cross" | "pollen" | "";
+
+interface IUIMode {
+	genusId?: number;
 	seedPlantId: number;
 	crossId: number;
-	mode: string;  // display, edit, cross (clear)
+	mode: UIModeType;  // display, edit, cross (clear)
 }
 
 interface ISeedCrossIndexes {
 	plantIndex: number;
 	crossIndex: number;
+	mode?: UIModeType;
 }

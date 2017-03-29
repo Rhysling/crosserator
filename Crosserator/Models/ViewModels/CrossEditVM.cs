@@ -10,10 +10,9 @@ namespace Crosserator.Models.ViewModels
 	[TypeScriptModel]
 	public class CrossEditVM
 	{
-		public Cross Cross { get; set; }
-
+		public string Mode { get; set; } // display - edit - cross - ""
 		public string SeedPlantName { get; set; }
-
+		public Cross Cross { get; set; }
 
 		public List<NameValueItem> CrossPlantSL { get; set; }
 		public List<NameValueItem> CrossYearSL { get; set; }

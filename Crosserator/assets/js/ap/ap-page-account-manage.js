@@ -73,8 +73,8 @@ ap.pageAccountManage = function () {
         //		localStorage.setItem("seedCrossFilter", JSON.stringify(filterVM.filterValues));
         //});
         // Subscribes
-        ap.events.subscribe("xxxx", function (info) {
-        });
+        //ap.events.subscribe("xxxx", function (info: IUIMode) {
+        //});
     };
     // - ******************* PUBLIC *******************
     var publicObj = {

@@ -1,7 +1,9 @@
-﻿Create VIEW dbo.PlantDetail
+﻿
+CREATE VIEW [dbo].[PlantDetail]
 AS
 SELECT
 	p.[PlantId],
+	p.UserId,
 	[PlantName],
 	[GenusId],
 	[Photo],

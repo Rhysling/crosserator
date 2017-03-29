@@ -14,6 +14,11 @@ namespace Crosserator.Models
 	[ExplicitColumns]
 	public partial class CrossSummary : CrosseratorDB.Record<CrossSummary>
 	{
+		public CrossSummary()
+		{
+			ViewMode = "";
+		}
+
 		private DateTime minDate = new DateTime(1910, 1, 1);
 
 		[NPoco.Column] 
@@ -46,6 +51,7 @@ namespace Crosserator.Models
 		[NPoco.Column] 
 		public bool IsFailed { get; set; }
 
+		public string ViewMode { get; set; } // "display" | "edit" | "" (normal)
 
 		public int[] PollenPlantPictureIdsArray {
 			get

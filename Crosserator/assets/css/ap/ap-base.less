@@ -7,6 +7,12 @@
 	box-sizing: border-box;
 }
 
+html, body, .viewport {
+	width: 100%;
+	height: 98%;
+	margin: 0;
+}
+
 body {
 	background-color: @body-background-color;
 	color: @text-color;
@@ -26,15 +32,19 @@ a {
 	background-color: @base-background-color;
 	font-size: @font-size-base;
 	font-family: @font-family-sans-serif;
-
 	position: relative;
-	margin: 20px 20px 10px;
-	padding: 20px;
+	margin: 20px 20px 0;
+	padding: 20px 20px 10px;
 	max-width: 1350px;
 	box-shadow: 0 1px 12px 0 rgba(0, 0, 0, 0.5);
+	height: 100%;
+	display: flex;
+	flex-flow: column nowrap;
 }
 
 header {
+	flex: 0 auto;
+
 	.ap-banner {
 		float: left;
 	}
@@ -48,5 +58,13 @@ header {
 			line-height: 1.0;
 		}
 	}
-	.clearfix();
+
+}
+
+.ap-main {
+	flex: 1 auto;
+}
+
+footer {
+	flex: 0 auto;
 }

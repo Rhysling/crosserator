@@ -9,6 +9,7 @@ using Crosserator.FileRepos;
 using Crosserator.Repositories;
 using Crosserator.Services.FiltersAttributes;
 using Crosserator.Services.MvcHelpers;
+using System.IO;
 
 namespace Crosserator.Controllers.json
 {
@@ -19,34 +20,34 @@ namespace Crosserator.Controllers.json
 		[HttpPost]
 		public JsonNetResult Add(int plantId)
 		{
-			if (Request != null && (Request.Files.Count > 0))
+			if (Request == null || (Request.Files.Count == 0))
+				return new JsonNetResult(new { IsSuccess = false, Message = "File is missing." });
+
+			HttpPostedFileBase file = Request.Files[0];
+
+			if ((file == null) || (file.ContentLength == 0) || string.IsNullOrEmpty(file.FileName))
+				return new JsonNetResult(new { IsSuccess = false, Message = "File is missing." });
+
+			if (file.ContentType != "image/jpeg")
+				return new JsonNetResult(new { IsSuccess = false, Message = "File must be a jpeg." });
+
+			//string
+			//	fileName = file.FileName,
+			//	fileContentType = file.ContentType;
+
+			var pictureFile = new PlantPictureFile();
+
+			using (var db = new PlantPictureDb())
+				pictureFile.PictureId = db.Save(new PlantPicture { PlantId = plantId, IsDeleted = false });
+
+			using (var binaryReader = new BinaryReader(Request.Files[0].InputStream))
 			{
-				HttpPostedFileBase file = Request.Files[0];
-
-				if ((file != null) && (file.ContentLength > 0) && !string.IsNullOrEmpty(file.FileName))
-				{
-					if (file.ContentType != "image/jpeg")
-						return new JsonNetResult(new { IsSuccess = false, Message = "File must be a jpeg." });
-
-					string fileName = file.FileName;
-					string fileContentType = file.ContentType;
-
-					var pictureFile = new PlantPictureFile {
-						FileBytes = new byte[file.ContentLength]
-					};
-					file.InputStream.Read(pictureFile.FileBytes, 0, Convert.ToInt32(file.ContentLength));
-
-					using (var db = new PlantPictureDb())
-						pictureFile.PictureId = db.Save(new PlantPicture { PlantId = plantId, IsDeleted = false });
-
-					PlantPicFileRepo.SavePicture(pictureFile);
-
-					return new JsonNetResult(new { IsSuccess = true, PictureId = pictureFile.PictureId });
-				}
-
+				pictureFile.FileBytes = binaryReader.ReadBytes(Request.Files[0].ContentLength);
+				PlantPicFileRepo.SavePicture(pictureFile);
 			}
 
-			return new JsonNetResult(new { IsSuccess = false, Message = "File is missing." });
+			return new JsonNetResult(new { IsSuccess = true, PictureId = pictureFile.PictureId });
+
 		}
 
 		// POST: Pictures/Delete/5

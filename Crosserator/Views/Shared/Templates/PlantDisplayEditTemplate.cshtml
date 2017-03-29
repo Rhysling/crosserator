@@ -1,22 +1,27 @@
 ﻿@* PlantDisplayEditVM *@
 
-<script id="tplPlantDisplayEdit" type="text/template">
-
-	<div class="ap-plant-menu sk-container">
-		<div class="row">
-			<div class="ten columns">
-				<span class="h4">{{plant.plantName}}</span> &nbsp;&nbsp;--&nbsp;&nbsp;
-				<a href="#" class="js-plant-detail{{ (mode != "display") ? " u-disabled" : "" }}" data-setmode="edit">Edit Plant</a> -
-				<button type="submit" class="button-primary js-edit-save{{ (mode != "edit") ? " u-hidden" : "" }}">Save</button>
-				<a href="#" class="js-plant-detail{{ (mode == "display") ? " u-disabled" : "" }}" data-setmode="display">Cancel</a>
-			</div>
+<script id="tplDisplayEdit" type="text/template">
+	<div class="ap-displayedit">
+		<div class="ap-plant-menu sk-container" v-if="!isClearMode">
+			<div class="row">
+				<div class="ten columns">
+					<span class="h4">{{plant.plantName}}</span> &nbsp;&nbsp;--&nbsp;&nbsp;
+					<a href="#" v-show="mode == 'display'" @@click.prevent="editPlant">Edit Plant</a>
+					<span v-show="mode == 'edit'">
+						<button type="submit" class="button-primary" @@click.prevent="savePlant">Save</button>
+						<a href="#" @@click.prevent="cancelPlant">Cancel</a>
+					</span>
+				</div>
 				<div class="two columns small u-text-right">{{ genusNameFromId(plant.genusId) }}</div>
+			</div>
 		</div>
-	</div>
 
-	@Html.Partial("~/Views/Shared/Templates/PlantDisplayTemplate.cshtml")
-	@Html.Partial("~/Views/Shared/Templates/PlantEditTemplate.cshtml")
-	@Html.Partial("~/Views/Shared/Templates/PlantEditCrossTemplate.cshtml")
-	@Html.Partial("~/Views/Shared/Templates/PollenListTemplate.cshtml")
-	@Html.Partial("~/Views/Shared/Templates/PictureCarousel.cshtml")
+		@Html.Partial("~/Views/Shared/Templates/PlantDisplayTemplate.cshtml")
+		@Html.Partial("~/Views/Shared/Templates/PlantEditTemplate.cshtml")
+
+		@*
+			
+			Html.Partial("~/Views/Shared/Templates/PictureCarousel.cshtml")
+		*@
+	</div>
 </script>

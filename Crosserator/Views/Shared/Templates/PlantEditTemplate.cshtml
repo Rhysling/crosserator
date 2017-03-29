@@ -1,21 +1,19 @@
-﻿<div class="ap-plant-edit sk-container{{ (mode != "edit") ? " u-hidden" : "" }}">
+﻿<div class="ap-plant-edit sk-container" v-show="mode == 'edit'">
 	<form id="frmEditPlant">
 		<h5>Add / Edit Plant</h5>
 		<hr class="u-full-width" />
-		{{#if errors}}
-		<div class="ap-editor-errors">
-			{{#errors}}
-			<div class="ap-error">{{.}}</div>
-			{{/errors}}
-		</div>
-		{{/if}}
+		<template v-if="errors && errors.length">
+			<div class="ap-editor-errors" v-for="e in errors">
+				<div class="ap-error">{{e}}</div>
+			</div>
+		</template>
 
 		<div class="row">
 			<div class="two columns">
 				<label for="plantName">Plant Name</label>
 			</div>
 			<div class="ten columns">
-				<input class="u-full-width" type="text" placeholder="Plant Name" id="plantName" value="{{plant.plantName}}"
+				<input class="u-full-width" type="text" placeholder="Plant Name" id="plantName" v-model="plant.plantName"
 							 data-parsley-required="true"
 							 data-parsley-required-message="Required"
 							 data-parsley-length="[2, 200]"
@@ -31,10 +29,8 @@
 				<label for="genus">Genus</label>
 			</div>
 			<div class="ten columns">
-				<select value="{{plant.genusId}}" id="genus">
-					{{#genusSL}}
-					<option value="{{value}}">{{name}}</option>
-					{{/genusSL}}
+				<select v-model="plant.genusId" id="genus">
+					<option v-for="g in genusSL" :value="g.value">{{g.name}}</option>
 				</select>
 			</div>
 		</div>
@@ -44,7 +40,7 @@
 				<label for="origin">Origin</label>
 			</div>
 			<div class="ten columns">
-				<input class="u-full-width" type="text" id="origin" value="{{plant.origin}}" />
+				<input class="u-full-width" type="text" id="origin" v-model="plant.origin" />
 			</div>
 		</div>
 
@@ -53,7 +49,7 @@
 				<label for="photo">Photo</label>
 			</div>
 			<div class="ten columns">
-				<input class="u-full-width" type="text" id="photo" value="{{plant.photo}}" />
+				<input class="u-full-width" type="text" id="photo" v-model="plant.photo" />
 			</div>
 		</div>
 
@@ -62,7 +58,7 @@
 				<label for="sepals">Sepals</label>
 			</div>
 			<div class="ten columns">
-				<input class="u-full-width" type="text" id="sepals" value="{{plant.sepals}}" />
+				<input class="u-full-width" type="text" id="sepals" v-model="plant.sepals" />
 			</div>
 		</div>
 
@@ -71,7 +67,7 @@
 				<label for="reverse">Reverse</label>
 			</div>
 			<div class="ten columns">
-				<input class="u-full-width" type="text" id="reverse" value="{{plant.reverse}}" />
+				<input class="u-full-width" type="text" id="reverse" v-model="plant.reverse" />
 			</div>
 		</div>
 
@@ -80,7 +76,7 @@
 				<label for="nectaries">Nectaries</label>
 			</div>
 			<div class="ten columns">
-				<input class="u-full-width" type="text" id="nectaries" value="{{plant.nectaries}}" />
+				<input class="u-full-width" type="text" id="nectaries" v-model="plant.nectaries" />
 			</div>
 		</div>
 
@@ -89,7 +85,7 @@
 				<label for="other">Other</label>
 			</div>
 			<div class="ten columns">
-				<input class="u-full-width" type="text" id="other" value="{{plant.other}}" />
+				<input class="u-full-width" type="text" id="other" v-model="plant.other" />
 			</div>
 		</div>
 
@@ -97,15 +93,13 @@
 			<div class="two columns">
 				<label for="plantForm">Plant Form</label>
 			</div>
-			<div class="two columns">
-				<select value="{{plant.formId}}" id="plantForm" style="width:100%;">
-					{{#plantFormSL}}
-					<option value="{{value}}">{{name}}</option>
-					{{/plantFormSL}}
+			<div class="three columns">
+				<select v-model="plant.formId" id="plantForm" style="width:100%;">
+					<option v-for="f in plantFormSL" :value="f.value">{{f.name}}</option>
 				</select>
 			</div>
-			<div class="eight columns">
-				<input class="u-full-width" type="text" id="formNote" value="{{plant.formNote}}" />
+			<div class="seven columns">
+				<input class="u-full-width" type="text" id="formNote" v-model="plant.formNote" />
 			</div>
 		</div>
 
@@ -114,7 +108,7 @@
 				<label for="foliage">Foliage</label>
 			</div>
 			<div class="ten columns">
-				<input class="u-full-width" type="text" id="foliage" value="{{plant.foliage}}" />
+				<input class="u-full-width" type="text" id="foliage" v-model="plant.foliage" />
 			</div>
 		</div>
 
@@ -123,7 +117,7 @@
 				<label for="notes">Notes</label>
 			</div>
 			<div class="ten columns">
-				<textarea class="u-full-width" id="notes" value="{{plant.notes}}"></textarea>
+				<textarea class="u-full-width" id="notes" v-model="plant.notes"></textarea>
 			</div>
 		</div>
 
@@ -132,7 +126,7 @@
 				<label for="acquiredFrom">Acquired From</label>
 			</div>
 			<div class="ten columns">
-				<input class="u-full-width" type="text" id="acquiredFrom" value="{{plant.acquiredFrom}}" />
+				<input class="u-full-width" type="text" id="acquiredFrom" v-model="plant.acquiredFrom" />
 			</div>
 		</div>
 
@@ -141,7 +135,7 @@
 				<label for="acquiredDateDisp">Acquired Date</label>
 			</div>
 			<div class="ten columns">
-				<input class="u-full-width" type="text" placeholder="mm/dd/yy(yy)" id="acquiredDateDisp" value="{{plant.acquiredDateDisp}}"
+				<input class="u-full-width" type="text" placeholder="mm/dd/yy(yy)" id="acquiredDateDisp" v-model="plant.acquiredDateDisp"
 							 data-parsley-required="false"
 							 data-parsley-datetime="true"
 							 data-parsley-datetime-message="Must be a valid date"
@@ -154,10 +148,8 @@
 				<label for="plantStatus">Status</label>
 			</div>
 			<div class="ten columns">
-				<select value="{{plant.plantStatusId}}" id="plantStatus">
-					{{#plantStatusSL}}
-					<option value="{{value}}">{{name}}</option>
-					{{/plantStatusSL}}
+				<select v-model="plant.plantStatusId" id="plantStatus">
+					<option v-for="s in plantStatusSL" :value="s.value">{{s.name}}</option>
 				</select>
 			</div>
 		</div>
@@ -178,7 +170,7 @@
 				&nbsp;
 			</div>
 			<div class="ten columns">
-				<button type="submit" class="button-primary js-edit-save">Save</button> - <a href="#" class="js-plant-detail" data-setmode="display">Cancel</a>
+				<button type="submit" class="button-primary" @@click.prevent="savePlant">Save</button> - <a href="#"  @@click.prevent="cancelPlant">Cancel</a>
 			</div>
 		</div>
 

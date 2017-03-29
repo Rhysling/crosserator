@@ -1,5 +1,6 @@
 ﻿CREATE TABLE [dbo].[Plants] (
     [PlantId]       INT           IDENTITY (1, 1) NOT NULL,
+    [UserId]        INT           NOT NULL,
     [PlantName]     VARCHAR (255) NOT NULL,
     [GenusId]       INT           NOT NULL,
     [Photo]         VARCHAR (255) NULL,
@@ -19,10 +20,13 @@
     [PlantStatusId] INT           NOT NULL,
     [IsDeleted]     BIT           NOT NULL,
     CONSTRAINT [PK_Plants] PRIMARY KEY CLUSTERED ([PlantId] ASC),
+    CONSTRAINT [FK_Plants_AspNetUsers] FOREIGN KEY ([UserId]) REFERENCES [dbo].[AspNetUsers] ([Id]),
     CONSTRAINT [FK_Plants_GeneraEnum] FOREIGN KEY ([GenusId]) REFERENCES [dbo].[GeneraEnum] ([Id]),
     CONSTRAINT [FK_Plants_PlantFormEnum] FOREIGN KEY ([FormId]) REFERENCES [dbo].[PlantFormEnum] ([Id]),
     CONSTRAINT [FK_Plants_PlantStatusEnum] FOREIGN KEY ([PlantStatusId]) REFERENCES [dbo].[PlantStatusEnum] ([Id])
 );
+
+
 
 
 GO

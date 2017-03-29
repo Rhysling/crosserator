@@ -13,16 +13,16 @@ namespace Crosserator.Models.ViewModels
 	{
 		public PlantListFilterVM ()
 		{
-			this.GenusSL = ApLists.GetGeneraEnumList(null, null);
-			this.StatusSL = ApLists.GetPlantStatusEnumList("All", null);
+			GenusSL = ApLists.GetGeneraEnumList(null, null);
+			StatusSL = ApLists.GetPlantStatusEnumList("All", null);
 
-			this.FilterValues = new Core.PlantListFilter();
-			this.FilterValues.GenusId = 1;
-			this.FilterValues.Status = (int)PlantStatusEnum.Live;
-			this.FilterValues.IncludeFailed = true;
+			FilterValues = new PlantListFilter();
+			FilterValues.GenusId = 1;
+			FilterValues.Status = (int)PlantStatusEnum.Live;
+			FilterValues.IncludeFailed = true;
 
 		}
-		public Core.PlantListFilter FilterValues { get; set; }
+		public PlantListFilter FilterValues { get; set; }
 
 		public List<NameValueItem> GenusSL { get; set; }
 		public List<NameValueItem> StatusSL { get; set; }

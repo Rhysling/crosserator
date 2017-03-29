@@ -14,6 +14,11 @@ namespace Crosserator.Models
 	[ExplicitColumns]
 	public partial class PlantDetail : Plant
 	{
+		public PlantDetail()
+		{
+			PictureIds = "";
+		}
+
 		[NPoco.Column]
 		public string PictureIds { get; set; }
 
@@ -28,10 +33,10 @@ namespace Crosserator.Models
 		{
 			get
 			{
-				if (String.IsNullOrWhiteSpace(this.PictureIds))
-					return null;
+				if (String.IsNullOrWhiteSpace(PictureIds))
+					return new int[0];
 
-				return this.PictureIds.Split(',').Select(a => Int32.Parse(a)).ToArray();
+				return PictureIds.Split(',').Select(a => Int32.Parse(a)).ToArray();
 			}
 		}
 	}

@@ -1,18 +1,20 @@
 ﻿CREATE TABLE [dbo].[AspNetUsers] (
-    [Id]                   NVARCHAR (128) NOT NULL,
-    [Email]                NVARCHAR (256) NULL,
-    [EmailConfirmed]       BIT            NOT NULL,
-    [PasswordHash]         NVARCHAR (MAX) NULL,
-    [SecurityStamp]        NVARCHAR (MAX) NULL,
-    [PhoneNumber]          NVARCHAR (MAX) NULL,
-    [PhoneNumberConfirmed] BIT            NOT NULL,
-    [TwoFactorEnabled]     BIT            NOT NULL,
-    [LockoutEndDateUtc]    DATETIME       NULL,
-    [LockoutEnabled]       BIT            NOT NULL,
-    [AccessFailedCount]    INT            NOT NULL,
-    [UserName]             NVARCHAR (256) NOT NULL,
+    [Id]                   INT             IDENTITY (1, 1) NOT NULL,
+    [Email]                NVARCHAR (255)  NULL,
+    [EmailConfirmed]       BIT             NOT NULL,
+    [PasswordHash]         NVARCHAR (4000) NULL,
+    [SecurityStamp]        NVARCHAR (4000) NULL,
+    [PhoneNumber]          NVARCHAR (255)  NULL,
+    [PhoneNumberConfirmed] BIT             NOT NULL,
+    [TwoFactorEnabled]     BIT             NOT NULL,
+    [LockoutEndDateUtc]    DATETIME        NULL,
+    [LockoutEnabled]       BIT             NOT NULL,
+    [AccessFailedCount]    INT             NOT NULL,
+    [UserName]             NVARCHAR (255)  NOT NULL,
     CONSTRAINT [PK_dbo.AspNetUsers] PRIMARY KEY CLUSTERED ([Id] ASC)
 );
+
+
 
 
 GO

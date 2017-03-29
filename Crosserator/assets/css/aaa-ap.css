@@ -2224,7 +2224,7 @@ h6,
 /* Structure
 –––––––––––––––––––––––––––––––––––––––––––––––––– */
 header {
-  margin: 0 0 1rem;
+  margin: 0;
 }
 section {
   margin: 0 0 1rem;
@@ -2507,7 +2507,7 @@ hr {
 }
 @media (min-width: 550px) {
   header {
-    margin: 0 0 1rem;
+    margin: 0;
   }
   section {
     margin: 0 0 1rem;
@@ -2515,7 +2515,7 @@ hr {
 }
 @media (min-width: 750px) {
   header {
-    margin: 0 0 1.5rem;
+    margin: 0;
   }
   section {
     margin: 0 0 1.5rem;
@@ -4102,6 +4102,13 @@ button.toast-close-button {
   -webkit-box-sizing: border-box;
   box-sizing: border-box;
 }
+html,
+body,
+.viewport {
+  width: 100%;
+  height: 98%;
+  margin: 0;
+}
 body {
   background-color: #e6e6e6;
   color: #333333;
@@ -4119,10 +4126,16 @@ a:hover {
   font-size: 14px;
   font-family: Verdana, Arial, Helvetica, sans-serif;
   position: relative;
-  margin: 20px 20px 10px;
-  padding: 20px;
+  margin: 20px 20px 0;
+  padding: 20px 20px 10px;
   max-width: 1350px;
   box-shadow: 0 1px 12px 0 rgba(0, 0, 0, 0.5);
+  height: 100%;
+  display: flex;
+  flex-flow: column nowrap;
+}
+header {
+  flex: 0 auto;
 }
 header .ap-banner {
   float: left;
@@ -4135,94 +4148,80 @@ header .ap-title h6 {
   font-weight: bold;
   line-height: 1.0;
 }
-header:before,
-header:after {
-  content: " ";
-  display: table;
+.ap-main {
+  flex: 1 auto;
 }
-header:after {
-  clear: both;
+footer {
+  flex: 0 auto;
 }
-header:before,
-header:after {
-  content: " ";
-  display: table;
-}
-header:after {
-  clear: both;
-}
-.ap-plantlist-filter {
+.ap-panel-filter {
+  position: relative;
   background-color: #ffffc0;
   border: 1px solid #333333;
+  padding: 5px;
 }
-.ap-plantlist-filter > div {
-  margin: 5px;
+.ap-panel-wrapper {
+  display: flex;
+  flex-flow: row wrap;
+  border-right: 1px solid #333333;
+  border-bottom: 1px solid #333333;
 }
-.ap-plantlist-wrapper:before,
-.ap-plantlist-wrapper:after {
-  content: " ";
-  display: table;
-}
-.ap-plantlist-wrapper:after {
-  clear: both;
-}
-.ap-plantlist-wrapper:before,
-.ap-plantlist-wrapper:after {
-  content: " ";
-  display: table;
-}
-.ap-plantlist-wrapper:after {
-  clear: both;
-}
-.ap-plantlist {
-  border: 1px solid #333333;
+.ap-panel-list {
+  position: relative;
+  flex: 0 auto;
+  border-left: 1px solid #333333;
+  border-right: 1px solid #333333;
   float: left;
   overflow-x: hidden;
   overflow-y: scroll;
-  width: 450px;
+  max-width: 450px;
 }
-.ap-plantlist tr.ap-seedplant-row {
+.ap-panel-list tr.ap-seedplant-row {
   border-top: 2px solid #222222;
 }
-.ap-plantlist tr.ap-seedplant-row td {
+.ap-panel-list tr.ap-seedplant-row td {
   padding: 5px 3px 0 0;
 }
-.ap-plantlist tr.ap-seedplant-row td:first-of-type {
+.ap-panel-list tr.ap-seedplant-row td:first-of-type {
   padding-left: 3px;
 }
-.ap-plantlist tr.ap-seedplant-row img {
+.ap-panel-list tr.ap-seedplant-row img {
   height: 14px;
   width: auto;
 }
-.ap-plantlist tr.ap-seedplant-row:first-of-type {
+.ap-panel-list tr.ap-seedplant-row:first-of-type {
   border-top: 0;
 }
-.ap-plantlist tr.ap-cross-row td {
+.ap-panel-list tr.ap-cross-row td {
   padding: 0 3px 0 0;
 }
-.ap-plantlist tr.ap-cross-row td:first-of-type {
+.ap-panel-list tr.ap-cross-row td:first-of-type {
   padding-left: 8px;
 }
-.ap-plantlist tr.ap-cross-row:last-of-type {
+.ap-panel-list tr.ap-cross-row:last-of-type {
   border-bottom: 0;
   margin-bottom: 4px;
 }
-.ap-plantlist table {
+.ap-panel-list table {
   background-color: White;
 }
-.ap-plantlist .ap-row-edit {
+.ap-panel-list .ap-row-edit {
   background-color: #f2dede;
 }
-.ap-plantlist .ap-row-display {
+.ap-panel-list .ap-row-display {
   background-color: #d9edf7;
 }
-.ap-plantlist tr:hover {
+.ap-panel-list tr:hover {
   background-color: #e6e6e6;
 }
-.ap-plantlist-aside {
+.ap-panel-detail {
+  flex: 1 150px;
+  min-width: 150px;
   overflow-y: scroll;
 }
-.ap-plantlist-filter-cover {
+.ap-panel-filter-cover,
+.ap-panel-list-cover,
+.ap-panel-detail-cover {
   background-color: rgba(0, 0, 0, 0.4);
   z-index: 1000;
   position: absolute;
@@ -4230,13 +4229,15 @@ header:after {
   left: 0;
   display: none;
 }
-.ap-plantlist-cover {
+.ap-loading {
   background-color: rgba(0, 0, 0, 0.4);
-  z-index: 1000;
+  z-index: 2000;
   position: absolute;
   top: 0;
   left: 0;
-  display: none;
+  width: 100%;
+  height: 100%;
+  text-align: center;
 }
 .ap-login,
 .ap-register,
@@ -4329,8 +4330,9 @@ header:after {
 .ap-plant-edit label {
   font-weight: bold;
 }
-.ap-plant-cross-edit {
+.ap-crossedit {
   background-color: #f2def2;
+  /*height: 100%;*/
   border: 1px solid #85c5e5;
   margin: 0;
   padding: 10px;

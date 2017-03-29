@@ -2,24 +2,29 @@
 @import "../aaa-mixins.less";
 
 
-.ap-plantlist-filter {
+.ap-panel-filter {
+	position: relative;
 	background-color: @filter-background-color;
 	border: 1px solid @gray-dark;
-	> div {
-		margin: 5px;
-	}
+	padding: 5px;
 }
 
-.ap-plantlist-wrapper {
-	.clearfix();
+.ap-panel-wrapper {
+	display: flex;
+	flex-flow: row wrap;
+	border-right: 1px solid @gray-dark;
+	border-bottom: 1px solid @gray-dark;
 }
 
-.ap-plantlist {
-	border: 1px solid @gray-dark;
+.ap-panel-list {
+	position: relative;
+	flex: 0 auto;
+	border-left: 1px solid @gray-dark;
+	border-right: 1px solid @gray-dark;
 	float: left;
 	overflow-x: hidden;
 	overflow-y: scroll;
-	width: 450px;
+	max-width: 450px;
 
 	tr.ap-seedplant-row {
 		border-top: 2px solid @gray-darker;
@@ -27,6 +32,7 @@
 		td {
 			padding: 5px 3px 0 0;
 		}
+
 		td:first-of-type {
 			padding-left: 3px;
 		}
@@ -45,6 +51,7 @@
 		td {
 			padding: 0 3px 0 0;
 		}
+
 		td:first-of-type {
 			padding-left: 8px;
 		}
@@ -63,26 +70,27 @@
 	}
 
 	.ap-row-edit {
-		background-color:@plant-edit-row-background-color;
+		background-color: @plant-edit-row-background-color;
 	}
 
 	.ap-row-display {
-		background-color:@plant-display-row-background-color;
+		background-color: @plant-display-row-background-color;
 	}
 
 	tr:hover {
 		background-color: @gray-lighter;
 	}
-
 }
 
-.ap-plantlist-aside {
+.ap-panel-detail {
+	flex: 1 150px;
+	min-width: 150px;
 	overflow-y: scroll;
-	// height: 100%; (set in js)
 }
 
-
-.ap-plantlist-filter-cover {
+.ap-panel-filter-cover,
+.ap-panel-list-cover,
+.ap-panel-detail-cover {
 	background-color: rgba(0, 0, 0, 0.4);
 	z-index: 1000;
 	position: absolute;
@@ -91,11 +99,13 @@
 	display: none;
 }
 
-.ap-plantlist-cover {
+.ap-loading {
 	background-color: rgba(0, 0, 0, 0.4);
-	z-index: 1000;
+	z-index: 2000;
 	position: absolute;
 	top: 0;
 	left: 0;
-	display: none;
+	width: 100%;
+	height: 100%;
+	text-align: center;
 }

@@ -1,7 +1,9 @@
+type IEventTopicType = "RefreshList" | "SetUIMode" | "DisplayPlant" | "DisplayPollenList" | "EditPlant" | "EditCross" | "PlantlistFilterBuilt" | "SeedcrosslistBuilt" | "DisplayEditBuilt";
+
 interface Iap {
 	// DWB-PubSub
 	events: {
-		publish: (topic: string, info: any) => void
-		subscribe: (topic: string, listener: (info: any) => void) => { remove: () => void }
+		publish: (topic: IEventTopicType, info: any) => void
+		subscribe: (topic: IEventTopicType, listener: (info: any) => void) => { remove: () => void }
 	};
 }

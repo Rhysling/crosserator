@@ -107,10 +107,10 @@ ap.pageAccountManage = function () {
 
 		// Subscribes
 
-		ap.events.subscribe("xxxx", function (info: IUIMode) {
+		//ap.events.subscribe("xxxx", function (info: IUIMode) {
 			
 
-		});
+		//});
 
 	};
 
@@ -251,8 +251,6 @@ ap.pageAccountManage = function () {
 					}
 				}
 			});
-
-			
 
 			//tplFilter = $("#tplFilter").html();
 			//tplList = $("#tplList").html();

@@ -11,9 +11,10 @@ namespace Crosserator.Models.Core
 	{
 		public PlantListFilter()
 		{
-			this.GenusId = 1; // Hellebore
-			this.Status = 0; // All
-			this.IncludeFailed = true;
+			GenusId = 1; // Hellebore
+			PlantNameLike = "";
+			Status = 0; // All
+			IncludeFailed = true;
 		}
 
 		public int GenusId { get; set; }

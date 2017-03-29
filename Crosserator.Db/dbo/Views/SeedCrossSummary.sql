@@ -1,7 +1,9 @@
-﻿CREATE VIEW [dbo].[SeedCrossSummary]
+﻿
+CREATE VIEW [dbo].[SeedCrossSummary]
 AS
 SELECT
 	sp.GenusId,
+	sp.UserId,
 	sp.PlantId AS SeedPlantId,
 	sp.PlantName AS SeedPlantName,
 	sp.PlantStatusId,

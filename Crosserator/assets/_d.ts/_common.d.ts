@@ -1,9 +1,9 @@
 ﻿/// <reference path="rpk-utilities.d.ts" />
 /// <reference path="jquery-extensions.d.ts" />
 /// <reference path="dwb-pubsub.d.ts" />
-/// <reference path="ractive.d.ts" />
 /// <reference path="parsleyjs.d.ts" />
 /// <reference path="sweet-alert.d.ts" />
+/// <reference path="vue-global.d.ts" />
 
 /// <reference path="generated/manualmodels.d.ts" />
 /// <reference path="../../node_modules/@types/jquery/index.d.ts" />
@@ -29,16 +29,27 @@ interface Iap {
 		getUIState(): IUIMode;
 	}
 
-	seedcrosslist: {
+	vwFilter: {
+		init(): void;
+	}
+
+	vwSeedCrossList: {
 		init(): void;
 		updatePlant(plantSummary: ISeedPlantSummary): void;
 		updateCross(crossSummary: ICrossSummary): void;
 		removeCross(plantId: number, crossId: number): void;
 	}
 
-	plantdisplayedit: {
+	vwDisplayEdit: {
 		init(): void;
-		setIsBuilt(val: boolean): void;
+	}
+
+	vwCrossEdit: {
+		init(): void;
+	}
+
+	vwPollenList: {
+		init(): void;
 	}
 
 	modalCarousel: {

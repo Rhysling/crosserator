@@ -189,6 +189,24 @@
       <DependentUpon>toastr.css</DependentUpon>
     </Content>
     <Content Include="assets\images\crosserator-280x40.png" />
+    <Content Include="assets\js\ap\ap-vw-crossedit.js">
+      <DependentUpon>ap-vw-crossedit.ts</DependentUpon>
+    </Content>
+    <Content Include="assets\js\ap\ap-vw-crossedit.js.map">
+      <DependentUpon>ap-vw-crossedit.js</DependentUpon>
+    </Content>
+    <Content Include="assets\js\ap\ap-vw-displayedit.js">
+      <DependentUpon>ap-vw-displayedit.ts</DependentUpon>
+    </Content>
+    <Content Include="assets\js\ap\ap-vw-filter.js">
+      <DependentUpon>ap-vw-filter.ts</DependentUpon>
+    </Content>
+    <Content Include="assets\js\ap\ap-vw-pollenlist.js">
+      <DependentUpon>ap-vw-pollenlist.ts</DependentUpon>
+    </Content>
+    <Content Include="assets\js\ap\ap-vw-seedcrosslist.js">
+      <DependentUpon>ap-vw-seedcrosslist.ts</DependentUpon>
+    </Content>
     <Content Include="assets\js\npmlib\toastr.js" />
     <Content Include="assets\js\npmlib\toastr.js.map">
       <DependentUpon>toastr.min.js</DependentUpon>
@@ -259,12 +277,6 @@
     <Content Include="assets\js\ap\ap-page-account-manage.js.map">
       <DependentUpon>ap-page-account-manage.js</DependentUpon>
     </Content>
-    <Content Include="assets\js\ap\ap-plantdisplayedit.js">
-      <DependentUpon>ap-plantdisplayedit.ts</DependentUpon>
-    </Content>
-    <Content Include="assets\js\ap\ap-seedcrosslist.js">
-      <DependentUpon>ap-seedcrosslist.ts</DependentUpon>
-    </Content>
     <Content Include="assets\js\ap\ap-ui.js">
       <DependentUpon>ap-ui.ts</DependentUpon>
     </Content>
@@ -316,9 +328,6 @@
       <LastGenOutput>GeneratedModels.d.ts</LastGenOutput>
     </Content>
     <Content Include="assets\css\lib\parsley.less" />
-    <Content Include="assets\js\ap\ap-seedcrosslist.js.map">
-      <DependentUpon>ap-seedcrosslist.js</DependentUpon>
-    </Content>
     <Content Include="assets\css\lib\skeleton.less" />
     <Content Include="assets\css\lib\pure-forms.less" />
     <Content Include="assets\js\ap\ap-ui.js.map">
@@ -329,9 +338,6 @@
     </Content>
     <Content Include="assets\js\lib\dwb-pubsub.js.map">
       <DependentUpon>dwb-pubsub.js</DependentUpon>
-    </Content>
-    <Content Include="assets\js\ap\ap-plantdisplayedit.js.map">
-      <DependentUpon>ap-plantdisplayedit.js</DependentUpon>
     </Content>
     <Content Include="assets\css\ap\ap-plant-displayedit.less" />
     <Content Include="assets\components\carousel-modal\css\ap-modal-carousel.less" />
@@ -365,6 +371,18 @@
     <Content Include="assets\css\lib\pure-buttons.less" />
     <Content Include="assets\js\ap\tp.js.map">
       <DependentUpon>tp.js</DependentUpon>
+    </Content>
+    <Content Include="assets\js\ap\ap-vw-filter.js.map">
+      <DependentUpon>ap-vw-filter.js</DependentUpon>
+    </Content>
+    <Content Include="assets\js\ap\ap-vw-seedcrosslist.js.map">
+      <DependentUpon>ap-vw-seedcrosslist.js</DependentUpon>
+    </Content>
+    <Content Include="assets\js\ap\ap-vw-displayedit.js.map">
+      <DependentUpon>ap-vw-displayedit.js</DependentUpon>
+    </Content>
+    <Content Include="assets\js\ap\ap-vw-pollenlist.js.map">
+      <DependentUpon>ap-vw-pollenlist.js</DependentUpon>
     </Content>
     <None Include="compilerconfig.json" />
     <None Include="compilerconfig.json.defaults">
@@ -492,22 +510,19 @@
     <Content Include="packages.config" />
     <Content Include="Views\Shared\_LayoutMain.cshtml" />
     <Content Include="Views\_ViewStart.cshtml" />
-    <Content Include="Views\Home\Index.cshtml" />
-    <Content Include="Views\Shared\Templates\PlantListFilterVmJson.cshtml" />
-    <Content Include="Views\Shared\Templates\PlantListFilterTemplate.cshtml" />
     <Content Include="Views\Shared\Templates\SeedCrossListTemplate.cshtml" />
     <Content Include="Views\Shared\Templates\PlantEditTemplate.cshtml" />
     <Content Include="Views\Shared\Templates\PlantDisplayEditTemplate.cshtml" />
     <Content Include="Views\Shared\Templates\PlantDisplayTemplate.cshtml" />
     <Content Include="Views\Shared\Templates\PictureCarousel.cshtml" />
-    <Content Include="Views\Shared\Templates\PlantEditCrossTemplate.cshtml" />
+    <Content Include="Views\Shared\Templates\PlantCrossEditTemplate.cshtml" />
     <Content Include="Views\Shared\Templates\PollenListTemplate.cshtml" />
     <Content Include="Views\Account\Login.cshtml" />
     <Content Include="Views\Account\Register.cshtml" />
     <Content Include="Views\Account\Manage.cshtml" />
     <Content Include="Views\Account\ForgotPassword.cshtml" />
     <Content Include="Views\Account\ForgotPasswordConfirmation.cshtml" />
-    <Content Include="Views\Home\Index2.cshtml" />
+    <Content Include="Views\Home\Index.cshtml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -527,9 +542,14 @@
   </ItemGroup>
   <ItemGroup>
     <TypeScriptCompile Include="assets\js\ap\ap-page-account-manage.ts" />
-    <TypeScriptCompile Include="assets\js\ap\ap-plantdisplayedit.ts" />
-    <TypeScriptCompile Include="assets\js\ap\ap-seedcrosslist.ts" />
     <TypeScriptCompile Include="assets\js\ap\ap-ui.ts" />
+    <TypeScriptCompile Include="assets\js\ap\ap-vw-crossedit.ts">
+      <SubType>Code</SubType>
+    </TypeScriptCompile>
+    <TypeScriptCompile Include="assets\js\ap\ap-vw-displayedit.ts" />
+    <TypeScriptCompile Include="assets\js\ap\ap-vw-filter.ts" />
+    <TypeScriptCompile Include="assets\js\ap\ap-vw-pollenlist.ts" />
+    <TypeScriptCompile Include="assets\js\ap\ap-vw-seedcrosslist.ts" />
     <TypeScriptCompile Include="assets\js\ap\ap.ts" />
     <TypeScriptCompile Include="assets\js\ap\tp.ts" />
     <TypeScriptCompile Include="assets\js\lib\dwb-pubsub.ts" />

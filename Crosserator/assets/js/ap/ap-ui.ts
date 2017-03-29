@@ -1,21 +1,27 @@
 ﻿/// <reference path="../../_d.ts/_common.d.ts" />
 
-ap.ui = (function () {
+ap.ui = function () {
 
 	"use strict";
 
 
 	// - ************ PRIVATE VARIABLES ************
 	var win: JQuery,
-		divPlantListFilter: JQuery,
-		divPlantList: JQuery,
-		divPlantListAside: JQuery,
-		divPlantListFilterCover: JQuery,
-		divPlantListCover: JQuery;
+			divFilter: JQuery,
+			divList: JQuery,
+			divDetail: JQuery,
+			divWrapper: JQuery,
+			divFilterCover: JQuery,
+			divListCover: JQuery,
+			divDetailCover: JQuery;
 
-	var currentUIMode: IUIMode = {
-		seedPlantId: 0,
-		crossId: 0,
+	var verticalEase = 270,
+		minWinWidth = 700;
+
+	var uiState: IUIMode = {
+		genusId: 1,
+		seedPlantId: -1,
+		crossId: -1,
 		mode: ""
 	};
 
@@ -26,31 +32,40 @@ ap.ui = (function () {
 	// *** UI Behaviors -------------------------------------
 	//
 
-	var resizeContainers = function () {
-		var horizontalEase = 600,
-			verticalEase = 245,
-			newWidth = win.width() - horizontalEase,
-			newHeight = win.height() - verticalEase;
+	var resizeContainers = _.debounce(function () {
 
-		if (newWidth < 150) {
-			divPlantListAside.hide();
+		var wrapperHeight = win.height() - verticalEase;
+		divWrapper.height(wrapperHeight);
+
+
+		// *** Filter Cover ***
+		var w = divFilter.width() + 10;
+		var h = divFilter.height() + 10;
+		divFilterCover.width(w);
+		divFilterCover.height(h);
+
+		// *** List Cover ***
+		w = divList.width();
+		h = wrapperHeight;
+
+		divListCover.width(w);
+		divListCover.height(h);
+
+
+		// *** DisplayEdit  & Cover ***
+
+		// Hide if narrow
+		if (win.width() < minWinWidth) {
+			divDetail.hide();
+			divDetailCover.width(150);
+		} else {
+			divDetail.show();
+			w = divDetail.width();
+			divDetailCover.width(w);
+			divDetailCover.height(h);
 		}
-		else {
-			//divPlantListAside.width(newWidth);
-			divPlantListAside.show();
-		}
 
-		divPlantList.height(newHeight);
-		divPlantListAside.height(newHeight);
-
-		divPlantListFilterCover.css(divPlantListFilter.position());
-		divPlantListFilterCover.width(divPlantListFilter.width());
-		divPlantListFilterCover.height(divPlantListFilter.height());
-
-		divPlantListCover.css(divPlantList.position());
-		divPlantListCover.width(divPlantList.width());
-		divPlantListCover.height(divPlantList.height());
-	};
+	}, 50);
 
 	// ***
 	// *** UI Events -------------------------------------
@@ -64,20 +79,19 @@ ap.ui = (function () {
 
 		// Subscribes
 
+		// Bind elements after UI built
+
 		ap.events.subscribe("SetUIMode", function (info: IUIMode) {
 			if (info.mode == "edit" || info.mode == "cross") {
-				divPlantListFilterCover.addClass("u-displayed");
-				divPlantListCover.addClass("u-displayed");
+				divFilterCover.addClass("u-displayed");
+				divListCover.addClass("u-displayed");
 			}
 			else {
-				divPlantListFilterCover.removeClass("u-displayed");
-				divPlantListCover.removeClass("u-displayed");
+				divFilterCover.removeClass("u-displayed");
+				divListCover.removeClass("u-displayed");
 			}
 
-			if (info.mode == "clear")
-				divPlantListAside.html("");
-
-			_.assign(currentUIMode, info);
+			uiState = info;
 		});
 
 	};
@@ -90,24 +104,26 @@ ap.ui = (function () {
 		init: function () {
 
 			// ui
-			divPlantListFilter = $(".ap-plantlist-filter");
-			divPlantList = $(".ap-plantlist");
-			divPlantListAside = $(".ap-plantlist-aside");
-			divPlantListFilterCover = $(".ap-plantlist-filter-cover");
-			divPlantListCover = $(".ap-plantlist-cover");
+
 			win = $(window);
+			divFilter = $(".ap-panel-filter");
+			divFilterCover = $(".ap-panel-filter-cover");
+			divWrapper = $(".ap-panel-wrapper");
+			divList = $(".ap-panel-list");
+			divListCover = $(".ap-panel-list-cover");
+			divDetail = $(".ap-panel-detail");
+			divDetailCover = $(".ap-panel-detail-cover");
 
 			bindEvents();
-
-			ap.seedcrosslist.init();
 			resizeContainers();
 		},
 
-		getUIState: function () {
-			return currentUIMode;
+		getUIState(): IUIMode {
+			return uiState;
 		}
+
 	};
 
 	return publicObj;
 
-} ());
+}();

@@ -53,6 +53,29 @@ interface ICrossCount {
 	//Excluded- update : number;
 }
 
+interface ICrossStat {
+	crossNumberYear : number;
+	failedCount : number;
+	genus : string;
+	genusId : number;
+	okCount : number;
+	//Excluded- repo : any;
+	userId : number;
+	// ***** Methods *****
+	//Excluded- delete : number;
+	//Excluded- exists : boolean;
+	//Excluded- fetch : ICrossStat[];
+	//Excluded- first : ICrossStat;
+	//Excluded- firstOrDefault : ICrossStat;
+	//Excluded- insert : any;
+	//Excluded- page : ICrossStat;
+	//Excluded- query : ICrossStat;
+	//Excluded- single : ICrossStat;
+	//Excluded- singleOrDefault : ICrossStat;
+	//Excluded- skipTake : ICrossStat[];
+	//Excluded- update : number;
+}
+
 interface ICrossSummary {
 	crossDate : any;
 	crossDateDisp : string;
@@ -67,6 +90,7 @@ interface ICrossSummary {
 	//Excluded- repo : any;
 	seedPlantId : number;
 	threadColor : string;
+	viewMode : string;
 	// ***** Methods *****
 	//Excluded- delete : number;
 	//Excluded- exists : boolean;
@@ -110,6 +134,7 @@ interface IPlantDetail {
 	//Excluded- repo : any;
 	reverse : string;
 	sepals : string;
+	userId : number;
 	// ***** Methods *****
 	//Excluded- delete : number;
 	//Excluded- exists : boolean;
@@ -184,6 +209,7 @@ interface ISeedCrossSummary {
 	seedPlantPictureIdsArray : number[];
 	seedPlantPollenCount : number;
 	threadColor : string;
+	userId : number;
 	// ***** Methods *****
 	//Excluded- delete : number;
 	//Excluded- exists : boolean;
@@ -199,6 +225,32 @@ interface ISeedCrossSummary {
 	//Excluded- update : number;
 }
 
+interface ISeedPlantStat {
+	dead : number;
+	deadPics : number;
+	genus : string;
+	genusId : number;
+	live : number;
+	livePics : number;
+	//Excluded- repo : any;
+	sold : number;
+	soldPics : number;
+	userId : number;
+	// ***** Methods *****
+	//Excluded- delete : number;
+	//Excluded- exists : boolean;
+	//Excluded- fetch : ISeedPlantStat[];
+	//Excluded- first : ISeedPlantStat;
+	//Excluded- firstOrDefault : ISeedPlantStat;
+	//Excluded- insert : any;
+	//Excluded- page : ISeedPlantStat;
+	//Excluded- query : ISeedPlantStat;
+	//Excluded- single : ISeedPlantStat;
+	//Excluded- singleOrDefault : ISeedPlantStat;
+	//Excluded- skipTake : ISeedPlantStat[];
+	//Excluded- update : number;
+}
+
 interface ISeedPlantSummary {
 	crossSummaries : ICrossSummary[];
 	genusId : number;
@@ -209,6 +261,7 @@ interface ISeedPlantSummary {
 	plantStatusId : number;
 	pollenCount : number;
 	//Excluded- repo : any;
+	viewMode : string;
 	// ***** Methods *****
 	//Excluded- delete : number;
 	//Excluded- exists : boolean;
@@ -254,12 +307,12 @@ interface ICrossEditVM {
 	crossPlantSL : INameValueItem[];
 	crossYearSL : INameValueItem[];
 	errors : string[];
+	mode : string;
 	seedPlantName : string;
 }
 
 interface IPlantDisplayEditVM {
 	allIdsNames : INameValueItem[];
-	crossEditVM : ICrossEditVM;
 	crossListForPollen : ISeedCrossSummary[];
 	errors : string[];
 	genusSL : INameValueItem[];

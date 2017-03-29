@@ -5,12 +5,12 @@
 .ap-plantlist-filter > div {
   margin: 5px;
 }
-.ap-plantlist-wrapper:before,
-.ap-plantlist-wrapper:after {
+.ap-panel-wrapper:before,
+.ap-panel-wrapper:after {
   content: " ";
   display: table;
 }
-.ap-plantlist-wrapper:after {
+.ap-panel-wrapper:after {
   clear: both;
 }
 .ap-plantlist {
@@ -61,7 +61,7 @@
 .ap-plantlist-aside {
   overflow-y: scroll;
 }
-.ap-plantlist-filter-cover {
+.ap-panel-filter-cover {
   background-color: rgba(0, 0, 0, 0.4);
   z-index: 1000;
   position: absolute;
@@ -69,7 +69,7 @@
   left: 0;
   display: none;
 }
-.ap-plantlist-cover {
+.ap-panel-list-cover {
   background-color: rgba(0, 0, 0, 0.4);
   z-index: 1000;
   position: absolute;

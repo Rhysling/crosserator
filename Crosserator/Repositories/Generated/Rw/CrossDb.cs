@@ -9,9 +9,16 @@ namespace Crosserator.Repositories
 {
 	public class CrossDb : RepositoryBase
 	{
-		public bool IsUniqueCrossNumber(int crossId, int crossNumberYear, int crossNumber)
+		public bool IsUniqueCrossNumber(int userId, int crossId, int crossNumberYear, int crossNumber)
 		{
-			var count = db.ExecuteScalar<int>("SELECT COUNT(1) FROM Crosses WHERE ((CrossId <> @0) AND (CrossNumberYear = @1) AND (CrossNumber = @2) AND (IsDeleted = 0))", crossId, crossNumberYear, crossNumber);
+			string sql = @"
+				SELECT COUNT(1)
+				FROM Crosses c
+				INNER JOIN Plants sp
+				ON (c.SeedPlantId = sp.PlantId)
+				WHERE (c.CrossId <> @0) AND (sp.UserId = @1) AND (c.CrossNumberYear = @2) AND (c.CrossNumber = @3) AND (IsDeleted = 0)";
+
+			var count = db.ExecuteScalar<int>(sql, crossId, userId, crossNumberYear, crossNumber);
 			return count == 0;
 		}
 
@@ -73,10 +80,10 @@ namespace Crosserator.Repositories
 			string sql ="DECLARE @@MaxId int; ";
 			sql += "SELECT @@MaxId = MAX(CrossId) FROM Crosses; ";
 			sql += "DBCC CHECKIDENT ('Crosses', RESEED, @@MaxId) WITH NO_INFOMSGS;";
-			
+
 			db.Execute(sql);
 		}
 
 	}
-}	
+}
 

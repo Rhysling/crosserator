@@ -1,30 +1,105 @@
 ﻿@{
 	ViewBag.Title = "Crosserator";
 }
-<div class="ap-plantlist-filter clearfix"></div>
-<div class="ap-plantlist-filter-cover"></div>
+@* *** Vue Version *** *@
 
-<div class="ap-plantlist-wrapper">
-	<div class="ap-plantlist">
-		<div style="width:100%; height:100%; text-align:center;">
-			<i class="fa fa-spinner fa-pulse fa-4x u-vertical-center"></i>
+<div class="ap-panel-filter">
+	<div id="ap-vw-filter" class="ap-plantlist-filter clearfix" v-cloak>
+		<div class="clearfix">
+			<div class="u-pull-left">
+				<select v-model="filterValues.genusId">
+					<option v-for="option in genusSL" v-bind:value="option.value">
+						{{ option.name }}
+					</option>
+				</select>
+				<a href="#" @@click.prevent="addPlant">Add Plant</a>
+			</div>
+
+			<div class="alert u-pull-right">
+
+			</div>
+		</div>
+		<div>
+			Filter: <input type="text" v-model="filterValues.plantNameLike" /> -
+			<select v-model="filterValues.status">
+				<option v-for="option in statusSL" v-bind:value="option.value">
+					{{ option.name }}
+				</option>
+			</select>
+
+			Include Failed: <input type="checkbox" v-model="filterValues.includeFailed"> --
+			<a href="#" @@click.prevent="refreshList">Refresh</a>
 		</div>
 	</div>
-	<div class="ap-plantlist-cover"></div>
-	<div class="ap-plantlist-aside"></div>
+	<div class="ap-panel-filter-cover"></div>
+</div>
+<div class="ap-panel-wrapper">
+	<div class="ap-panel-list">
+		<div id="ap-vw-seedcrosslist" class="ap-plantlist" v-cloak>
+			<table>
+				<tbody>
+					<template v-if="seedSummaries && seedSummaries.length">
+						<template v-for="s in seedSummaries">
+							<tr :class="['ap-seedplant-row', (s.viewMode == 'edit') ? 'ap-row-edit':'', (s.viewMode == 'display') ? 'ap-row-display':'']">
+								<td colspan="3">
+									<a href="#" :class="{ 'text-failed': (s.plantStatusId != 1) }" :data-plantid="s.plantId" @@click.prevent="displayPlant">{{s.plantName}}</a>
+									<template v-if="s.pictureIdsArray && s.pictureIdsArray.length">
+										<img v-for="p in s.pictureIdsArray" :src="'/PlantPics/Thumbs/thm_' + p + '.jpg'" alt="" />
+									</template>
+								</td>
+								<td class="small">
+									<a href="#" v-if="s.pollenCount" :data-plantid="s.plantId" @@click.prevent="displayPollenList">Pollen({{s.pollenCount}})</a>
+								</td>
+								<td><a href="#" :data-plantid="s.plantId" :data-genusid="s.genusId" data-crossid="0" @@click.prevent="editCross">Add&nbsp;Cross</a></td>
+							</tr>
+							<tr v-for="c in s.crossSummaries" :class="['ap-cross-row', (c.viewMode == 'edit') ? 'ap-row-edit':'', (c.viewMode == 'display') ? 'ap-row-display':'']">
+								<td :class="{ small: true, 'text-failed': c.isFailed }">{{c.pollenPlantName}}</td>
+								<td class="small">{{c.crossNumberYear}}-{{c.crossNumber}}</td>
+								<td class="small">{{c.crossDateDisp}}</td>
+								<td class="small">{{c.threadColor}}</td>
+								<td class="small"><a href="#" :data-plantid="s.plantId" :data-genusid="s.genusId" :data-crossid="c.crossId" @@click.prevent="editCross">Edit Cross</a></td>
+							</tr>
+						</template>
+					</template>
+					<template v-else>
+						<tr class="ap-seedplant-row">
+							<td colspan="5" class="alert"><div style="width: 400px;">Filter returns no plants.</div></td>
+						</tr>
+					</template>
+					<tr v-if="isRowLimited" class="ap-seedplant-row">
+						<td colspan="5" class="alert">Narrow search to see more rows.</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+		<div class="ap-panel-list-cover"></div>
+	</div>
+	<div class="ap-panel-detail">
+		<div id="ap-vw-displayedit"></div>
+		<div id="ap-vw-crossedit"></div>
+		<div id="ap-vw-pollenlist"></div>
+		<div class="ap-panel-detail-cover"></div>
+	</div>
 </div>
 
-@* PlantListFilterVM *@
-@Html.Partial("~/Views/Shared/Templates/PlantListFilterTemplate.cshtml")
+<script type="text/javascript">
+var ap = ap || {};
+ap.initData = @Html.Raw(ViewBag.Json); @* Initial filter data as Json *@
+</script>
 
-@* SeedCrossDTO *@
-@Html.Partial("~/Views/Shared/Templates/SeedCrossListTemplate.cshtml")
+
+
+@* PlantListFilterVM
+	@Html.Partial("~/Views/Shared/Templates/PlantListFilterTemplate.cshtml") *@
+
+@* SeedCrossDTO
+	@Html.Partial("~/Views/Shared/Templates/SeedCrossListTemplate.cshtml") *@
 
 @* PlantEditVM *@
-	@Html.Partial("~/Views/Shared/Templates/PlantDisplayEditTemplate.cshtml")
-
+@Html.Partial("~/Views/Shared/Templates/PlantDisplayEditTemplate.cshtml")
+@Html.Partial("~/Views/Shared/Templates/PlantCrossEditTemplate.cshtml")
+@Html.Partial("~/Views/Shared/Templates/PollenListTemplate.cshtml")
 
 @section scripts {
-	@Html.Partial("~/Views/Shared/Templates/PlantListFilterVmJson.cshtml")
 	@(Crosserator.Services.SquishBundles.ApJs())
 }

@@ -173,7 +173,7 @@ ap.plantdisplayedit = (function () {
 			var currentMode = ap.ui.getUIState();
 
 			var modMode: IUIMode = {
-				mode: item.dataset["setmode"],
+				mode: <UIModeType>item.dataset["setmode"],
 				seedPlantId: +item.dataset["plantid"],
 				crossId: -1
 			};
@@ -384,7 +384,7 @@ ap.plantdisplayedit = (function () {
 				ev: IUIMode = {
 					seedPlantId: +item.data("plantid"),
 					crossId: -1,
-					mode: "pollen"
+					mode: "display"
 				};
 
 			ap.events.publish("SetUIMode", ev);
