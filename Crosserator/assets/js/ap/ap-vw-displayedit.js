@@ -152,7 +152,7 @@ ap.vwDisplayEdit = function () {
                         link.addClass("u-disabled");
                     },
                     showPicture: function (e) {
-                        ap.modalCarousel.open(+e.target.dataset.pictureindex);
+                        ap.modalCarousel.open(+e.currentTarget.dataset.pictureindex);
                     },
                     deletePicture: function (e) {
                         var pictureId = +e.target.dataset.pictureid, pictureIndex = +e.target.dataset.pictureindex;

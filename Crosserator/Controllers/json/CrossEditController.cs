@@ -16,13 +16,10 @@ namespace Crosserator.Controllers.json
 	[Authorize]
 	public class CrossEditController : Controller
 	{
-		// GET: CrossEdit/Details/5
+		// GET: CrossEdit/GetCross/?...
 		public ActionResult GetCross(int crossId, int genusId, int seedPlantId)
 		{
-			var vm = new CrossEditVM
-			{
-				CrossYearSL = ApLists.GetCrossNumberYearEnumList(null, null)
-			};
+			var vm = new CrossEditVM();
 
 			using (var db = new PlantDb())
 			{
@@ -49,6 +46,20 @@ namespace Crosserator.Controllers.json
 			return new JsonNetResult(vm);
 		}
 
+		// GET: CrossEdit/GetCrossBriefList/?crossYear=n
+		public ActionResult GetCrossBriefList(int crossYear)
+		{
+			var vm = new CrossBriefListVM { CrossNumberYear = crossYear };
+
+			int userId = User.Identity.GetUserId<int>();
+			using (var db = new SeedCrossBriefDb())
+				vm.SeedCrossList = db.ForCrossYear(userId, crossYear);
+
+			return new JsonNetResult(vm);
+		}
+
+
+
 		// GET: json/PlantDisplayEdit/Save (new ==> id == 0)
 		[HttpPost]
 		public JsonNetResult Save(Cross cross)
@@ -57,7 +68,9 @@ namespace Crosserator.Controllers.json
 
 			using (var db = new CrossDb())
 			{
-				if (!db.IsUniqueCrossNumber(cross.CrossId, cross.CrossNumberYear, cross.CrossNumber))
+				int userId = User.Identity.GetUserId<int>();
+
+				if (!db.IsUniqueCrossNumber(userId, cross.CrossId, cross.CrossNumberYear, cross.CrossNumber))
 					ModelState.AddModelError("CrossNumber", "Duplicate Year-Cross Number combination.");
 
 

@@ -1,0 +1,49 @@
+﻿@* CrossBriefListVM *@
+
+<script id="tplCrossBriefList" type="text/template">
+	<div class="ap-crossedit sk-container" v-show="isShown">
+
+		<div class="row">
+			<div class="two columns">
+				<label for="crossYear">Cross Year</label>
+			</div>
+			<div class="ten columns">
+				<select v-model="crossNumberYear" id="crossYear" name="crossYear">
+					<option v-for="y in crossYearSL" :value="y.value">{{y.name}}</option>
+				</select>
+			</div>
+		</div>
+
+		<div class="row">
+			<div class="two columns">
+				&nbsp;
+			</div>
+			<div class="ten columns">
+				<table class="tbl-compact">
+					<thead>
+						<tr>
+							<th>Num</th>
+							<th>Seed/Pollen</th>
+							<th>Date</th>
+							<th>Thread</th>
+						</tr>
+					</thead>
+					<tbody>
+						<template v-if="seedCrossList.length">
+							<tr v-for="c in seedCrossList">
+								<td :class="{ 'text-failed': c.isFailed }">{{ c.crossNumber }}</td>
+								<td><span :class="[(c.seedPlantStatusId > 1) ? 'text-failed' : '']">{{ c.seedPlantName }}</span>/<span :class="[(c.pollenPlantStatusId > 1) ? 'text-failed' : '']">{{ c.pollenPlantName }}</span></td>
+								<td>{{ c.crossDateDisp}}</td>
+								<td>{{ c.threadColor }}</td>
+							</tr>
+						</template>
+						<tr v-else>
+							<td colspan="4" class="text-failed" style="font-weight:bold; font-style:italic;text-align:center;">No crosses for this year</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+
+	</div>
+</script>

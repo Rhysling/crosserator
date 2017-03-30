@@ -21,22 +21,21 @@ namespace Crosserator.Models
 
 	public static partial class ApLists
 	{
-		public static List<NameValueItem> GetCrossNumberYearEnumList(string zeroItemText, string negOneItemText)
+		public static List<NameValueItem> GetCrossNumberYearEnumList()
 		{
 			var lst = new List<NameValueItem>();
-			if (!String.IsNullOrWhiteSpace(negOneItemText)) lst.Add(new NameValueItem { Name = negOneItemText, Value = "-1" });
-			if (!String.IsNullOrWhiteSpace(zeroItemText)) lst.Add(new NameValueItem { Name = zeroItemText, Value = "0" });
 
-			lst.Add(new NameValueItem { Name = "Empty", Value = "0" });
 			var yrs = Enumerable.Range(2010, DateTime.Now.Year - 2009).OrderByDescending(a => a).Select(a => new NameValueItem { Name = "Yr" + a.ToString(), Value = a.ToString() });
 			lst.AddRange(yrs);
+
+			lst.Add(new NameValueItem { Name = "Empty", Value = "0" });
 
 			return lst;
 		}
 
-		public static List<SelectListItem> GetCrossNumberYearEnumPocoSL(string zeroItemText, string negOneItemText)
+		public static List<SelectListItem> GetCrossNumberYearEnumPocoSL()
 		{
-			return GetCrossNumberYearEnumList(zeroItemText, negOneItemText).Select(a => new System.Web.Mvc.SelectListItem { Value = a.Value, Text = a.Name }).ToList();
+			return GetCrossNumberYearEnumList().Select(a => new System.Web.Mvc.SelectListItem { Value = a.Value, Text = a.Name }).ToList();
 		}
 	}
 }

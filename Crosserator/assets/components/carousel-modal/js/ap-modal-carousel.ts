@@ -77,6 +77,11 @@ ap.modalCarousel = (function () {
 			publicObj.close();
 		});
 
+		divUnderlay.on("click", function (e) {
+			e.preventDefault();
+			publicObj.close();
+		});
+
 		win.on("resize", function (e) {
 			resizeCarouselImages();
 		});

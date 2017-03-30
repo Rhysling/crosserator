@@ -16,7 +16,7 @@ namespace Crosserator.Repositories
 				FROM Crosses c
 				INNER JOIN Plants sp
 				ON (c.SeedPlantId = sp.PlantId)
-				WHERE (c.CrossId <> @0) AND (sp.UserId = @1) AND (c.CrossNumberYear = @2) AND (c.CrossNumber = @3) AND (IsDeleted = 0)";
+				WHERE (c.CrossId <> @0) AND (sp.UserId = @1) AND (c.CrossNumberYear = @2) AND (c.CrossNumber = @3) AND (c.IsDeleted = 0)";
 
 			var count = db.ExecuteScalar<int>(sql, crossId, userId, crossNumberYear, crossNumber);
 			return count == 0;

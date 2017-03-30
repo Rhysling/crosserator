@@ -11,6 +11,7 @@ interface IVue {
 	el: string;
 	methods?: any;
 	computed?: any;
+	watch?: any;
 	mounted?: () => void;
 }
 
@@ -20,6 +21,10 @@ interface IVueDisplayEdit extends IVue, IPlantDisplayEditVM {
 
 interface IVueCrossEdit extends IVue, ICrossEditVM {
 	data: ICrossEditVM;
+}
+
+interface IVueCrossBriefList extends IVue, ICrossBriefListVM {
+	data: ICrossBriefListVM;
 }
 
 interface IVuePollenList extends IVue {

@@ -17,23 +17,15 @@ namespace Crosserator.Repositories
 
 			var sql = new System.Text.StringBuilder();
 
-			sql.Append($@"SELECT TOP {ROW_LIMIT} [GenusId]
+			sql.Append($@"SELECT TOP {ROW_LIMIT}
+				 [GenusId]
 				,[UserId]
-				,[SeedPlantId]
-				,[SeedPlantName]
+				,[PlantId]
+				,[PlantName]
 				,[PlantStatusId]
-				,[SeedPlantPictureIds]
-				,[PollenPlantPictureIds]
-				,[SeedPlantPollenCount]
-				,[CrossId]
-				,[PollenPlantId]
-				,[PollenPlantName]
-				,[CrossNumberYear]
-				,[CrossNumber]
-				,[CrossDate]
-				,[ThreadColor]
-				,[IsFailed]
-				FROM [dbo].[SeedCrossSummary] ");
+				,[PictureIds]
+				,[PollenCount]
+				FROM [dbo].[SeedListSummary] ");
 
 			// WHERE
 			List<string> withClauses = new List<string>();
@@ -46,100 +38,62 @@ namespace Crosserator.Repositories
 
 			// Filter on Name
 			if (!String.IsNullOrWhiteSpace(filter.PlantNameLike))
-				withClauses.Add($"(SeedPlantName LIKE '{filter.PlantNameLike}%')");
+				withClauses.Add($"(PlantName LIKE '{filter.PlantNameLike}%')");
 
 			// Status
 			if (filter.Status > 0)
 				withClauses.Add($"(PlantStatusId = {filter.Status})");
 
+			if (withClauses.Any())
+				sql.Append("WHERE " + UtilitiesMaster.Sql.MakeSql.JoinClausesWith("AND", withClauses.ToArray<string>()));
+
+			sql.Append("ORDER BY PlantName;");
+
+			var seedList = db.Fetch<SeedListSummary>(sql.ToString());
+			int seedCount = seedList.Count;
+
+			if (seedCount == 0)
+				return new SeedPollenListVM();
+
+			string seedIds = String.Join(",", seedList.Select(a => a.PlantId.ToString()));
+
+
+			sql = new System.Text.StringBuilder();
+
+			sql.Append($@"SELECT
+				[CrossId]
+				,[SeedPlantId]
+				,[PollenPlantId]
+				,[PollenPlantName]
+				,[CrossNumberYear]
+				,[CrossNumber]
+				,[CrossDate]
+				,[ThreadColor]
+				,[IsFailed]
+				FROM [CrosseratorDb].[dbo].[CrossListSummary] ");
+
+			withClauses = new List<string>();
+
 			// Include Failed
 			if (!filter.IncludeFailed)
 				withClauses.Add("((IsFailed = 0) OR (IsFailed IS NULL))");
 
+			// Limit to SeedPlantIds
+			withClauses.Add($"(SeedPlantId IN ({ seedIds }))");
 
-			//sql.Append("FROM [dbo].[SeedCrossSummary] ");
+			sql.Append("WHERE " + UtilitiesMaster.Sql.MakeSql.JoinClausesWith("AND", withClauses.ToArray<string>()));
 
-			if (withClauses.Any())
-			{
-				sql.Append("WHERE " + UtilitiesMaster.Sql.MakeSql.JoinClausesWith("AND", withClauses.ToArray<string>()));
-			}
-
-			sql.Append("ORDER BY SeedPlantName, PollenPlantName, CrossDate;");
+			var crossList = db.Fetch<CrossListSummary>(sql.ToString());
 
 
-			var lst = db.Fetch<SeedCrossSummary>(sql.ToString());
+			// Map Crosses to SeedPlants
+			foreach (var s in seedList)
+				s.CrossSummaries = crossList.Where(a => a.SeedPlantId == s.PlantId).OrderBy(a => a.PollenPlantName).ToList();
 
-
-			// Map to SeedSummaryDTO
-			int ic = lst.Count;
-
-			var vm = new SeedPollenListVM { IsRowLimited = (ic == ROW_LIMIT) };
-
-			var ssl = new List<SeedPlantSummary>();
-
-			int i, sid = 0;
-			SeedPlantSummary ss = new SeedPlantSummary();
-			DateTime minDate = new DateTime(1920, 1, 1);
-
-			for (i = 0; i < ic; i += 1)
-			{
-				if (lst[i].SeedPlantId != sid)
-				{
-					if (i > 0)
-						ssl.Add(ss);
-
-					ss = new SeedPlantSummary
-					{
-						GenusId = lst[i].GenusId,
-						PlantId = lst[i].SeedPlantId,
-						PlantName = lst[i].SeedPlantName,
-						PlantStatusId = lst[i].PlantStatusId,
-						PictureIds = lst[i].SeedPlantPictureIds,
-						PollenCount = lst[i].SeedPlantPollenCount
-					};
-
-					if (lst[i].CrossId.HasValue)
-					{
-						ss.CrossSummaries = new List<CrossSummary> {
-							new CrossSummary {
-								CrossId = lst[i].CrossId ?? 0,
-								SeedPlantId = lst[i].SeedPlantId,
-								PollenPlantId = lst[i].PollenPlantId ?? 0,
-								PollenPlantName = lst[i].PollenPlantName,
-								PollenPlantPictureIds = lst[i].PollenPlantPictureIds,
-								CrossNumberYear = lst[i].CrossNumberYear ?? 0,
-								CrossNumber = lst[i].CrossNumber ?? 0,
-								CrossDate = lst[i].CrossDate ?? new DateTime(1900, 1, 1),
-								ThreadColor = lst[i].ThreadColor,
-								IsFailed = lst[i].IsFailed ?? false
-							}
-						};
-					}
-
-					sid = lst[i].SeedPlantId;
-				}
-				else
-				{
-					ss.CrossSummaries.Add(new CrossSummary {
-						CrossId = lst[i].CrossId ?? 0,
-						SeedPlantId = lst[i].SeedPlantId,
-						PollenPlantId = lst[i].PollenPlantId ?? 0,
-						PollenPlantName = lst[i].PollenPlantName,
-						PollenPlantPictureIds = lst[i].PollenPlantPictureIds,
-						CrossNumberYear = lst[i].CrossNumberYear ?? 0,
-						CrossNumber = lst[i].CrossNumber ?? 0,
-						CrossDate = lst[i].CrossDate ?? new DateTime(1900, 1, 1),
-						ThreadColor = lst[i].ThreadColor,
-						IsFailed = lst[i].IsFailed ?? false
-					});
-				}
-
-				if (i == (ic - 1))
-					ssl.Add(ss);
-			}
-
-			vm.SeedSummaries = ssl;
-			return vm;
+			return new SeedPollenListVM {
+				SeedSummaries = seedList,
+				IsRowLimited = (seedCount == ROW_LIMIT)
+			};
 		}
 
 

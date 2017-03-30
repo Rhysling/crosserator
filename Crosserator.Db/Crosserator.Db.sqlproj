@@ -87,5 +87,8 @@
     <Build Include="dbo\Tables\AspNetRoles.sql" />
     <Build Include="dbo\Views\SeedPlantStats.sql" />
     <Build Include="dbo\Views\CrossStats.sql" />
+    <Build Include="dbo\Views\SeedListSummary.sql" />
+    <Build Include="dbo\Views\SeedCrossBrief.sql" />
+    <Build Include="dbo\Views\CrossListSummary.sql" />
   </ItemGroup>
 </Project>

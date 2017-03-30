@@ -7,17 +7,17 @@ ap.vwCrossEdit = function () {
 	// - ************ PRIVATE VARIABLES ************
 	var divDetail: JQuery;
 
-	var vw: IVueCrossEdit;
+	var vw: IVueCrossEdit,
+			vwList: IVueCrossBriefList;
 
-	var crossEditVM: ICrossEditVM;
+	var crossEditVM: ICrossEditVM,
+			crossBriefListVM: ICrossBriefListVM;
 
 
 	// - ************ PRIVATE FUNCTIONS ************
 	// ***
 	// *** Data Functions -------------------------------------
 	//
-
-
 
 	var loadCross = function (crossId: number, genusId: number, seedPlantId: number) {
 		return $.get("/json/CrossEdit/GetCross/?crossId=" + crossId + "&genusId=" + genusId + "&seedPlantId=" + seedPlantId);
@@ -32,6 +32,9 @@ ap.vwCrossEdit = function () {
 	};
 
 
+	var loadCrossBriefList = function (crossYear: number) {
+		return $.get("/json/CrossEdit/GetCrossBriefList/?crossYear=" + crossYear);
+	};
 
 
 	// ***
@@ -96,6 +99,16 @@ ap.vwCrossEdit = function () {
 					}
 				},
 
+				watch: {
+					showCrossList: function (newSCL) {
+						if (newSCL) {
+							var cny = (crossBriefListVM && crossBriefListVM.crossNumberYear) || (crossEditVM && crossEditVM.cross && crossEditVM.cross.crossNumberYear) || new Date().getFullYear();
+							refreshCrossBriefList(cny);
+						}
+
+					}
+				},
+
 				computed: {
 
 				},
@@ -113,12 +126,62 @@ ap.vwCrossEdit = function () {
 
 	};
 
+	var buildUpdateVwList = function (model: ICrossBriefListVM) {
+
+		if (!vwList) {
+			// Build View
+			crossBriefListVM = model;
+
+			vwList = <IVueCrossBriefList>new Vue({
+				el: "#ap-vw-crossbrief-list",
+				template: "#tplCrossBriefList",
+				data: crossBriefListVM,
+
+				methods: {
+
+				},
+
+				watch: {
+					crossNumberYear: function (newCNY: number) {
+						refreshCrossBriefList(newCNY);
+					}
+				},
+
+				computed: {
+					isShown: function () {
+						return (this.mode == "cross") && this.showCrossList;
+					}
+				},
+
+				mounted: function () {
+
+
+				}
+			});
+		}
+		else {
+			_.assign(crossBriefListVM, model);
+		}
+
+	};
+
+
 
 	// ***
 	// *** Operations -------------------------------------
 	//
 
+	var refreshCrossBriefList = function (crossYear: number) {
+		loadCrossBriefList(crossYear)
+			.done(function (result: ICrossBriefListVM) {
 
+				result.showCrossList = true;
+				buildUpdateVwList(result);
+
+			}).fail(function (err) {
+
+			});
+	};
 
 
 
@@ -145,6 +208,9 @@ ap.vwCrossEdit = function () {
 		ap.events.subscribe("SetUIMode", function (info: IUIMode) {
 			if (vw)
 				vw.mode = info.mode;
+
+			if (vwList)
+				vwList.mode = info.mode;
 		});
 
 	};

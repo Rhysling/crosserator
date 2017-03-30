@@ -4404,3 +4404,15 @@ thead tr.tr-super th.th-cover {
   text-align: center;
   border-bottom: 1px solid #e1e1e1;
 }
+table.tbl-compact th,
+table.tbl-compact td {
+  padding: 4px 6px;
+}
+table.tbl-compact th:first-child,
+table.tbl-compact td:first-child {
+  padding-left: 0;
+}
+table.tbl-compact th:last-child,
+table.tbl-compact td:last-child {
+  padding-right: 0;
+}

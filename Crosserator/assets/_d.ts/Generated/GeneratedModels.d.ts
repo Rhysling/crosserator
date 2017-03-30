@@ -189,6 +189,40 @@ interface IPollenCount {
 	//Excluded- update : number;
 }
 
+interface ISeedCrossBrief {
+	crossDate : any;
+	crossDateDisp : string;
+	crossId : number;
+	crossNumber : number;
+	crossNumberYear : number;
+	genusId : number;
+	isFailed : boolean;
+	pollenPlantId : number;
+	pollenPlantName : string;
+	pollenPlantStatusId : number;
+	pollenPlantStatusName : string;
+	//Excluded- repo : any;
+	seedPlantId : number;
+	seedPlantName : string;
+	seedPlantStatusId : number;
+	seedPlantStatusName : string;
+	threadColor : string;
+	userId : number;
+	// ***** Methods *****
+	//Excluded- delete : number;
+	//Excluded- exists : boolean;
+	//Excluded- fetch : ISeedCrossBrief[];
+	//Excluded- first : ISeedCrossBrief;
+	//Excluded- firstOrDefault : ISeedCrossBrief;
+	//Excluded- insert : any;
+	//Excluded- page : ISeedCrossBrief;
+	//Excluded- query : ISeedCrossBrief;
+	//Excluded- single : ISeedCrossBrief;
+	//Excluded- singleOrDefault : ISeedCrossBrief;
+	//Excluded- skipTake : ISeedCrossBrief[];
+	//Excluded- update : number;
+}
+
 interface ISeedCrossSummary {
 	crossDate : any;
 	crossDateDisp : string;
@@ -302,6 +336,14 @@ interface IAccountChangeValueViewModel {
 	userId : number;
 }
 
+interface ICrossBriefListVM {
+	crossNumberYear : number;
+	crossYearSL : INameValueItem[];
+	mode : string;
+	seedCrossList : ISeedCrossBrief[];
+	showCrossList : boolean;
+}
+
 interface ICrossEditVM {
 	cross : ICross;
 	crossPlantSL : INameValueItem[];
@@ -309,11 +351,11 @@ interface ICrossEditVM {
 	errors : string[];
 	mode : string;
 	seedPlantName : string;
+	showCrossList : boolean;
 }
 
 interface IPlantDisplayEditVM {
 	allIdsNames : INameValueItem[];
-	crossListForPollen : ISeedCrossSummary[];
 	errors : string[];
 	genusSL : INameValueItem[];
 	mode : string;

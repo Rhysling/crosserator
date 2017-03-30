@@ -3,8 +3,8 @@ ap.vwCrossEdit = function () {
     "use strict";
     // - ************ PRIVATE VARIABLES ************
     var divDetail;
-    var vw;
-    var crossEditVM;
+    var vw, vwList;
+    var crossEditVM, crossBriefListVM;
     // - ************ PRIVATE FUNCTIONS ************
     // ***
     // *** Data Functions -------------------------------------
@@ -17,6 +17,9 @@ ap.vwCrossEdit = function () {
     };
     var deleteCross = function (crossId) {
         return $.post("/json/CrossEdit/Delete", $.param({ crossId: crossId }));
+    };
+    var loadCrossBriefList = function (crossYear) {
+        return $.get("/json/CrossEdit/GetCrossBriefList/?crossYear=" + crossYear);
     };
     // ***
     // *** UI Build / Refresh -------------------------------------
@@ -66,6 +69,14 @@ ap.vwCrossEdit = function () {
                         });
                     }
                 },
+                watch: {
+                    showCrossList: function (newSCL) {
+                        if (newSCL) {
+                            var cny = (crossBriefListVM && crossBriefListVM.crossNumberYear) || (crossEditVM && crossEditVM.cross && crossEditVM.cross.crossNumberYear) || new Date().getFullYear();
+                            refreshCrossBriefList(cny);
+                        }
+                    }
+                },
                 computed: {},
                 mounted: function () {
                     //ap.events.publish("CrossEditBuilt", null);
@@ -77,9 +88,44 @@ ap.vwCrossEdit = function () {
             _.assign(crossEditVM, model);
         }
     };
+    var buildUpdateVwList = function (model) {
+        if (!vwList) {
+            // Build View
+            crossBriefListVM = model;
+            vwList = new Vue({
+                el: "#ap-vw-crossbrief-list",
+                template: "#tplCrossBriefList",
+                data: crossBriefListVM,
+                methods: {},
+                watch: {
+                    crossNumberYear: function (newCNY) {
+                        refreshCrossBriefList(newCNY);
+                    }
+                },
+                computed: {
+                    isShown: function () {
+                        return (this.mode == "cross") && this.showCrossList;
+                    }
+                },
+                mounted: function () {
+                }
+            });
+        }
+        else {
+            _.assign(crossBriefListVM, model);
+        }
+    };
     // ***
     // *** Operations -------------------------------------
     //
+    var refreshCrossBriefList = function (crossYear) {
+        loadCrossBriefList(crossYear)
+            .done(function (result) {
+            result.showCrossList = true;
+            buildUpdateVwList(result);
+        }).fail(function (err) {
+        });
+    };
     // ***
     // *** UI Events -------------------------------------
     //
@@ -97,6 +143,8 @@ ap.vwCrossEdit = function () {
         ap.events.subscribe("SetUIMode", function (info) {
             if (vw)
                 vw.mode = info.mode;
+            if (vwList)
+                vwList.mode = info.mode;
         });
     };
     // - ******************* PUBLIC *******************

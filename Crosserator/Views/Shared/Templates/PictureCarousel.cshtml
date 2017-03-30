@@ -7,19 +7,15 @@
 	<button type="button" class="close js-close" data-dismiss="modal"><span class="fa fa-times fa-2x"></span></button>
 	@* Indicators *@
 	<ol class="carousel-indicators">
-		{{#plant.pictureIds:i}}
-		<li data-target="#picture-carousel-id" data-slide-to="{{i}}" {{ (i == 0) ? ' class="active"' : "" }}></li>
-		{{/plant.pictureIds:i}}
+		<li v-for="(p, i) in plant.pictureIdsArray" data-target="#picture-carousel-id" :data-slide-to="i" :class="[(i == 0) ? 'active' : '']"></li>
 	</ol>
 
 	@* Wrapper for slides *@
 	<div class="carousel-inner">
-		{{#plant.pictureIdsArray:i}}
-		<div class="item{{ (i == 0) ? " active" : "" }}">
-			<img src="/PlantPics/Pics/{{.}}.jpg" alt="" />
+		<div v-for="(p, i) in plant.pictureIdsArray" :class="['item', (i == 0) ? 'active' : '']">
+			<img :src="'/PlantPics/Pics/' + p + '.jpg'" alt="" />
 			<div class="carousel-caption"></div>
 		</div>
-		{{/plant.pictureIdsArray:i}}
 	</div>
 
 	@* Controls *@

@@ -201,7 +201,7 @@ ap.vwDisplayEdit = function () {
 					},
 
 					showPicture: function (e) {
-						ap.modalCarousel.open(+e.target.dataset.pictureindex);
+						ap.modalCarousel.open(+e.currentTarget.dataset.pictureindex);
 					},
 
 					deletePicture: function (e) {

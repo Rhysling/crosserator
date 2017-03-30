@@ -10,7 +10,7 @@ namespace Crosserator.Models.ViewModels
 	[TypeScriptModel]
 	public class SeedPollenListVM
 	{
-		public List<SeedPlantSummary> SeedSummaries { get; set; }
+		public List<SeedListSummary> SeedSummaries { get; set; }
 		public bool IsRowLimited { get; set; }
 	}
 }

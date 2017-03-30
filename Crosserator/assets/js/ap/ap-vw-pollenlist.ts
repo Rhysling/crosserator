@@ -34,7 +34,7 @@ ap.vwPollenList = function () {
 			// Build View
 			pollenListVM = model;
 
-			vw = <IVueDisplayEdit>new Vue({
+			vw = <IVuePollenList>new Vue({
 				el: "#ap-vw-pollenlist",
 				template: "#tplPollenList",
 				data: pollenListVM,
