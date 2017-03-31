@@ -122,7 +122,7 @@ namespace Crosserator.Runner
 				sb.AppendLine("No missing pictures.");
 			}
 
-			System.IO.File.WriteAllText(Services.AppSettings.PlantPicFilePath + "OddPlantPics.txt", sb.ToString());
+			File.WriteAllText(Services.AppSettings.PlantPicFilePath + "OddPlantPics.txt", sb.ToString());
 		}
 
 

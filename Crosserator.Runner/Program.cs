@@ -10,8 +10,8 @@ namespace Crosserator.Runner
 	{
 		static void Main(string[] args)
 		{
-			//Scenarios.ComparePicDbToFiles();
-			Scenarios.TestTransformingVariousPhotos();
+			Scenarios.ComparePicDbToFiles();
+			//Scenarios.TestTransformingVariousPhotos();
 
 			Console.WriteLine("Done.");
 			Console.ReadKey();

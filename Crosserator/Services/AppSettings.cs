@@ -139,16 +139,21 @@ namespace Crosserator.Services
 			{
 				if (_plantPicFilePath == "")
 				{
-					string _root = ConfigurationManager.AppSettings["apFilePath"];
+					string root;
 
-					if (String.IsNullOrEmpty(_root) && HttpContext.Current != null)
-						_root = HttpContext.Current.Request.PhysicalApplicationPath;
+					if (IsProduction)
+						root = @"D:\home\site\wwwroot";
+					else
+						root = ConfigurationManager.AppSettings["apFilePath"];
 
-					if (String.IsNullOrEmpty(_root))
+					//if (String.IsNullOrEmpty(_root) && HttpContext.Current != null)
+					//	_root = HttpContext.Current.Request.PhysicalApplicationPath;
+
+					if (String.IsNullOrEmpty(root))
 						throw new ArgumentNullException("File path is missing.");
 
 					_plantPicFilePath = System.IO.Path.Combine(
-						_root,
+						root,
 						ConfigurationManager.AppSettings["plantPicFilePath"]);
 				}
 				return _plantPicFilePath;

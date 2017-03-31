@@ -31,4 +31,3 @@ ap.events = (function () {
         }
     };
 }());
-//# sourceMappingURL=dwb-pubsub.js.map

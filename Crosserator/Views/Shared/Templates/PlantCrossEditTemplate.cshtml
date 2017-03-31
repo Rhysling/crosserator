@@ -3,7 +3,14 @@
 <script id="tplCrossEdit" type="text/template">
 	<div class="ap-crossedit sk-container" v-show="mode == 'cross'">
 		<form id="frmEditCross">
-			<h5>{{ (cross.crossId == 0) ? "Add" : "Edit" }} Cross for <strong>{{ seedPlantName }}</strong></h5>
+			<div class="u-full-width clearfix">
+				<div class="h5 u-pull-left">{{ (cross.crossId == 0) ? "Add" : "Edit" }} Cross for <strong>{{ seedPlantName }}</strong></div>
+				<div class="u-pull-right">
+					<button type="submit" class="button-primary" @@click.prevent="saveCross">Save</button> -
+					<a href="#" @@click.prevent="cancelCross">Cancel</a> &nbsp;--&nbsp;
+					<a href="#" @@click.prevent="deleteCross">Delete</a>
+				</div>
+			</div>
 			<hr class="u-full-width" />
 			<template v-if="errors && errors.length">
 				<div class="ap-editor-errors" v-for="e in errors">

@@ -68,7 +68,7 @@ ap.vwSeedCrossList = function () {
                     },
                     computed: {},
                     mounted: function () {
-                        ap.events.publish("SeedcrosslistBuilt", null);
+                        ap.ui.resize();
                     }
                 });
             }
@@ -180,4 +180,3 @@ ap.vwSeedCrossList = function () {
     };
     return publicObj;
 }();
-//# sourceMappingURL=ap-vw-seedcrosslist.js.map

@@ -26,6 +26,7 @@ interface Iap {
 
 	ui: {
 		init(): void;
+		resize(): void;
 		getUIState(): IUIMode;
 	}
 

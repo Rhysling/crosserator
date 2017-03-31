@@ -1,0 +1,210 @@
+PlantId: 730
+PictureId: 2975
+HasPicDb: True
+HasPicFile: False
+HasThumbFile: True
+IsDbDeleted: True
+
+PlantId: 734
+PictureId: 2977
+HasPicDb: True
+HasPicFile: False
+HasThumbFile: False
+IsDbDeleted: True
+
+PlantId: 734
+PictureId: 2978
+HasPicDb: True
+HasPicFile: False
+HasThumbFile: False
+IsDbDeleted: True
+
+PlantId: 734
+PictureId: 2979
+HasPicDb: True
+HasPicFile: False
+HasThumbFile: False
+IsDbDeleted: True
+
+PlantId: 734
+PictureId: 2980
+HasPicDb: True
+HasPicFile: False
+HasThumbFile: False
+IsDbDeleted: True
+
+PlantId: 734
+PictureId: 2981
+HasPicDb: True
+HasPicFile: False
+HasThumbFile: False
+IsDbDeleted: True
+
+PlantId: 734
+PictureId: 2982
+HasPicDb: True
+HasPicFile: False
+HasThumbFile: False
+IsDbDeleted: True
+
+PlantId: 738
+PictureId: 2989
+HasPicDb: True
+HasPicFile: False
+HasThumbFile: True
+IsDbDeleted: False
+
+PlantId: 730
+PictureId: 3991
+HasPicDb: True
+HasPicFile: False
+HasThumbFile: True
+IsDbDeleted: True
+
+PlantId: 730
+PictureId: 3993
+HasPicDb: True
+HasPicFile: False
+HasThumbFile: True
+IsDbDeleted: True
+
+PlantId: 730
+PictureId: 3997
+HasPicDb: True
+HasPicFile: False
+HasThumbFile: False
+IsDbDeleted: True
+
+PlantId: 730
+PictureId: 3998
+HasPicDb: True
+HasPicFile: False
+HasThumbFile: False
+IsDbDeleted: True
+
+PlantId: 730
+PictureId: 3999
+HasPicDb: True
+HasPicFile: False
+HasThumbFile: False
+IsDbDeleted: True
+
+PlantId: 730
+PictureId: 4000
+HasPicDb: True
+HasPicFile: False
+HasThumbFile: False
+IsDbDeleted: True
+
+PlantId: 737
+PictureId: 4001
+HasPicDb: True
+HasPicFile: False
+HasThumbFile: False
+IsDbDeleted: True
+
+PlantId: 733
+PictureId: 7003
+HasPicDb: True
+HasPicFile: False
+HasThumbFile: False
+IsDbDeleted: True
+
+PlantId: 733
+PictureId: 7004
+HasPicDb: True
+HasPicFile: False
+HasThumbFile: False
+IsDbDeleted: True
+
+PlantId: 733
+PictureId: 7005
+HasPicDb: True
+HasPicFile: False
+HasThumbFile: False
+IsDbDeleted: True
+
+PlantId: 733
+PictureId: 7006
+HasPicDb: True
+HasPicFile: False
+HasThumbFile: False
+IsDbDeleted: True
+
+PlantId: -1
+PictureId: 0
+HasPicDb: False
+HasPicFile: False
+HasThumbFile: False
+IsDbDeleted: False
+
+PlantId: -1
+PictureId: 975
+HasPicDb: False
+HasPicFile: True
+HasThumbFile: True
+IsDbDeleted: False
+
+PlantId: -1
+PictureId: 976
+HasPicDb: False
+HasPicFile: True
+HasThumbFile: True
+IsDbDeleted: False
+
+PlantId: -1
+PictureId: 977
+HasPicDb: False
+HasPicFile: True
+HasThumbFile: True
+IsDbDeleted: False
+
+PlantId: -1
+PictureId: 978
+HasPicDb: False
+HasPicFile: True
+HasThumbFile: True
+IsDbDeleted: False
+
+PlantId: -1
+PictureId: 979
+HasPicDb: False
+HasPicFile: True
+HasThumbFile: True
+IsDbDeleted: False
+
+PlantId: -1
+PictureId: 980
+HasPicDb: False
+HasPicFile: True
+HasThumbFile: True
+IsDbDeleted: False
+
+PlantId: -1
+PictureId: 981
+HasPicDb: False
+HasPicFile: True
+HasThumbFile: True
+IsDbDeleted: False
+
+PlantId: -1
+PictureId: 982
+HasPicDb: False
+HasPicFile: True
+HasThumbFile: True
+IsDbDeleted: False
+
+PlantId: -1
+PictureId: 983
+HasPicDb: False
+HasPicFile: True
+HasThumbFile: True
+IsDbDeleted: False
+
+PlantId: -1
+PictureId: 984
+HasPicDb: False
+HasPicFile: True
+HasThumbFile: True
+IsDbDeleted: False
+

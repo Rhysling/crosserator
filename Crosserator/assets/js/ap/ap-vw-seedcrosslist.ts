@@ -89,7 +89,7 @@ ap.vwSeedCrossList = function () {
 						},
 
 						mounted: function () {
-							ap.events.publish("SeedcrosslistBuilt", null);
+							ap.ui.resize();
 						}
 					});
 				}

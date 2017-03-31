@@ -34,51 +34,55 @@
 	<div class="ap-panel-filter-cover"></div>
 </div>
 <div class="ap-panel-wrapper">
-	<div class="ap-panel-list">
-		<div id="ap-vw-seedcrosslist" class="ap-plantlist" v-cloak>
-			<table>
-				<tbody>
-					<template v-if="seedSummaries && seedSummaries.length">
-						<template v-for="s in seedSummaries">
-							<tr :class="['ap-seedplant-row', (s.viewMode == 'edit') ? 'ap-row-edit':'', (s.viewMode == 'display') ? 'ap-row-display':'']">
-								<td colspan="3">
-									<a href="#" :class="{ 'text-failed': (s.plantStatusId != 1) }" :data-plantid="s.plantId" @@click.prevent="displayPlant">{{s.plantName}}</a>
-									<template v-if="s.pictureIdsArray && s.pictureIdsArray.length">
-										<img v-for="p in s.pictureIdsArray" :src="'/PlantPics/Thumbs/thm_' + p + '.jpg'" alt="" />
-									</template>
-								</td>
-								<td class="small">
-									<a href="#" v-if="s.pollenCount" :data-plantid="s.plantId" @@click.prevent="displayPollenList">Pollen({{s.pollenCount}})</a>
-								</td>
-								<td><a href="#" :data-plantid="s.plantId" :data-genusid="s.genusId" data-crossid="0" @@click.prevent="editCross">Add&nbsp;Cross</a></td>
-							</tr>
-							<tr v-for="c in s.crossSummaries" :class="['ap-cross-row', (c.viewMode == 'edit') ? 'ap-row-edit':'', (c.viewMode == 'display') ? 'ap-row-display':'']">
-								<td :class="{ small: true, 'text-failed': c.isFailed }">{{c.pollenPlantName}}</td>
-								<td class="small">{{c.crossNumberYear}}-{{c.crossNumber}}</td>
-								<td class="small">{{c.crossDateDisp}}</td>
-								<td class="small">{{c.threadColor}}</td>
-								<td class="small"><a href="#" :data-plantid="s.plantId" :data-genusid="s.genusId" :data-crossid="c.crossId" @@click.prevent="editCross">Edit Cross</a></td>
+	<div class="ap-panel-list-container">
+		<div class="ap-panel-list">
+			<div id="ap-vw-seedcrosslist" class="ap-plantlist" v-cloak>
+				<table>
+					<tbody>
+						<template v-if="seedSummaries && seedSummaries.length">
+							<template v-for="s in seedSummaries">
+								<tr :class="['ap-seedplant-row', (s.viewMode == 'edit') ? 'ap-row-edit':'', (s.viewMode == 'display') ? 'ap-row-display':'']">
+									<td colspan="3">
+										<a href="#" :class="{ 'text-failed': (s.plantStatusId != 1) }" :data-plantid="s.plantId" @@click.prevent="displayPlant">{{s.plantName}}</a>
+										<template v-if="s.pictureIdsArray && s.pictureIdsArray.length">
+											<img v-for="p in s.pictureIdsArray" :src="'/PlantPics/Thumbs/thm_' + p + '.jpg'" alt="" />
+										</template>
+									</td>
+									<td class="small">
+										<a href="#" v-if="s.pollenCount" :data-plantid="s.plantId" @@click.prevent="displayPollenList">Pollen({{s.pollenCount}})</a>
+									</td>
+									<td><a href="#" :data-plantid="s.plantId" :data-genusid="s.genusId" data-crossid="0" @@click.prevent="editCross">Add&nbsp;Cross</a></td>
+								</tr>
+								<tr v-for="c in s.crossSummaries" :class="['ap-cross-row', (c.viewMode == 'edit') ? 'ap-row-edit':'', (c.viewMode == 'display') ? 'ap-row-display':'']">
+									<td :class="{ small: true, 'text-failed': c.isFailed }">{{c.pollenPlantName}}</td>
+									<td class="small">{{c.crossNumberYear}}-{{c.crossNumber}}</td>
+									<td class="small">{{c.crossDateDisp}}</td>
+									<td class="small">{{c.threadColor}}</td>
+									<td class="small"><a href="#" :data-plantid="s.plantId" :data-genusid="s.genusId" :data-crossid="c.crossId" @@click.prevent="editCross">Edit Cross</a></td>
+								</tr>
+							</template>
+						</template>
+						<template v-else>
+							<tr class="ap-seedplant-row">
+								<td colspan="5" class="alert"><div style="width: 400px;">Filter returns no plants.</div></td>
 							</tr>
 						</template>
-					</template>
-					<template v-else>
-						<tr class="ap-seedplant-row">
-							<td colspan="5" class="alert"><div style="width: 400px;">Filter returns no plants.</div></td>
+						<tr v-if="isRowLimited" class="ap-seedplant-row">
+							<td colspan="5" class="alert">Narrow search to see more rows.</td>
 						</tr>
-					</template>
-					<tr v-if="isRowLimited" class="ap-seedplant-row">
-						<td colspan="5" class="alert">Narrow search to see more rows.</td>
-					</tr>
-				</tbody>
-			</table>
+					</tbody>
+				</table>
+			</div>
 		</div>
 		<div class="ap-panel-list-cover"></div>
 	</div>
-	<div class="ap-panel-detail">
-		<div id="ap-vw-displayedit"></div>
-		<div id="ap-vw-crossedit"></div>
-		<div id="ap-vw-crossbrief-list"></div>
-		<div id="ap-vw-pollenlist"></div>
+	<div class="ap-panel-detail-container">
+		<div class="ap-panel-detail">
+			<div id="ap-vw-displayedit"></div>
+			<div id="ap-vw-crossedit"></div>
+			<div id="ap-vw-crossbrief-list"></div>
+			<div id="ap-vw-pollenlist"></div>
+		</div>
 		<div class="ap-panel-detail-cover"></div>
 	</div>
 </div>

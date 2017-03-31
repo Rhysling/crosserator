@@ -75,6 +75,10 @@ ap.vwCrossEdit = function () {
                             var cny = (crossBriefListVM && crossBriefListVM.crossNumberYear) || (crossEditVM && crossEditVM.cross && crossEditVM.cross.crossNumberYear) || new Date().getFullYear();
                             refreshCrossBriefList(cny);
                         }
+                        else {
+                            if (crossBriefListVM && crossBriefListVM.showCrossList)
+                                crossBriefListVM.showCrossList = false;
+                        }
                     }
                 },
                 computed: {},

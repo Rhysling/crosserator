@@ -4166,9 +4166,17 @@ footer {
   border-right: 1px solid #333333;
   border-bottom: 1px solid #333333;
 }
-.ap-panel-list {
+.ap-panel-list-container {
   position: relative;
   flex: 0 auto;
+}
+.ap-panel-detail-container {
+  position: relative;
+  flex: 1 150px;
+  background-color: #e6e6e6;
+}
+.ap-panel-list {
+  position: relative;
   border-left: 1px solid #333333;
   border-right: 1px solid #333333;
   float: left;
@@ -4215,7 +4223,6 @@ footer {
   background-color: #e6e6e6;
 }
 .ap-panel-detail {
-  flex: 1 150px;
   min-width: 150px;
   overflow-y: scroll;
 }

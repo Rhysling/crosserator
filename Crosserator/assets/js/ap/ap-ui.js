@@ -2,7 +2,7 @@
 ap.ui = function () {
     "use strict";
     // - ************ PRIVATE VARIABLES ************
-    var win, divFilter, divList, divDetail, divWrapper, divFilterCover, divListCover, divDetailCover;
+    var win, divFilter, divFilterCover, divWrapper, divListContainer, divList, divListCover, divDetailContainer, divDetail, divDetailCover;
     var verticalEase = 270, minWinWidth = 700;
     var uiState = {
         genusId: 1,
@@ -22,20 +22,20 @@ ap.ui = function () {
         var h = divFilter.height() + 10;
         divFilterCover.width(w);
         divFilterCover.height(h);
-        // *** List Cover ***
-        w = divList.width();
-        h = wrapperHeight;
-        divListCover.width(w);
-        divListCover.height(h);
+        // *** List ***
+        divList.height(wrapperHeight);
+        divListCover.width(divListContainer.width() + 2);
+        divListCover.height(wrapperHeight);
         // *** DisplayEdit  & Cover ***
         // Hide if narrow
         if (win.width() < minWinWidth) {
-            divDetail.hide();
+            divDetailContainer.hide();
             divDetailCover.width(150);
         }
         else {
-            divDetail.show();
-            w = divDetail.width();
+            divDetailContainer.show();
+            w = divDetailContainer.width();
+            divDetail.height(wrapperHeight);
             divDetailCover.width(w);
             divDetailCover.height(h);
         }
@@ -69,13 +69,16 @@ ap.ui = function () {
             divFilter = $(".ap-panel-filter");
             divFilterCover = $(".ap-panel-filter-cover");
             divWrapper = $(".ap-panel-wrapper");
+            divListContainer = $(".ap-panel-list-container");
             divList = $(".ap-panel-list");
             divListCover = $(".ap-panel-list-cover");
+            divDetailContainer = $(".ap-panel-detail-container");
             divDetail = $(".ap-panel-detail");
             divDetailCover = $(".ap-panel-detail-cover");
             bindEvents();
             resizeContainers();
         },
+        resize: resizeContainers,
         getUIState: function () {
             return uiState;
         }
