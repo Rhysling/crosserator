@@ -124,13 +124,17 @@ ap.vwDisplayEdit = function () {
 							return;
 						}
 
-						savePlant(plantDisplayEditVM.plant).done(function (result) {
+						savePlant(plantDisplayEditVM.plant).done(function (result: { isSuccess: boolean, seedPlantSummary: ISeedPlantSummary, errors: string[] }) {
 
 							var ui = ap.ui.getUIState();
 
 							if (result.isSuccess) {
 								vw.errors = [];
 								vw.plant.plantId = result.seedPlantSummary.plantId;
+								vw.plant.createDate = result.seedPlantSummary.createDate;
+								vw.plant.createDateDisp = result.seedPlantSummary.createDateDisp;
+								vw.plant.modifiedDate = result.seedPlantSummary.modifiedDate;
+								vw.plant.modifiedDateDisp = result.seedPlantSummary.modifiedDateDisp;
 
 								ap.vwSeedCrossList.updatePlant(result.seedPlantSummary);
 

@@ -33,7 +33,7 @@ namespace Crosserator.Models
 		public int PollenCount { get; set; }
 
 
-		public List<CrossListSummary> CrossSummaries { get; set; }
+		public List<CrossSummary> CrossSummaries { get; set; }
 
 		public string ViewMode { get; set; } = ""; // "display" | "edit" | "" (normal)
 

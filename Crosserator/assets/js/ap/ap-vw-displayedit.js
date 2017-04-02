@@ -95,6 +95,10 @@ ap.vwDisplayEdit = function () {
                             if (result.isSuccess) {
                                 vw.errors = [];
                                 vw.plant.plantId = result.seedPlantSummary.plantId;
+                                vw.plant.createDate = result.seedPlantSummary.createDate;
+                                vw.plant.createDateDisp = result.seedPlantSummary.createDateDisp;
+                                vw.plant.modifiedDate = result.seedPlantSummary.modifiedDate;
+                                vw.plant.modifiedDateDisp = result.seedPlantSummary.modifiedDateDisp;
                                 ap.vwSeedCrossList.updatePlant(result.seedPlantSummary);
                                 ui.seedPlantId = result.seedPlantSummary.plantId;
                                 ui.mode = "display";
@@ -260,3 +264,4 @@ ap.vwDisplayEdit = function () {
     };
     return publicObj;
 }();
+//# sourceMappingURL=ap-vw-displayedit.js.map

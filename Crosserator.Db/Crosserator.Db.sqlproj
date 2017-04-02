@@ -67,7 +67,6 @@
   <ItemGroup>
     <Build Include="dbo\Tables\PlantStatusEnum.sql" />
     <Build Include="dbo\Tables\PlantFormEnum.sql" />
-    <Build Include="dbo\Tables\Keys.sql" />
     <Build Include="dbo\Tables\GeneraEnum.sql" />
     <Build Include="dbo\Tables\Plants.sql" />
     <Build Include="dbo\Tables\PlantPictures.sql" />
@@ -89,6 +88,5 @@
     <Build Include="dbo\Views\CrossStats.sql" />
     <Build Include="dbo\Views\SeedListSummary.sql" />
     <Build Include="dbo\Views\SeedCrossBrief.sql" />
-    <Build Include="dbo\Views\CrossListSummary.sql" />
   </ItemGroup>
 </Project>

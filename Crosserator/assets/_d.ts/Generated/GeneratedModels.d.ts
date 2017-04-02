@@ -259,6 +259,32 @@ interface ISeedCrossSummary {
 	//Excluded- update : number;
 }
 
+interface ISeedListSummary {
+	crossSummaries : ICrossSummary[];
+	genusId : number;
+	pictureIds : string;
+	pictureIdsArray : number[];
+	plantId : number;
+	plantName : string;
+	plantStatusId : number;
+	pollenCount : number;
+	//Excluded- repo : any;
+	viewMode : string;
+	// ***** Methods *****
+	//Excluded- delete : number;
+	//Excluded- exists : boolean;
+	//Excluded- fetch : ISeedListSummary[];
+	//Excluded- first : ISeedListSummary;
+	//Excluded- firstOrDefault : ISeedListSummary;
+	//Excluded- insert : any;
+	//Excluded- page : ISeedListSummary;
+	//Excluded- query : ISeedListSummary;
+	//Excluded- single : ISeedListSummary;
+	//Excluded- singleOrDefault : ISeedListSummary;
+	//Excluded- skipTake : ISeedListSummary[];
+	//Excluded- update : number;
+}
+
 interface ISeedPlantStat {
 	dead : number;
 	deadPics : number;
@@ -286,8 +312,12 @@ interface ISeedPlantStat {
 }
 
 interface ISeedPlantSummary {
+	createDate : any;
+	createDateDisp : string;
 	crossSummaries : ICrossSummary[];
 	genusId : number;
+	modifiedDate : any;
+	modifiedDateDisp : string;
 	pictureIds : string;
 	pictureIdsArray : number[];
 	plantId : number;
@@ -378,6 +408,6 @@ interface IResultVM {
 
 interface ISeedPollenListVM {
 	isRowLimited : boolean;
-	seedSummaries : ISeedPlantSummary[];
+	seedSummaries : ISeedListSummary[];
 }
 

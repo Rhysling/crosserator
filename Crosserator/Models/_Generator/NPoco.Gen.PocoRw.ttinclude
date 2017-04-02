@@ -18,7 +18,7 @@ namespace <#=Namespace #>
 	<#+				if (makeTsInterface) { #>[TypeScriptModel]
 	<#+				} #>[TableName("<#=tbl.Name#>")]
 <#+ if (tbl.PK != null) { #>
-	[PrimaryKey("<#=String.Join(", ",tbl.PK.Select(x => x.Name))#>", <#=autoIncrement#>)]
+	[PrimaryKey("<#=String.Join(", ",tbl.PK.Select(x => x.Name))#>", AutoIncrement = <#=autoIncrement#>)]
 <#+ } #>
 	[ExplicitColumns]
 	public partial class <#=tbl.ClassName#> <#+ if (GenerateOperations) { #>: <#=RepoName#>.Record<<#=tbl.ClassName#>><#+ }  if (tbl.PK!=null && tbl.PK[0].Name=="Id") { if (tbl.PK[0].IsAutoIncrement){ #>, Repositories.Core.IIdentity<#+ } else { #>, Repositories.Core.IKeyed<<#= tbl.PK[0].PropertyType#>><#+ } } #>
@@ -31,9 +31,9 @@ namespace <#=Namespace #>
 #>
 
 <#+ if (col.Name!=col.PropertyName) { #>
-		[NPoco.Column("<#=col.Name#>")] 
+		[NPoco.Column("<#=col.Name#>")]
 <#+ } else { #>
-		[NPoco.Column] 
+		[NPoco.Column]
 <#+ }  #>
 <#+ if ((col.PropertyType == "string") && (col.StringLength > 0)) { #>
 		[StringLength(<#=col.StringLength #>)]
@@ -42,7 +42,7 @@ namespace <#=Namespace #>
 <#+ } #>
 <#+ } #>
 		public <#=col.PropertyType #><#=CheckNullable(col)#> <#=col.PropertyName #> { get; set; }
-		
+
 <#+ } // End - ForEach Column
 #>	}
 }

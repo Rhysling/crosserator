@@ -404,7 +404,9 @@
       <Generator>TextTemplatingFileGenerator</Generator>
       <LastGenOutput>_NPocoT4.cs</LastGenOutput>
     </Content>
-    <Content Include="Web.config" />
+    <Content Include="Web.config">
+      <SubType>Designer</SubType>
+    </Content>
   </ItemGroup>
   <ItemGroup>
     <Compile Include="App_Start\RouteConfig.cs" />
@@ -451,7 +453,6 @@
     <Compile Include="Models\Validators\MustBeGreaterthanZeroAttribute.cs" />
     <Compile Include="Models\ViewModels\AccountViewModels.cs" />
     <Compile Include="Models\ViewModels\CrossBriefListVM.cs" />
-    <Compile Include="Models\Generated\PocosRo\CrossListSummary.cs" />
     <Compile Include="Models\Generated\PocosRo\SeedListSummary.cs" />
     <Compile Include="Models\ViewModels\SeedPollenListVM.cs" />
     <Compile Include="Models\Generated\Enums\CrossNumberYearEnum.cs" />

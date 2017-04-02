@@ -2,7 +2,7 @@
 <#
 	 // Settings ********************************
 	ApplicationName = "Crosserator";
-	ConnectionStringName = "ConStr_Primary";
+	ConnectionStringName = "ConStr_For_T4";
 
 	Namespace = ApplicationName + ".Models";
 	RepositoryNamespace = ApplicationName + ".Repositories";
@@ -23,7 +23,7 @@
 	GenerateRepos = true;
 	OverwriteRepos = false;
 
-	GenerateTypeScriptInterfaces = true;
+	GenerateTypeScriptInterfaces = false;
 
 	DefaultToExcludeTables = false;
 

@@ -74,7 +74,10 @@ namespace Crosserator.Controllers.json
 					plant.PlantId = db.Save(plant);
 
 				using (var db2 = new SeedPlantSummaryDb())
-					return new JsonNetResult(new { IsSuccess = true, SeedPlantSummary = db2.FindById(plant.PlantId) });
+					return new JsonNetResult(new {
+						IsSuccess = true,
+						SeedPlantSummary = db2.FindById(plant.PlantId)
+					});
 			}
 
 			var Errors = new List<string>();

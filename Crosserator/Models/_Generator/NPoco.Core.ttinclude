@@ -23,7 +23,7 @@
 /*
  This code is part of the PetaPoco project (http://www.toptensoftware.com/petapoco).
  It is based on the SubSonic T4 templates but has been considerably re-organized and reduced
- 
+
  -----------------------------------------------------------------------------------------
 
  This template can read minimal schema information from the following databases:
@@ -34,7 +34,7 @@
 	* PostGreSQL
 	* Oracle
 
- For connection and provider settings the template will look for the web.config or app.config file of the 
+ For connection and provider settings the template will look for the web.config or app.config file of the
  containing Visual Studio project.  It will not however read DbProvider settings from this file.
 
  In order to work, the appropriate driver must be registered in the system machine.config file.  If you're
@@ -58,7 +58,7 @@
 		</DbProviderFactories>
 	</system.data>
 
- Also, the providers and their dependencies need to be installed to GAC.  
+ Also, the providers and their dependencies need to be installed to GAC.
 
  Eg; this is how I installed the drivers for PostgreSQL
 
@@ -66,9 +66,9 @@
 	 gacutil /i Mono.Security.dll
 
  -----------------------------------------------------------------------------------------
- 
+
  SubSonic - http://subsonicproject.com
- 
+
  The contents of this file are subject to the New BSD
  License (the "License"); you may not use this file
  except in compliance with the License. You may obtain a copy of
@@ -208,13 +208,13 @@ bool DoCreateEntity(Table tbl, EntityType entityType)
 
 	if (entityType == EntityType.PocoRw)
 		return OverwriteRwPocos;
-			
+
 	if (entityType == EntityType.PocoRo)
 		return OverwriteRoPocos;
 
 	if (entityType == EntityType.ITypeScript)
 		return OverwriteTypeScriptInterfaces;
-			
+
 	return true;
 }
 
@@ -233,30 +233,30 @@ List<EnumItem> LoadEnumItems(string tableName, string nameColumnName, string val
 
 	nameColumnName = String.IsNullOrEmpty(nameColumnName) ? "Name" : nameColumnName;
 	valueColumnName = String.IsNullOrEmpty(valueColumnName) ? "Id" : valueColumnName;
-	
+
 	List<EnumItem> result;
 	using(var conn=_factory.CreateConnection())
 	{
-		conn.ConnectionString=ConnectionString;         
+		conn.ConnectionString=ConnectionString;
 		conn.Open();
-		
+
 		ITableReader reader=null;
-		
+
 		if (string.Compare(_providerName, "MySql.Data.MySqlClient", true)==0)
 		{
 			//reader=new MySqlSchemaReader();
 		}
-		
+
 		if (string.Compare(_providerName, "System.Data.SqlClient", true)==0)
 		{
 			reader = new SqlServerTableReader();
 		}
-		
+
 		result = reader.ReadEnum(tableName, nameColumnName, valueColumnName, descriptionColumnName, conn, _factory);
-		
+
 		conn.Close();
 	}
-		
+
 	return result;
 }
 
@@ -277,7 +277,7 @@ class SqlServerTableReader : ITableReader
 		DbConnection connection, DbProviderFactory factory)
 	{
 		var result=new List<EnumItem>();
-		
+
 		_connection=connection;
 		_factory=factory;
 
@@ -303,10 +303,10 @@ class SqlServerTableReader : ITableReader
 				}
 			}
 		}
-		
+
 		return result;
 	}
-	
+
 	DbConnection _connection;
 	DbProviderFactory _factory;
 }
@@ -332,7 +332,7 @@ void CheckOutputDirectories()
 	modelDirectory = baseDirectory.Replace(templateDirectory, modelDirectory);
 	repositoryDirectory = baseDirectory.Replace(templateDirectory,  repositoryDirectory);
 	typescriptDirectory = baseDirectory.Replace(templateDirectory,  typescriptDirectory);
-	
+
 	if (GeneratePocos)
 	{
 		if (!Directory.Exists(modelDirectory))
@@ -340,10 +340,10 @@ void CheckOutputDirectories()
 
 		if (!Directory.Exists(modelDirectory + @"\PocosRw"))
 			Directory.CreateDirectory(modelDirectory + @"\PocosRw");
-	
+
 		if (!Directory.Exists(modelDirectory + @"\PocosRo"))
 			Directory.CreateDirectory(modelDirectory + @"\PocosRo");
-	
+
 		if (GenerateEnums && !Directory.Exists(modelDirectory + @"\Enums"))
 			Directory.CreateDirectory(modelDirectory + @"\Enums");
 
@@ -355,7 +355,7 @@ void CheckOutputDirectories()
 	{
 		if (!Directory.Exists(repositoryDirectory))
 			Directory.CreateDirectory(repositoryDirectory);
-	
+
 		if (!Directory.Exists(repositoryDirectory + @"\Ro"))
 			Directory.CreateDirectory(repositoryDirectory + @"\Ro");
 
@@ -379,7 +379,7 @@ public class Table
 	public bool IsEnum;
 	public string SequenceName;
 	public bool Ignore;
-	
+
 	public Column[] PK
 	{
 		get
@@ -420,7 +420,7 @@ public class Tables : List<Table>
 	public Tables()
 	{
 	}
-	
+
 	public Table GetTable(string tableName)
 	{
 		return this.Single(x=>string.Compare(x.Name, tableName, true)==0);
@@ -451,8 +451,8 @@ static Func<string, string> CleanUp = (str) =>
 string CheckNullable(Column col)
 {
 	string result="";
-	if(col.IsNullable && 
-		col.PropertyType !="byte[]" && 
+	if(col.IsNullable &&
+		col.PropertyType !="byte[]" &&
 		col.PropertyType !="string" &&
 		col.PropertyType !="Microsoft.SqlServer.Types.SqlGeography" &&
 		col.PropertyType !="Microsoft.SqlServer.Types.SqlGeometry"
@@ -465,16 +465,16 @@ string GetConnectionString(ref string connectionStringName, out string providerN
 {
 	//var _CurrentProject = GetCurrentProject();
 
-	providerName=null;
-	
-	string result="";
+	providerName = null;
+
+	string result = "";
 	ExeConfigurationFileMap configFile = new ExeConfigurationFileMap();
 	configFile.ExeConfigFilename = GetConfigPath();
 
 	if (string.IsNullOrEmpty(configFile.ExeConfigFilename))
 		throw new ArgumentNullException("The project does not contain App.config or Web.config file.");
-	
-	
+
+
 	var config = System.Configuration.ConfigurationManager.OpenMappedExeConfiguration(configFile, ConfigurationUserLevel.None);
 	var connSection=config.ConnectionStrings;
 
@@ -483,12 +483,12 @@ string GetConnectionString(ref string connectionStringName, out string providerN
 	//and takes into account AppServices and LocalSqlServer
 	if(string.IsNullOrEmpty(connectionStringName))
 	{
-		if(connSection.ConnectionStrings.Count>1)
+		if(connSection.ConnectionStrings.Count > 1)
 		{
 			connectionStringName = connSection.ConnectionStrings[connSection.ConnectionStrings.Count-1].Name;
-			result=connSection.ConnectionStrings[connSection.ConnectionStrings.Count-1].ConnectionString;
-			providerName=connSection.ConnectionStrings[connSection.ConnectionStrings.Count-1].ProviderName;
-		}            
+			result = connSection.ConnectionStrings[connSection.ConnectionStrings.Count-1].ConnectionString;
+			providerName = connSection.ConnectionStrings[connSection.ConnectionStrings.Count-1].ProviderName;
+		}
 	}
 	else
 	{
@@ -505,40 +505,42 @@ string GetConnectionString(ref string connectionStringName, out string providerN
 
 //	if (String.IsNullOrEmpty(providerName))
 //		providerName="System.Data.SqlClient";
-	
+
 	return result;
 }
 
-string _connectionString="";
-string _providerName="";
 
 void InitConnectionString()
 {
 	if(String.IsNullOrEmpty(_connectionString))
 	{
-		_connectionString=GetConnectionString(ref ConnectionStringName, out _providerName);
-		
+		_connectionString = GetConnectionString(ref ConnectionStringName, out _providerName);
+
 	if(_connectionString.Contains("|DataDirectory|"))
 	{
 		//have to replace it
 		string dataFilePath=GetDataDirectory();
 		_connectionString=_connectionString.Replace("|DataDirectory|",dataFilePath);
-	}    
+	}
 	}
 }
 
+string _connectionString="";
+
 public string ConnectionString
 {
-	get 
+	get
 	{
 		InitConnectionString();
 		return _connectionString;
 	}
 }
 
+string _providerName="";
+
 public string ProviderName
 {
-	get 
+	get
 	{
 		InitConnectionString();
 		return _providerName;
@@ -550,19 +552,19 @@ public EnvDTE.Project GetCurrentProject()  {
 	IServiceProvider _ServiceProvider = (IServiceProvider)Host;
 	if (_ServiceProvider == null)
 		throw new Exception("Host property returned unexpected value (null)");
-	
+
 	EnvDTE.DTE dte = (EnvDTE.DTE)_ServiceProvider.GetService(typeof(EnvDTE.DTE));
 	if (dte == null)
 		throw new Exception("Unable to retrieve EnvDTE.DTE");
-	
+
 	Array activeSolutionProjects = (Array)dte.ActiveSolutionProjects;
 	if (activeSolutionProjects == null)
 		throw new Exception("DTE.ActiveSolutionProjects returned null");
-	
+
 	EnvDTE.Project dteProject = (EnvDTE.Project)activeSolutionProjects.GetValue(0);
 	if (dteProject == null)
 		throw new Exception("DTE.ActiveSolutionProjects[0] returned null");
-	
+
 	return dteProject;
 
 }
@@ -615,7 +617,7 @@ Tables LoadTables()
 	//WriteLine("//     Schema:                 `{0}`", SchemaName);
 	//WriteLine("//     Include Views:          `{0}`", IncludeViews);
 	WriteLine("");
-	
+
 	DbProviderFactory _factory;
 	try
 	{
@@ -638,11 +640,11 @@ Tables LoadTables()
 		Tables result;
 	using(var conn=_factory.CreateConnection())
 	{
-		conn.ConnectionString=ConnectionString;         
+		conn.ConnectionString=ConnectionString;
 		conn.Open();
-		
+
 			SchemaReader reader=null;
-		
+
 			if (_factory.GetType().Name == "MySqlClientFactory")
 		{
 				// MySql
@@ -668,10 +670,10 @@ Tables LoadTables()
 				// Assume SQL Server
 			reader=new SqlServerSchemaReader();
 		}
-		
+
 			reader.outer=this;
 		result=reader.ReadSchema(conn, _factory);
-		
+
 			// Remove unrequired tables/views
 			for (int i=result.Count-1; i>=0; i--)
 			{
@@ -688,7 +690,7 @@ Tables LoadTables()
 			}
 
 			// If DefaultToExcludeTables, set Ignore = true for all
-			
+
 			if (DefaultToExcludeTables)
 			{
 				foreach (var tbl in result)
@@ -696,10 +698,10 @@ Tables LoadTables()
 					tbl.Ignore = true;
 				}
 			}
-			
+
 		conn.Close();
 
-		
+
 			var rxClean = new Regex("^(Equals|GetHashCode|GetType|ToString|repo|Save|IsNew|Insert|Update|Delete|Exists|SingleOrDefault|Single|First|FirstOrDefault|Fetch|Page|Query)$");
 			foreach (var t in result)
 			{
@@ -729,7 +731,7 @@ Tables LoadTables()
 		return new Tables();
 	}
 
-		
+
 }
 
 abstract class SchemaReader
@@ -749,7 +751,7 @@ class SqlServerSchemaReader : SchemaReader
 	public override Tables ReadSchema(DbConnection connection, DbProviderFactory factory)
 	{
 		var result=new Tables();
-		
+
 		_connection=connection;
 		_factory=factory;
 
@@ -789,11 +791,11 @@ class SqlServerSchemaReader : SchemaReader
 				}
 			}
 		}
-		
+
 		foreach (var tbl in result)
 		{
 			tbl.Columns=LoadColumns(tbl);
-					
+
 			// Mark the primary key(s)
 			string[] pkNames = GetPK(tbl.Name);
 			if (pkNames != null)
@@ -805,18 +807,18 @@ class SqlServerSchemaReader : SchemaReader
 				}
 			}
 		}
-		
+
 
 		return result;
 	}
-	
+
 	DbConnection _connection;
 	DbProviderFactory _factory;
-	
+
 
 	List<Column> LoadColumns(Table tbl)
 	{
-	
+
 		using (var cmd=_factory.CreateCommand())
 		{
 			cmd.Connection=_connection;
@@ -853,7 +855,7 @@ class SqlServerSchemaReader : SchemaReader
 	}
 
 	string[] GetPK(string table){
-		
+
 		string sql=@"SELECT c.name AS ColumnName
 				FROM sys.indexes AS i 
 				INNER JOIN sys.index_columns AS ic ON i.object_id = ic.object_id AND i.index_id = ic.index_id 
@@ -881,15 +883,15 @@ class SqlServerSchemaReader : SchemaReader
 			}
 
 			if (!pkColNames.Any()) return null;
-			
+
 			return pkColNames.ToArray();
 		}
 	}
-	
+
 	string GetPropertyType(string sqlType)
 	{
 		string sysType="string";
-		switch (sqlType) 
+		switch (sqlType)
 		{
 			case "bigint":
 				sysType = "long";
@@ -948,8 +950,8 @@ class SqlServerSchemaReader : SchemaReader
 //	const string TABLE_SQL = @"SELECT *
 //		FROM  INFORMATION_SCHEMA.TABLES
 //		WHERE TABLE_TYPE='BASE TABLE'";
-// *** 
-	
+// ***
+
 	const string COLUMN_SQL=@"SELECT 
 			TABLE_CATALOG AS [Database],
 			TABLE_SCHEMA AS Owner, 
@@ -965,7 +967,7 @@ class SqlServerSchemaReader : SchemaReader
 		FROM  INFORMATION_SCHEMA.COLUMNS
 		WHERE TABLE_NAME=@tableName AND TABLE_SCHEMA=@schemaName
 		ORDER BY OrdinalPosition ASC";
-		
+
 }
 
 class SqlServerCeSchemaReader : SchemaReader
@@ -974,7 +976,7 @@ class SqlServerCeSchemaReader : SchemaReader
 	public override Tables ReadSchema(DbConnection connection, DbProviderFactory factory)
 	{
 		var result=new Tables();
-		
+
 		_connection=connection;
 		_factory=factory;
 
@@ -1003,25 +1005,25 @@ class SqlServerCeSchemaReader : SchemaReader
 		foreach (var tbl in result)
 		{
 			tbl.Columns=LoadColumns(tbl);
-					
+
 			// Mark the primary key
 			string PrimaryKey=GetPK(tbl.Name);
 			var pkColumn=tbl.Columns.SingleOrDefault(x=>x.Name.ToLower().Trim()==PrimaryKey.ToLower().Trim());
 			if(pkColumn!=null)
 				pkColumn.IsPK=true;
 		}
-		
+
 
 		return result;
 	}
-	
+
 	DbConnection _connection;
 	DbProviderFactory _factory;
-	
+
 
 	List<Column> LoadColumns(Table tbl)
 	{
-	
+
 		using (var cmd=_factory.CreateCommand())
 		{
 			cmd.Connection=_connection;
@@ -1052,7 +1054,7 @@ class SqlServerCeSchemaReader : SchemaReader
 	}
 
 	string GetPK(string table){
-		
+
 		string sql=@"SELECT KCU.COLUMN_NAME 
 			FROM INFORMATION_SCHEMA.KEY_COLUMN_USAGE KCU
 			JOIN INFORMATION_SCHEMA.TABLE_CONSTRAINTS TC
@@ -1073,16 +1075,16 @@ class SqlServerCeSchemaReader : SchemaReader
 			var result=cmd.ExecuteScalar();
 
 			if(result!=null)
-				return result.ToString();    
-		}	         
-		
+				return result.ToString();
+		}
+
 		return "";
 	}
-	
+
 	string GetPropertyType(string sqlType)
 	{
 		string sysType="string";
-		switch (sqlType) 
+		switch (sqlType)
 		{
 			case "bigint":
 				sysType = "long";
@@ -1150,7 +1152,7 @@ class SqlServerCeSchemaReader : SchemaReader
 		FROM  INFORMATION_SCHEMA.COLUMNS
 		WHERE TABLE_NAME=@tableName
 		ORDER BY OrdinalPosition ASC";
-		
+
 }
 
 
@@ -1160,7 +1162,7 @@ class PostGreSqlSchemaReader : SchemaReader
 	public override Tables ReadSchema(DbConnection connection, DbProviderFactory factory)
 	{
 		var result=new Tables();
-		
+
 		_connection=connection;
 		_factory=factory;
 
@@ -1189,25 +1191,25 @@ class PostGreSqlSchemaReader : SchemaReader
 		foreach (var tbl in result)
 		{
 			tbl.Columns=LoadColumns(tbl);
-					
+
 			// Mark the primary key
 			string PrimaryKey=GetPK(tbl.Name);
 			var pkColumn=tbl.Columns.SingleOrDefault(x=>x.Name.ToLower().Trim()==PrimaryKey.ToLower().Trim());
 			if(pkColumn!=null)
 				pkColumn.IsPK=true;
 		}
-		
+
 
 		return result;
 	}
-	
+
 	DbConnection _connection;
 	DbProviderFactory _factory;
-	
+
 
 	List<Column> LoadColumns(Table tbl)
 	{
-	
+
 		using (var cmd=_factory.CreateCommand())
 		{
 			cmd.Connection=_connection;
@@ -1238,7 +1240,7 @@ class PostGreSqlSchemaReader : SchemaReader
 	}
 
 	string GetPK(string table){
-		
+
 		string sql=@"SELECT kcu.column_name 
 			FROM information_schema.key_column_usage kcu
 			JOIN information_schema.table_constraints tc
@@ -1259,50 +1261,50 @@ class PostGreSqlSchemaReader : SchemaReader
 			var result=cmd.ExecuteScalar();
 
 			if(result!=null)
-				return result.ToString();    
-		}	         
-		
+				return result.ToString();
+		}
+
 		return "";
 	}
-	
+
 	string GetPropertyType(string sqlType)
 	{
 		switch (sqlType)
 		{
 			case "int8":
-			case "serial8":	
+			case "serial8":
 				return "long";
 
-			case "bool":	
+			case "bool":
 				return "bool";
 
-			case "bytea	":	
+			case "bytea	":
 				return "byte[]";
 
-			case "float8":	
+			case "float8":
 				return "double";
 
-			case "int4":	
-			case "serial4":	
+			case "int4":
+			case "serial4":
 				return "int";
 
-			case "money	":	
+			case "money	":
 				return "decimal";
 
-			case "numeric":	
+			case "numeric":
 				return "decimal";
 
-			case "float4":	
+			case "float4":
 				return "float";
 
-			case "int2":	
+			case "int2":
 				return "short";
 
 			case "time":
 			case "timetz":
 			case "timestamp":
-			case "timestamptz":	
-			case "date":	
+			case "timestamptz":
+			case "date":
 				return "DateTime";
 
 			default:
@@ -1324,7 +1326,7 @@ class PostGreSqlSchemaReader : SchemaReader
 			FROM information_schema.columns 
 			WHERE table_name=@tableName;
 			";
-	
+
 }
 
 class MySqlSchemaReader : SchemaReader
@@ -1333,7 +1335,7 @@ class MySqlSchemaReader : SchemaReader
 	public override Tables ReadSchema(DbConnection connection, DbProviderFactory factory)
 	{
 		var result=new Tables();
-	
+
 
 		var cmd=factory.CreateCommand();
 		cmd.Connection=connection;
@@ -1362,13 +1364,13 @@ class MySqlSchemaReader : SchemaReader
 		var schema  = connection.GetSchema("COLUMNS");
 
 		//loop again - but this time pull by table name
-		foreach (var item in result) 
+		foreach (var item in result)
 		{
 			item.Columns=new List<Column>();
 
 			//pull the columns from the schema
 			var columns = schema.Select("TABLE_NAME='" + item.Name + "'");
-			foreach (var row in columns) 
+			foreach (var row in columns)
 			{
 				Column col=new Column();
 				col.Name=row["COLUMN_NAME"].ToString();
@@ -1381,16 +1383,16 @@ class MySqlSchemaReader : SchemaReader
 				item.Columns.Add(col);
 			}
 		}
-		
+
 		return result;
-	
+
 	}
 
 	static string GetPropertyType(DataRow row)
 	{
 		bool bUnsigned = row["COLUMN_TYPE"].ToString().IndexOf("unsigned")>=0;
 		string propType="string";
-		switch (row["DATA_TYPE"].ToString()) 
+		switch (row["DATA_TYPE"].ToString())
 		{
 			case "bigint":
 				propType= bUnsigned ? "ulong" : "long";
@@ -1436,7 +1438,7 @@ class MySqlSchemaReader : SchemaReader
 			case "varbinary":
 				propType=  "byte[]";
 				 break;
-				 
+
 		}
 		return propType;
 	}
@@ -1455,7 +1457,7 @@ class OracleSchemaReader : SchemaReader
 	public override Tables ReadSchema(DbConnection connection, DbProviderFactory factory)
 	{
 		var result=new Tables();
-		
+
 		_connection=connection;
 		_factory=factory;
 
@@ -1486,25 +1488,25 @@ class OracleSchemaReader : SchemaReader
 		foreach (var tbl in result)
 		{
 			tbl.Columns=LoadColumns(tbl);
-					
+
 			// Mark the primary key
 			string PrimaryKey=GetPK(tbl.Name);
 			var pkColumn=tbl.Columns.SingleOrDefault(x=>x.Name.ToLower().Trim()==PrimaryKey.ToLower().Trim());
 			if(pkColumn!=null)
 				pkColumn.IsPK=true;
 		}
-		
+
 
 		return result;
 	}
-	
+
 	DbConnection _connection;
 	DbProviderFactory _factory;
-	
+
 
 	List<Column> LoadColumns(Table tbl)
 	{
-	
+
 		using (var cmd=_factory.CreateCommand())
 		{
 			cmd.Connection=_connection;
@@ -1536,7 +1538,7 @@ class OracleSchemaReader : SchemaReader
 	}
 
 	string GetPK(string table){
-		
+
 		string sql=@"select column_name from USER_CONSTRAINTS uc
 	inner join USER_CONS_COLUMNS ucc on uc.constraint_name = ucc.constraint_name
 where uc.constraint_type = 'P'
@@ -1557,16 +1559,16 @@ and ucc.position = 1";
 			var result=cmd.ExecuteScalar();
 
 			if(result!=null)
-				return result.ToString();    
-		}	         
-		
+				return result.ToString();
+		}
+
 		return "";
 	}
-	
+
 	string GetPropertyType(string sqlType, string dataScale)
 	{
 		string sysType="string";
-		switch (sqlType.ToLower()) 
+		switch (sqlType.ToLower())
 		{
 			case "bigint":
 				sysType = "long";
@@ -1609,10 +1611,10 @@ and ucc.position = 1";
 				sysType=  "byte[]";
 				 break;
 		}
-		
+
 		if (sqlType == "number" && dataScale == "0")
 			return "long";
-		
+
 		return sysType;
 	}
 
@@ -1628,7 +1630,7 @@ and ucc.position = 1";
  from USER_TAB_COLS utc 
  where table_name = upper(:tableName)
  order by column_id";
-		
+
 }
 
 

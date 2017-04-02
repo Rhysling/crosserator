@@ -70,7 +70,7 @@ namespace Crosserator.Repositories
 				,[CrossDate]
 				,[ThreadColor]
 				,[IsFailed]
-				FROM [CrosseratorDb].[dbo].[CrossListSummary] ");
+				FROM [CrosseratorDb].[dbo].[CrossSummary] ");
 
 			withClauses = new List<string>();
 
@@ -83,7 +83,7 @@ namespace Crosserator.Repositories
 
 			sql.Append("WHERE " + UtilitiesMaster.Sql.MakeSql.JoinClausesWith("AND", withClauses.ToArray<string>()));
 
-			var crossList = db.Fetch<CrossListSummary>(sql.ToString());
+			var crossList = db.Fetch<CrossSummary>(sql.ToString());
 
 
 			// Map Crosses to SeedPlants

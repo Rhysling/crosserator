@@ -19,23 +19,32 @@ namespace Crosserator.Models
 			ViewMode = "";
 		}
 
-		[NPoco.Column] 
+		private DateTime minDate = new DateTime(1910, 1, 1);
+
+		[NPoco.Column]
 		public int GenusId { get; set; }
 
-		[NPoco.Column] 
+		[NPoco.Column]
 		public int PlantId { get; set; }
 
-		[NPoco.Column] 
+		[NPoco.Column]
 		public string PlantName { get; set; }
 
-		[NPoco.Column] 
+		[NPoco.Column]
 		public int PlantStatusId { get; set; }
 
-		[NPoco.Column] 
+		[NPoco.Column]
 		public string PictureIds { get; set; }
 
-		[NPoco.Column] 
+		[NPoco.Column]
 		public int PollenCount { get; set; }
+
+		[NPoco.Column]
+		public DateTime CreateDate { get; set; }
+
+		[NPoco.Column]
+		public DateTime ModifiedDate { get; set; }
+
 
 		public List<CrossSummary> CrossSummaries { get; set; }
 
@@ -49,6 +58,22 @@ namespace Crosserator.Models
 					return null;
 
 				return PictureIds.Split(',').Select(a => Int32.Parse(a)).ToArray();
+			}
+		}
+
+		public string CreateDateDisp
+		{
+			get
+			{
+				return (this.CreateDate > minDate) ? this.CreateDate.ToShortDateString() + " - " + this.CreateDate.ToShortTimeString() : "new";
+			}
+		}
+
+		public string ModifiedDateDisp
+		{
+			get
+			{
+				return (this.ModifiedDate > minDate) ? this.ModifiedDate.ToShortDateString() + " - " + this.ModifiedDate.ToShortTimeString() : "new";
 			}
 		}
 
