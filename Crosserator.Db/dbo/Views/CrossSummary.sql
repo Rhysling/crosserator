@@ -1,4 +1,5 @@
-﻿CREATE VIEW dbo.CrossSummary
+﻿
+CREATE VIEW [dbo].[CrossSummary]
 AS
 SELECT
 	c.CrossId,
@@ -17,3 +18,6 @@ FROM
 
 	INNER JOIN Plants pp
 	ON (c.PollenPlantId = pp.PlantId)
+
+WHERE
+	(c.IsDeleted = 0)

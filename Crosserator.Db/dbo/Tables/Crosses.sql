@@ -13,10 +13,11 @@
     [CreateDate]      DATETIME      CONSTRAINT [DF_Crosses_CreateDate] DEFAULT ('1/1/1900') NOT NULL,
     [ModifiedDate]    DATETIME      CONSTRAINT [DF_Crosses_ModifiedDate] DEFAULT ('1/1/1900') NOT NULL,
     CONSTRAINT [PK_Crosses] PRIMARY KEY CLUSTERED ([CrossId] ASC),
-    CONSTRAINT [FK_Crosses_CrossNumberYearEnum] FOREIGN KEY ([CrossNumberYear]) REFERENCES [dbo].[CrossNumberYearEnum] ([Id]),
     CONSTRAINT [FK_Crosses_Plants_PollenPlantId] FOREIGN KEY ([PollenPlantId]) REFERENCES [dbo].[Plants] ([PlantId]),
     CONSTRAINT [FK_Crosses_Plants_SeedPlantId] FOREIGN KEY ([SeedPlantId]) REFERENCES [dbo].[Plants] ([PlantId])
 );
+
+
 
 
 GO

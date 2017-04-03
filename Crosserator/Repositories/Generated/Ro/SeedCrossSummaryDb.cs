@@ -13,7 +13,7 @@ namespace Crosserator.Repositories
 	{
 		public SeedPollenListVM FilteredList(PlantListFilter filter, int userId)
 		{
-			int ROW_LIMIT = 400;
+			int ROW_LIMIT = 100;
 
 			var sql = new System.Text.StringBuilder();
 
@@ -25,7 +25,7 @@ namespace Crosserator.Repositories
 				,[PlantStatusId]
 				,[PictureIds]
 				,[PollenCount]
-				FROM [dbo].[SeedListSummary] ");
+				FROM SeedListSummary ");
 
 			// WHERE
 			List<string> withClauses = new List<string>();
@@ -70,7 +70,7 @@ namespace Crosserator.Repositories
 				,[CrossDate]
 				,[ThreadColor]
 				,[IsFailed]
-				FROM [CrosseratorDb].[dbo].[CrossSummary] ");
+				FROM CrossSummary ");
 
 			withClauses = new List<string>();
 

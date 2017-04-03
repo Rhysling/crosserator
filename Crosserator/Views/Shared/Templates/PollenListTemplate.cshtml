@@ -14,7 +14,7 @@
 			</thead>
 			<tbody>
 				<tr v-for="c in crossListForPollen">
-					<td :class="{ 'text-failed': c.isFailed }">{{c.seedPlantName}}</td>
+					<td :class="{ 'text-failed': c.isFailed }"><a href="#" :data-plantid="c.seedPlantId" :data-genusid="c.genusId" @@click.prevent="displayPlant">{{ c.seedPlantName }}</a></td>
 					<td>{{c.crossNumberYear}}-{{c.crossNumber}}</td>
 					<td>{{c.crossDateDisp}}</td>
 					<td>{{c.threadColor}}</td>

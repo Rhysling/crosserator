@@ -14,10 +14,13 @@ using System.IO;
 namespace Crosserator.Controllers.json
 {
 	[AjaxOnly]
+	[Authorize]
+	[RoutePrefix("json/Pictures")]
 	public class PicturesController : Controller
 	{
-		// POST: Pictures/Create
+		// POST: json/Pictures/Add
 		[HttpPost]
+		[Route("Add")]
 		public JsonNetResult Add(int plantId)
 		{
 			if (Request == null || (Request.Files.Count == 0))
@@ -52,6 +55,7 @@ namespace Crosserator.Controllers.json
 
 		// POST: Pictures/Delete/5
 		[HttpPost]
+		[Route("Delete")]
 		public JsonNetResult Delete(int pictureId)
 		{
 			using (var db = new PlantPictureDb())

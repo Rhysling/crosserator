@@ -23,6 +23,15 @@ ap.vwPollenList = function () {
                 template: "#tplPollenList",
                 data: pollenListVM,
                 methods: {
+                    displayPlant: function (ev) {
+                        var info = {
+                            seedPlantId: +ev.target.dataset.plantid,
+                            genusId: +ev.target.dataset.genusid,
+                            crossId: -1,
+                            mode: "display"
+                        };
+                        ap.events.publish("DisplayPlant", info);
+                    },
                     editCross: function (ev) {
                         var info = {
                             seedPlantId: +ev.target.dataset.plantid,
@@ -75,4 +84,3 @@ ap.vwPollenList = function () {
     };
     return publicObj;
 }();
-//# sourceMappingURL=ap-vw-pollenlist.js.map

@@ -14,16 +14,18 @@ namespace Crosserator.Controllers.json
 {
 	[AjaxOnly]
 	[Authorize]
+	[RoutePrefix("json/CrossEdit")]
 	public class CrossEditController : Controller
 	{
-		// GET: CrossEdit/GetCross/?...
+		// GET: json/CrossEdit/GetCross/?...
+		[Route("GetCross")]
 		public ActionResult GetCross(int crossId, int genusId, int seedPlantId)
 		{
 			var vm = new CrossEditVM();
+			int userId = User.Identity.GetUserId<int>();
 
 			using (var db = new PlantDb())
 			{
-				int userId = User.Identity.GetUserId<int>();
 				vm.CrossPlantSL = db.AllIdsNamesForGenus(genusId, userId);
 				vm.CrossPlantSL.Insert(0, new Models.Core.NameValueItem { Name = "[choose]", Value = "0" });
 				vm.SeedPlantName = db.GetName(seedPlantId);
@@ -31,8 +33,16 @@ namespace Crosserator.Controllers.json
 
 			if (crossId == 0)
 			{
+				int yr = DateTime.Now.Year;
+				int cn;
+
+				using (var db2 = new CrossDb())
+					cn = db2.GetNextCrossNumForYear(yr, userId);
+
 				vm.Cross = new Cross {
-					SeedPlantId = seedPlantId
+					SeedPlantId = seedPlantId,
+					CrossNumberYear = yr,
+					CrossNumber = cn
 				};
 
 			}
@@ -46,7 +56,8 @@ namespace Crosserator.Controllers.json
 			return new JsonNetResult(vm);
 		}
 
-		// GET: CrossEdit/GetCrossBriefList/?crossYear=n
+		// GET: json/CrossEdit/GetCrossBriefList/?crossYear=n
+		[Route("GetCrossBriefList")]
 		public ActionResult GetCrossBriefList(int crossYear)
 		{
 			var vm = new CrossBriefListVM { CrossNumberYear = crossYear };
@@ -58,10 +69,23 @@ namespace Crosserator.Controllers.json
 			return new JsonNetResult(vm);
 		}
 
+		// GET: json/CrossEdit/GetNextCrossNumForYear/?crossYear=n
+		[Route("GetNextCrossNumForYear")]
+		public ActionResult GetNextCrossNumForYear(int crossYear)
+		{
+			int userId = User.Identity.GetUserId<int>();
+			int cn;
+
+			using (var db2 = new CrossDb())
+				cn = db2.GetNextCrossNumForYear(crossYear, userId);
+
+			return new JsonNetResult(cn);
+		}
 
 
-		// GET: json/PlantDisplayEdit/Save (new ==> id == 0)
+		// GET: json/CrossEdit/Save (new ==> id == 0)
 		[HttpPost]
+		[Route("Save")]
 		public JsonNetResult Save(Cross cross)
 		{
 			//Test for supplemental errors.
@@ -101,8 +125,9 @@ namespace Crosserator.Controllers.json
 		}
 
 
-		// POST: CrossEdit/Delete (post crossId = 5)
+		// POST: json/CrossEdit/Delete (post crossId = 5)
 		[HttpPost]
+		[Route("Delete")]
 		public ActionResult Delete(int crossId)
 		{
 			using (var db = new CrossDb())

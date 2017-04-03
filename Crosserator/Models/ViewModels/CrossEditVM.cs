@@ -20,6 +20,7 @@ namespace Crosserator.Models.ViewModels
 		public string Mode { get; set; } // display - edit - cross - ""
 		public string SeedPlantName { get; set; }
 		public Cross Cross { get; set; }
+		public int NextCrossNumberForYear { get; set; }
 		public bool ShowCrossList { get; set; }
 
 		public List<NameValueItem> CrossPlantSL { get; set; }

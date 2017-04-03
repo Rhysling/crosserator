@@ -90,11 +90,15 @@ ap.vwSeedCrossList = function () {
         pi = _.findIndex(seedPollenListVM.seedSummaries, function (sps) {
             return sps.plantId == plantId;
         });
+        if (pi === undefined)
+            pi = -1;
         if (pi > -1) {
             ci = _.findIndex(seedPollenListVM.seedSummaries[pi].crossSummaries, function (cs) {
                 return cs.crossId == crossId;
             });
         }
+        if (ci === undefined)
+            ci = -1;
         return {
             plantIndex: pi,
             crossIndex: ci
@@ -165,6 +169,7 @@ ap.vwSeedCrossList = function () {
                     seedPollenListVM.seedSummaries[pci.plantIndex].crossSummaries.splice(pci.crossIndex, 1, crossSummary);
                 }
                 else {
+                    seedPollenListVM.seedSummaries[pci.plantIndex].crossSummaries = seedPollenListVM.seedSummaries[pci.plantIndex].crossSummaries || [];
                     seedPollenListVM.seedSummaries[pci.plantIndex].crossSummaries.push(crossSummary);
                 }
             }
@@ -180,4 +185,3 @@ ap.vwSeedCrossList = function () {
     };
     return publicObj;
 }();
-//# sourceMappingURL=ap-vw-seedcrosslist.js.map

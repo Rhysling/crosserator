@@ -13,6 +13,7 @@ interface IVue {
 	computed?: any;
 	watch?: any;
 	mounted?: () => void;
+	$watch?: any;
 }
 
 interface IVueDisplayEdit extends IVue, IPlantDisplayEditVM {

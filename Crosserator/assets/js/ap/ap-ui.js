@@ -85,4 +85,3 @@ ap.ui = function () {
     };
     return publicObj;
 }();
-//# sourceMappingURL=ap-ui.js.map

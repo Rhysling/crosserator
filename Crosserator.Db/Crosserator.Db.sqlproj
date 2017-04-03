@@ -70,7 +70,6 @@
     <Build Include="dbo\Tables\GeneraEnum.sql" />
     <Build Include="dbo\Tables\Plants.sql" />
     <Build Include="dbo\Tables\PlantPictures.sql" />
-    <Build Include="dbo\Tables\CrossNumberYearEnum.sql" />
     <Build Include="dbo\Tables\Crosses.sql" />
     <Build Include="dbo\Views\PollenCount.sql" />
     <Build Include="dbo\Views\SeedPlantSummary.sql" />

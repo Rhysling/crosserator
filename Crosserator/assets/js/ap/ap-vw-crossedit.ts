@@ -36,6 +36,9 @@ ap.vwCrossEdit = function () {
 		return $.get("/json/CrossEdit/GetCrossBriefList/?crossYear=" + crossYear);
 	};
 
+	var loadNextCrossNumForYear = function (crossYear: number) {
+		return $.get("/json/CrossEdit/GetNextCrossNumForYear/?crossYear=" + crossYear);
+	};
 
 	// ***
 	// *** UI Build / Refresh -------------------------------------
@@ -108,7 +111,6 @@ ap.vwCrossEdit = function () {
 							if (crossBriefListVM && crossBriefListVM.showCrossList)
 								crossBriefListVM.showCrossList = false;
 						}
-
 					}
 				},
 
@@ -121,6 +123,15 @@ ap.vwCrossEdit = function () {
 					//$("#frmEditCross").parsley();
 
 				}
+			});
+
+			var unwatch = vw.$watch("cross.crossNumberYear", function (newVal: number, oldVal) {
+				loadNextCrossNumForYear(newVal).done(function (result: number) {
+					crossEditVM.nextCrossNumberForYear = result;
+
+					if (crossEditVM.cross.crossId == 0)
+						crossEditVM.cross.crossNumber = result;
+				});
 			});
 		}
 		else {

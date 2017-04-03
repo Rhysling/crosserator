@@ -14,9 +14,11 @@ namespace Crosserator.Controllers.json
 {
 	[AjaxOnly]
 	[Authorize]
+	[RoutePrefix("json/PlantDisplayEdit")]
 	public class PlantDisplayEditController : Controller
 	{
 		// GET: json/PlantDisplayEdit/GetItem/5
+		[Route("GetItem/{id}")]
 		public JsonNetResult GetItem(int id)
 		{
 			var vm = new PlantDisplayEditVM
@@ -44,6 +46,7 @@ namespace Crosserator.Controllers.json
 		}
 
 		// GET: json/PlantDisplayEdit/GetIsUniqueName/?plantid=2&plantname=foo
+		[Route("GetIsUniqueName")]
 		public JsonNetResult GetIsUniqueName(int plantid, string plantname)
 		{
 			int userId = User.Identity.GetUserId<int>();
@@ -56,6 +59,7 @@ namespace Crosserator.Controllers.json
 
 		// GET: json/PlantDisplayEdit/Save (new ==> id == 0)
 		[HttpPost]
+		[Route("Save")]
 		public JsonNetResult Save(Plant plant)
 		{
 			if (ModelState.IsValid)
@@ -92,6 +96,7 @@ namespace Crosserator.Controllers.json
 
 		// POST: PlantEdit/Delete/5
 		[HttpPost]
+		[Route("Delete/{id}")]
 		public ActionResult Delete(int id, FormCollection collection)
 		{
 				try

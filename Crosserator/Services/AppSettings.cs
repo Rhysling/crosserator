@@ -139,12 +139,7 @@ namespace Crosserator.Services
 			{
 				if (_plantPicFilePath == "")
 				{
-					string root;
-
-					if (IsProduction)
-						root = @"D:\home\site\wwwroot";
-					else
-						root = ConfigurationManager.AppSettings["apFilePath"];
+					string root = ConfigurationManager.AppSettings["apFilePath"];
 
 					//if (String.IsNullOrEmpty(_root) && HttpContext.Current != null)
 					//	_root = HttpContext.Current.Request.PhysicalApplicationPath;

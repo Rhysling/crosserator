@@ -22,6 +22,18 @@ namespace Crosserator.Repositories
 			return count == 0;
 		}
 
+		public int GetNextCrossNumForYear(int crossNumberYear, int userId)
+		{
+			string sql = @"
+				SELECT isnull(MAX(CrossNumber), 0)
+				FROM Crosses c
+				INNER JOIN Plants p
+				ON (c.SeedPlantId = p.PlantId)
+				WHERE (c.CrossNumberYear = @0) AND (p.UserId = @1) AND (c.IsDeleted = 0)";
+
+			return db.ExecuteScalar<int>(sql, crossNumberYear, userId) + 1;
+		}
+
 
 		// CRUD
 

@@ -40,6 +40,15 @@ ap.vwPollenList = function () {
 				data: pollenListVM,
 
 				methods: {
+					displayPlant: function (ev) {
+						var info: IUIMode = {
+							seedPlantId: +ev.target.dataset.plantid,
+							genusId: +ev.target.dataset.genusid,
+							crossId: -1,
+							mode: "display"
+						};
+						ap.events.publish("DisplayPlant", info);
+					},
 					editCross: function (ev) {
 						var info: IUIMode = {
 							seedPlantId: +ev.target.dataset.plantid,

@@ -380,6 +380,7 @@ interface ICrossEditVM {
 	crossYearSL : INameValueItem[];
 	errors : string[];
 	mode : string;
+	nextCrossNumberForYear : number;
 	seedPlantName : string;
 	showCrossList : boolean;
 }

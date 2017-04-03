@@ -38,7 +38,8 @@
 						<option v-for="y in crossYearSL" :value="y.value">{{y.name}}</option>
 					</select>
 					<input type="text" id="crossNumber" name="crossNumber" v-model="cross.crossNumber" />
-					| Failed:&nbsp;<input type="checkbox" v-model="cross.isFailed" name="isFailed" />
+					| Failed:&nbsp;<input type="checkbox" v-model="cross.isFailed" name="isFailed" /><br />
+					<span v-show="nextCrossNumberForYear > 0">Next cross number: {{ nextCrossNumberForYear }}</span>
 				</div>
 			</div>
 

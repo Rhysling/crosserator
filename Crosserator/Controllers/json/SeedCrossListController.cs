@@ -13,9 +13,11 @@ namespace Crosserator.Controllers.json
 {
 	[AjaxOnly]
 	[Authorize]
+	[RoutePrefix("json/SeedCrossList")]
 	public class SeedCrossListController : Controller
 	{
 		// GET: json/SeedCrossList/GetList - filter from uri
+		[Route("GetList")]
 		public JsonNetResult GetList(PlantListFilter filter)
 		{
 			int userId = User.Identity.GetUserId<int>();
@@ -25,6 +27,7 @@ namespace Crosserator.Controllers.json
 		}
 
 		// GET: json/SeedCrossList/GetListForPollenPlant/?pollenPlantId=99
+		[Route("GetListForPollenPlant")]
 		public JsonNetResult GetListForPollenPlant(int pollenPlantId)
 		{
 			using (var db = new SeedCrossSummaryDb())

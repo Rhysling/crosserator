@@ -21,6 +21,9 @@ ap.vwCrossEdit = function () {
     var loadCrossBriefList = function (crossYear) {
         return $.get("/json/CrossEdit/GetCrossBriefList/?crossYear=" + crossYear);
     };
+    var loadNextCrossNumForYear = function (crossYear) {
+        return $.get("/json/CrossEdit/GetNextCrossNumForYear/?crossYear=" + crossYear);
+    };
     // ***
     // *** UI Build / Refresh -------------------------------------
     //
@@ -86,6 +89,13 @@ ap.vwCrossEdit = function () {
                     //ap.events.publish("CrossEditBuilt", null);
                     //$("#frmEditCross").parsley();
                 }
+            });
+            var unwatch = vw.$watch("cross.crossNumberYear", function (newVal, oldVal) {
+                loadNextCrossNumForYear(newVal).done(function (result) {
+                    crossEditVM.nextCrossNumberForYear = result;
+                    if (crossEditVM.cross.crossId == 0)
+                        crossEditVM.cross.crossNumber = result;
+                });
             });
         }
         else {
@@ -161,4 +171,3 @@ ap.vwCrossEdit = function () {
     };
     return publicObj;
 }();
-//# sourceMappingURL=ap-vw-crossedit.js.map
