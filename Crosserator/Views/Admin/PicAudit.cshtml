@@ -1,0 +1,124 @@
+﻿@{
+	ViewBag.Title = "Picture Auditor";
+}
+<link href="~/assets/css/ap/ap-admin-picaudit.css" rel="stylesheet" />
+<div class="apx-picaudit-container">
+
+	<div class="apx-picaudit-frame">
+		<div class="apm-status apm-missing">Missing</div>
+		<div class="clearfix">
+			<div class="apm-pic-frame"><img src="http://placehold.it/150x600" alt="" /></div>
+			<img src="http://placehold.it/116x116" alt="" class="apm-thm" />
+			<div class="apm-nums">
+				<div class="apm-missing">Pic-None</div>
+				<div>Plant-4321</div>
+			</div>
+		</div>
+		<div class="apm-subtext">
+			[Plant name here - could be prety long]
+		</div>
+		<div class="apm-subtext">
+			[Links here - blah - blah - blah]
+		</div>
+	</div>
+
+	<div class="apx-picaudit-frame">
+		<div class="apm-status apm-orphan">Orphan</div>
+		<div class="clearfix">
+			<div class="apm-pic-frame"><img src="http://placehold.it/150x600" alt="" /></div>
+			<img src="http://placehold.it/116x116" alt="" class="apm-thm" />
+			<div class="apm-nums">
+				<div>Pic-1234</div>
+				<div class="apm-missing">Plant-None</div>
+			</div>
+		</div>
+		<div class="apm-subtext">
+			[Plant name here - could be prety long] abc def ghi jklmnopqrstuvwxyz oonga boonga onnga boonga
+			oonga boonga onnga boonga  oonga boonga onnga boonga  oonga boonga onnga boonga  oonga boonga onnga boonga
+		</div>
+		<div class="apm-subtext">
+			[Links here - blah - blah - blah]
+		</div>
+	</div>
+
+	<div class="apx-picaudit-frame">
+		<div class="apm-status apm-ok">OK</div>
+		<div class="clearfix">
+			<div class="apm-pic-frame"><img src="http://placehold.it/150x600" alt="" /></div>
+			<img src="http://placehold.it/116x116" alt="" class="apm-thm" />
+			<div class="apm-nums">
+				Pic-1234<br />
+				Plant-4321
+			</div>
+		</div>
+		<div class="apm-subtext">
+			[Plant name here - could be prety long] abc def ghi jklmnopqrstuvwxyz
+		</div>
+		<div class="apm-subtext">
+			[Links here - blah - blah - blah]
+		</div>
+	</div>
+
+	<div class="apx-picaudit-frame">
+		<div class="apm-status apm-missing">Missing</div>
+		<div class="clearfix">
+			<div class="apm-pic-frame"><img src="http://placehold.it/150x600" alt="" /></div>
+			<img src="http://placehold.it/116x116" alt="" class="apm-thm" />
+			<div class="apm-nums">
+				Pic-1234<br />
+				Plant-4321
+			</div>
+		</div>
+		<div class="apm-subtext">
+			[Plant name here - could be prety long] abc def ghi jklmnopqrstuvwxyz
+		</div>
+		<div class="apm-subtext">
+			[Links here - blah - blah - blah]
+		</div>
+	</div>
+
+	<div class="apx-picaudit-frame">
+		<div class="apm-status apm-missing">Missing</div>
+		<div class="clearfix">
+			<div class="apm-pic-frame"><img src="http://placehold.it/150x600" alt="" /></div>
+			<img src="http://placehold.it/116x116" alt="" class="apm-thm" />
+			<div class="apm-nums">
+				Pic-1234<br />
+				Plant-4321
+			</div>
+		</div>
+		<div class="apm-subtext">
+			[Plant name here - could be prety long] abc def ghi jklmnopqrstuvwxyz
+		</div>
+		<div class="apm-subtext">
+			[Links here - blah - blah - blah]
+		</div>
+	</div>
+
+	<div class="apx-picaudit-frame">
+		Foo
+	</div>
+	<div class="apx-picaudit-frame">
+		Foo
+	</div>
+	<div class="apx-picaudit-frame">
+		Foo
+	</div>
+	<div class="apx-picaudit-frame">
+		Foo
+	</div>
+	<div class="apx-picaudit-frame">
+		Foo
+	</div>
+	<div class="apx-picaudit-frame">
+		Foo
+	</div>
+	<div class="apx-picaudit-frame">
+		Foo
+	</div>
+</div>
+
+
+@section scripts {
+	@(Crosserator.Services.SquishBundles.ApAdminJs())
+}

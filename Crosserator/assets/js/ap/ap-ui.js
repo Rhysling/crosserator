@@ -50,6 +50,7 @@ ap.ui = function () {
         // Subscribes
         // Bind elements after UI built
         ap.events.subscribe("SetUIMode", function (info) {
+            resizeContainers();
             if (info.mode == "edit" || info.mode == "cross") {
                 divFilterCover.addClass("u-displayed");
                 divListCover.addClass("u-displayed");

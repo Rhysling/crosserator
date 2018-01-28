@@ -22,10 +22,8 @@
             // Launch ****
             var pageModuleName = "page" + ap.controller + ap.action;
             // Launch init call based on view if required
-            if (pageModuleName && ap[pageModuleName]) {
-                if (ap[pageModuleName].init)
-                    ap[pageModuleName].init();
-            }
+            if (pageModuleName && ap[pageModuleName] && ap[pageModuleName].init)
+                ap[pageModuleName].init();
         });
     };
     // Set Underscore Template Variable = 'data' *******************

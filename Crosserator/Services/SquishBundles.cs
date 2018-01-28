@@ -95,5 +95,16 @@ namespace Crosserator.Services
 				return bun.ForceDebug().MvcRender("~/assets/bundles/ApAccountManage_#.js");
 		}
 
+		public static MvcHtmlString ApAdminJs()
+		{
+			var bun = Bundle.JavaScript()
+				.Add("~/assets/js/ap/ap-page-admin-picaudit.js")
+				.Add("~/assets/js/ap/ap.js");
+
+			if (AppSettings.IsProduction)
+				return bun.ForceRelease().MvcRender("~/assets/bundles/ApAdmin_#.js");
+			else
+				return bun.ForceDebug().MvcRender("~/assets/bundles/ApAdmin_#.js");
+		}
 	}
 }

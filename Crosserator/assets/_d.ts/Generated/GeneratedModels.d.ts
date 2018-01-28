@@ -349,6 +349,22 @@ interface INameValueItem {
 	value : string;
 }
 
+interface IPicAuditItem {
+	genusId : number;
+	genusName : string;
+	hasPicDb : boolean;
+	hasPicFile : boolean;
+	hasThumbFile : boolean;
+	isDbDeleted : boolean;
+	isDeletedPlant : boolean;
+	pictureId : number;
+	plantId : number;
+	plantName : string;
+	status : string;
+	userDisplayName : string;
+	userId : number;
+}
+
 interface IPlantListFilter {
 	genusId : number;
 	includeFailed : boolean;
@@ -383,6 +399,12 @@ interface ICrossEditVM {
 	nextCrossNumberForYear : number;
 	seedPlantName : string;
 	showCrossList : boolean;
+}
+
+interface IPicAuditVM {
+	genusSL : INameValueItem[];
+	items : IPicAuditItem[];
+	plantSL : INameValueItem[];
 }
 
 interface IPlantDisplayEditVM {

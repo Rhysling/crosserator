@@ -5,7 +5,8 @@
 /// <reference path="sweet-alert.d.ts" />
 /// <reference path="vue-global.d.ts" />
 
-/// <reference path="generated/manualmodels.d.ts" />
+/// <reference path="Generated/GeneratedModels.d.ts" />
+/// <reference path="Generated/manualmodels.d.ts" />
 /// <reference path="../../node_modules/@types/jquery/index.d.ts" />
 /// <reference path="../../node_modules/@types/lodash/index.d.ts" />
 /// <reference path="../../node_modules/@types/toastr/index.d.ts" />
@@ -23,6 +24,7 @@ interface Iap {
 	initData: any;
 
 	pageAccountManage: any;
+	pageAdminPicAudit: any;
 
 	ui: {
 		init(): void;

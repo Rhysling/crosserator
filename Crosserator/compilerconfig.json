@@ -22,5 +22,9 @@
   {
     "outputFile": "assets/components/sweet-alert/sweet-alert.css",
     "inputFile": "assets/components/sweet-alert/sweet-alert.less"
+  },
+  {
+    "outputFile": "assets/css/ap/ap-admin-picaudit.css",
+    "inputFile": "assets/css/ap/ap-admin-picaudit.less"
   }
 ]

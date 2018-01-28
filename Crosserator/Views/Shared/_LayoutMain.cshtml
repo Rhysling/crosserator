@@ -16,7 +16,13 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
 
 	@(Crosserator.Services.SquishBundles.BaseCss())
-	@*<script src="/signalr/hubs"></script>*@
+	@{
+		bool isMainPage = false;
+		if (ViewBag.IsMainPage != null) {
+			isMainPage = (bool)ViewBag.IsMainPage;
+		}
+		string containerClass = isMainPage ? "ap-container" : "ap-container-utility";
+	}
 
 	<script type="text/javascript">
 		var ap = ap || {};
@@ -27,7 +33,7 @@
 	</script>
 </head>
 <body class="viewport">
-	<div class="ap-container">
+	<div class="@containerClass">
 		<header>
 			<div style="width: 100%" class="clearfix">
 				@if (Request.IsAuthenticated)
