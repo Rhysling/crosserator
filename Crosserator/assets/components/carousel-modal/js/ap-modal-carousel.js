@@ -81,3 +81,4 @@ ap.modalCarousel = (function () {
     };
     return publicObj;
 }());
+//# sourceMappingURL=ap-modal-carousel.js.map

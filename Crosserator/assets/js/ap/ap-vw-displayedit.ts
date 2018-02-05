@@ -27,7 +27,7 @@ ap.vwDisplayEdit = function () {
 		return $.post("/json/PlantDisplayEdit/Save", $.param(plant));
 	};
 
-	var addPicture = function (plantId: number, file: IFileForUpload) {
+	var addPicture = function (plantId: number, file: any) { //file: IFileForUpload
 
 		var fd = new FormData();
 		fd.append(file.name, file);
