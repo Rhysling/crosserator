@@ -3,47 +3,20 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Crosserator.ImgProc
 {
-	public class Resizer : IDisposable
+	public static class Resizer
 	{
-		private Image _oldImage;
-		private Image _newImage;
-		private System.IO.MemoryStream _memStream;
-		private bool _isUsed = false;
-
-
-		public Resizer(Image image)
+		public static Image ResizeImage(Image imgIn, Size size, bool preserveAspectRatio = true)
 		{
-			_oldImage = image;
-		}
-
-		public Resizer(string imgFilePath)
-		{
-			_oldImage = Image.FromFile(imgFilePath);
-		}
-
-		public Resizer(byte[] bytes)
-		{
-			_memStream = new System.IO.MemoryStream(bytes);
-			_oldImage = Image.FromStream(_memStream);
-		}
-
-
-		public Image ResizeImage(Size size, bool preserveAspectRatio = true)
-		{
-			TestIsUsed();
-
 			int newWidth, newHeight;
 
 			if (preserveAspectRatio)
 			{
 				double
-					originalWidth = _oldImage.Width,
-					originalHeight = _oldImage.Height,
+					originalWidth = imgIn.Width,
+					originalHeight = imgIn.Height,
 					sizeWidth = size.Width,
 					sizeHeight = size.Height;
 
@@ -53,8 +26,8 @@ namespace Crosserator.ImgProc
 					percentHeight = sizeHeight / originalHeight,
 					percent = percentHeight < percentWidth ? percentHeight : percentWidth;
 
-				newWidth = (int)(originalWidth * percent);
-				newHeight = (int)(originalHeight * percent);
+				newWidth = Convert.ToInt32(originalWidth * percent);
+				newHeight = Convert.ToInt32(originalHeight * percent);
 			}
 			else
 			{
@@ -62,26 +35,23 @@ namespace Crosserator.ImgProc
 				newHeight = size.Height;
 			}
 
-			_newImage = new Bitmap(newWidth, newHeight);
+			var newImage = new Bitmap(newWidth, newHeight);
 
-			using (Graphics graphicsHandle = Graphics.FromImage(_newImage))
+			using (Graphics graphicsHandle = Graphics.FromImage(newImage))
 			{
 				graphicsHandle.InterpolationMode = InterpolationMode.HighQualityBicubic;
-				graphicsHandle.DrawImage(_oldImage, 0, 0, newWidth, newHeight);
+				graphicsHandle.DrawImage(imgIn, 0, 0, newWidth, newHeight);
 			}
 
-			_isUsed = true;
-			return _newImage;
+			return newImage;
 		}
 
-		public Image ShrinkIfTooLarge(Size maxSize)
+		public static Image ShrinkIfTooLarge(Image imgIn, Size maxSize)
 		{
-			TestIsUsed();
-
 			double
 				resizeFactor = 1.0d,
-				dWidth = _oldImage.Width,
-				dHeight = _oldImage.Height,
+				dWidth = imgIn.Width,
+				dHeight = imgIn.Height,
 				maxSizeWidth = maxSize.Width,
 				maxSizeHeight = maxSize.Height;
 
@@ -90,36 +60,33 @@ namespace Crosserator.ImgProc
 			resizeFactor = Math.Max(dWidth / maxSizeWidth, dHeight / maxSizeHeight);
 
 			if (resizeFactor <= 1.0d)
-				return _oldImage;
+				return imgIn;
 
-			newWidth = (int)(dWidth / resizeFactor);
-			newHeight = (int)(dHeight / resizeFactor);
+			newWidth = Convert.ToInt32(dWidth / resizeFactor);
+			newHeight = Convert.ToInt32(dHeight / resizeFactor);
 
-			_newImage = new Bitmap(newWidth, newHeight);
+			var newImage = new Bitmap(newWidth, newHeight);
 
-			using (Graphics graphicsHandle = Graphics.FromImage(_newImage))
+			using (Graphics graphicsHandle = Graphics.FromImage(newImage))
 			{
 				graphicsHandle.InterpolationMode = InterpolationMode.HighQualityBicubic;
-				graphicsHandle.DrawImage(_oldImage, 0, 0, newWidth, newHeight);
+				graphicsHandle.DrawImage(imgIn, 0, 0, newWidth, newHeight);
 			}
 
-			_isUsed = true;
-			return _newImage;
+			return newImage;
 		}
 
-		public Image ShrinkIfTooLarge(int maxWidth = 1200, int maxHeight = 900)
+		public static Image ShrinkIfTooLarge(Image imgIn, int maxWidth = 1200, int maxHeight = 900)
 		{
-			return ShrinkIfTooLarge(new Size(maxWidth, maxHeight));
+			return ShrinkIfTooLarge(imgIn, new Size(maxWidth, maxHeight));
 		}
 
 
-		public Image CreateThumbnail(int sideLength, bool cropToCenter = true)
+		public static Image CreateThumbnail(Image imgIn, int sideLength, bool cropToCenter = true)
 		{
-			TestIsUsed();
-
 			int
-				originalWidth = _oldImage.Width,
-				originalHeight = _oldImage.Height,
+				originalWidth = imgIn.Width,
+				originalHeight = imgIn.Height,
 				originalMax = (originalWidth > originalHeight) ? originalWidth : originalHeight,
 				srcX = 0,
 				srcY = 0,
@@ -130,7 +97,7 @@ namespace Crosserator.ImgProc
 			int sqLength;
 
 
-			_newImage = new Bitmap(sideLength, sideLength);
+			var newImage = new Bitmap(sideLength, sideLength);
 
 			if (originalMax < sideLength)
 			{
@@ -169,10 +136,10 @@ namespace Crosserator.ImgProc
 			{
 				using (Graphics g1 = Graphics.FromImage(tempCanvas))
 				{
-					g1.DrawImage(_oldImage, destRect, srcRect, GraphicsUnit.Pixel);
+					g1.DrawImage(imgIn, destRect, srcRect, GraphicsUnit.Pixel);
 				}
 
-				using (Graphics g = Graphics.FromImage(_newImage))
+				using (Graphics g = Graphics.FromImage(newImage))
 				{
 					g.Clear(Color.White);
 					g.InterpolationMode = InterpolationMode.HighQualityBicubic;
@@ -180,56 +147,8 @@ namespace Crosserator.ImgProc
 				}
 			}
 
-			_isUsed = true;
-			return _newImage;
+			return newImage;
 		}
 
-
-		private void TestIsUsed()
-		{
-			if (_isUsed)
-				throw new InvalidOperationException("Resizer operation can only run once on input image.");
-		}
-
-
-		bool _disposed;
-
-		public void Dispose()
-		{
-			Dispose(true);
-			GC.SuppressFinalize(this);
-		}
-
-		~Resizer()
-		{
-			Dispose(false);
-		}
-
-		protected virtual void Dispose(bool disposing)
-		{
-			if (_disposed)
-				return;
-
-			if (disposing)
-			{
-				// free other managed objects that implement, IDisposable only
-
-				if (_oldImage != null)
-					_oldImage.Dispose();
-
-				if (_newImage != null)
-					_newImage.Dispose();
-
-				if (_memStream != null)
-					_memStream.Dispose();
-			}
-
-			// Release any unmanaged objects. Set the object references to null
-			_oldImage = null;
-			_newImage = null;
-			_memStream = null;
-
-			_disposed = true;
-		}
 	}
 }

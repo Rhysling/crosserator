@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Linq;
 using System.Text.RegularExpressions;
 using System.Web;
@@ -27,13 +28,26 @@ namespace Crosserator.FileRepos
 				thumbFullName = GetFullName(picFile.PictureId, PlantPictureTypeEnum.Thumb),
 				picFullName = GetFullName(picFile.PictureId, PlantPictureTypeEnum.Pic);
 
-			using (var rs = new ImgProc.Resizer(picFile.FileBytes))
-			using (var thmImg = rs.CreateThumbnail(150))
-				thmImg.Save(thumbFullName);
+			using (var ms = new System.IO.MemoryStream(picFile.FileBytes))
+			using (var img = Image.FromStream(ms))
+			{
+				ImgProc.Rotator.RotateImageByExifOrientationData(img);
 
-			using (var rs = new ImgProc.Resizer(picFile.FileBytes))
-			using (var picImg = rs.ShrinkIfTooLarge(MAX_WIDTH, MAX_HEIGHT))
-				picImg.Save(picFullName);
+				using (var thmImg = ImgProc.Resizer.CreateThumbnail(img, 150, true))
+					thmImg.Save(thumbFullName, System.Drawing.Imaging.ImageFormat.Jpeg);
+
+				using (var picImg = ImgProc.Resizer.ShrinkIfTooLarge(img, MAX_WIDTH, MAX_HEIGHT))
+					picImg.Save(picFullName, System.Drawing.Imaging.ImageFormat.Jpeg);
+			}
+
+
+			//using (var rs = new ImgProc.Resizer(picFile.FileBytes))
+			//using (var thmImg = rs.CreateThumbnail(150))
+			//	thmImg.Save(thumbFullName);
+
+			//using (var rs = new ImgProc.Resizer(picFile.FileBytes))
+			//using (var picImg = rs.ShrinkIfTooLarge(MAX_WIDTH, MAX_HEIGHT))
+			//	picImg.Save(picFullName);
 
 		}
 

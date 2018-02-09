@@ -56,4 +56,3 @@ ap.vwFilter = function () {
     };
     return publicObj;
 }();
-//# sourceMappingURL=ap-vw-filter.js.map

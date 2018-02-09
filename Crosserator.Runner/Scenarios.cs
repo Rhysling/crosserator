@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.IO;
 using System.Linq;
 using Crosserator.Models;
@@ -25,9 +26,12 @@ namespace Crosserator.Runner
 			{
 				string fnOut = outPath + @"\thm_" + Path.GetFileName(fn);
 
-				using (var rs = new ImgProc.Resizer(fn))
-				using (var thm = rs.CreateThumbnail(150, true))
-					thm.Save(fnOut, System.Drawing.Imaging.ImageFormat.Jpeg);
+				using (var img = Image.FromFile(fn))
+				{
+					ImgProc.Rotator.RotateImageByExifOrientationData(img);
+					using (var thmImg = ImgProc.Resizer.CreateThumbnail(img, 150, true))
+						thmImg.Save(fnOut, System.Drawing.Imaging.ImageFormat.Jpeg);
+				}
 
 				Console.WriteLine(Path.GetFileName(fn));
 			}
@@ -40,7 +44,7 @@ namespace Crosserator.Runner
 			string inPath = @"D:\yy\tpTest\in";
 			string outPath = @"D:\yy\tpTest\out";
 
-			var lst = Directory.EnumerateFiles(inPath).Where(a => a.EndsWith(".jpg") && a.Contains(@"\in\")).OrderBy(a => a).ToList();
+			var lst = Directory.EnumerateFiles(inPath).Where(a => (a.EndsWith(".jpg") || a.EndsWith(".JPG")) && a.Contains(@"\in\")).OrderBy(a => a).ToList();
 
 			foreach (string fn in lst)
 			{
@@ -52,13 +56,25 @@ namespace Crosserator.Runner
 				byte[] bytes = File.ReadAllBytes(fn);
 
 
-				using (var rs = new ImgProc.Resizer(bytes))
-				using (var pic = rs.ShrinkIfTooLarge(900, 900))
-					pic.Save(picFn, System.Drawing.Imaging.ImageFormat.Jpeg);
+				using (var ms = new MemoryStream(bytes))
+				using (var img = Image.FromStream(ms))
+				{
+					ImgProc.Rotator.RotateImageByExifOrientationData(img);
 
-				using (var rs = new ImgProc.Resizer(bytes))
-				using (var thm = rs.CreateThumbnail(150, true))
-					thm.Save(thmFn, System.Drawing.Imaging.ImageFormat.Jpeg);
+					using (var thmImg = ImgProc.Resizer.CreateThumbnail(img, 150, true))
+						thmImg.Save(thmFn, System.Drawing.Imaging.ImageFormat.Jpeg);
+
+					using (var picImg = ImgProc.Resizer.ShrinkIfTooLarge(img, 900, 900))
+						picImg.Save(picFn, System.Drawing.Imaging.ImageFormat.Jpeg);
+				}
+
+				//using (var rs = new ImgProc.Resizer(bytes))
+				//using (var pic = rs.ShrinkIfTooLarge(900, 900))
+				//	pic.Save(picFn, System.Drawing.Imaging.ImageFormat.Jpeg);
+
+				//using (var rs = new ImgProc.Resizer(bytes))
+				//using (var thm = rs.CreateThumbnail(150, true))
+				//	thm.Save(thmFn, System.Drawing.Imaging.ImageFormat.Jpeg);
 
 				Console.WriteLine(Path.GetFileName(fn));
 			}

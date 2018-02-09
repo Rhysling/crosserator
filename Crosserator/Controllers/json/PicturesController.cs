@@ -49,7 +49,7 @@ namespace Crosserator.Controllers.json
 				PlantPicFileRepo.SavePicture(pictureFile);
 			}
 
-			return new JsonNetResult(new { IsSuccess = true, PictureId = pictureFile.PictureId });
+			return new JsonNetResult(new { IsSuccess = true,  pictureFile.PictureId });
 
 		}
 
