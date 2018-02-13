@@ -134,7 +134,7 @@ ap.vwDisplayEdit = function () {
                         var link = $(e.target);
                         if (link.hasClass("u-disabled"))
                             return false;
-                        var plantId = link.data("plantid");
+                        var plantId = plantDisplayEditVM.plant.plantId;
                         if (!newPictureFile) {
                             swal("No picture file selected", "", "error");
                             return;
