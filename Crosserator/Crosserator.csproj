@@ -14,7 +14,7 @@
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>Crosserator</RootNamespace>
     <AssemblyName>Crosserator</AssemblyName>
-    <TargetFrameworkVersion>v4.7</TargetFrameworkVersion>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <UseIISExpress>true</UseIISExpress>
     <IISExpressSSLPort />
     <IISExpressAnonymousAuthentication />
@@ -74,6 +74,10 @@
     <Reference Include="Microsoft.Owin.Security.OAuth, Version=3.0.1.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.Owin.Security.OAuth.3.0.1\lib\net45\Microsoft.Owin.Security.OAuth.dll</HintPath>
     </Reference>
+    <Reference Include="Microsoft.VisualStudio.Interop, Version=17.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.VisualStudio.Interop.17.1.32210.191\lib\net472\Microsoft.VisualStudio.Interop.dll</HintPath>
+    </Reference>
+    <Reference Include="netstandard" />
     <Reference Include="Newtonsoft.Json, Version=9.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <HintPath>..\packages\Newtonsoft.Json.9.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
     </Reference>
@@ -90,6 +94,9 @@
       <HintPath>..\packages\SquishIt.Mvc.0.9.9\lib\SquishIt.Mvc.dll</HintPath>
     </Reference>
     <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Data.SqlClient, Version=4.6.1.3, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Data.SqlClient.4.8.3\lib\net461\System.Data.SqlClient.dll</HintPath>
+    </Reference>
     <Reference Include="System.Net.Http" />
     <Reference Include="System.Net.Http.Formatting, Version=5.2.3.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.AspNet.WebApi.Client.5.2.3\lib\net45\System.Net.Http.Formatting.dll</HintPath>
@@ -199,62 +206,32 @@
     <Content Include="assets\js\ap\ap-page-account-manage.js">
       <DependentUpon>ap-page-account-manage.ts</DependentUpon>
     </Content>
-    <Content Include="assets\js\ap\ap-page-account-manage.js.map">
-      <DependentUpon>ap-page-account-manage.js</DependentUpon>
-    </Content>
     <Content Include="assets\js\ap\ap-page-admin-picaudit.js">
       <DependentUpon>ap-page-admin-picaudit.ts</DependentUpon>
-    </Content>
-    <Content Include="assets\js\ap\ap-page-admin-picaudit.js.map">
-      <DependentUpon>ap-page-admin-picaudit.js</DependentUpon>
     </Content>
     <Content Include="assets\js\ap\ap-ui.js">
       <DependentUpon>ap-ui.ts</DependentUpon>
     </Content>
-    <Content Include="assets\js\ap\ap-ui.js.map">
-      <DependentUpon>ap-ui.js</DependentUpon>
-    </Content>
     <Content Include="assets\js\ap\ap-vw-crossedit.js">
       <DependentUpon>ap-vw-crossedit.ts</DependentUpon>
-    </Content>
-    <Content Include="assets\js\ap\ap-vw-crossedit.js.map">
-      <DependentUpon>ap-vw-crossedit.js</DependentUpon>
     </Content>
     <Content Include="assets\js\ap\ap-vw-displayedit.js">
       <DependentUpon>ap-vw-displayedit.ts</DependentUpon>
     </Content>
-    <Content Include="assets\js\ap\ap-vw-displayedit.js.map">
-      <DependentUpon>ap-vw-displayedit.js</DependentUpon>
-    </Content>
     <Content Include="assets\js\ap\ap-vw-filter.js">
       <DependentUpon>ap-vw-filter.ts</DependentUpon>
-    </Content>
-    <Content Include="assets\js\ap\ap-vw-filter.js.map">
-      <DependentUpon>ap-vw-filter.js</DependentUpon>
     </Content>
     <Content Include="assets\js\ap\ap-vw-pollenlist.js">
       <DependentUpon>ap-vw-pollenlist.ts</DependentUpon>
     </Content>
-    <Content Include="assets\js\ap\ap-vw-pollenlist.js.map">
-      <DependentUpon>ap-vw-pollenlist.js</DependentUpon>
-    </Content>
     <Content Include="assets\js\ap\ap-vw-seedcrosslist.js">
       <DependentUpon>ap-vw-seedcrosslist.ts</DependentUpon>
-    </Content>
-    <Content Include="assets\js\ap\ap-vw-seedcrosslist.js.map">
-      <DependentUpon>ap-vw-seedcrosslist.js</DependentUpon>
     </Content>
     <Content Include="assets\js\ap\ap.js">
       <DependentUpon>ap.ts</DependentUpon>
     </Content>
-    <Content Include="assets\js\ap\ap.js.map">
-      <DependentUpon>ap.js</DependentUpon>
-    </Content>
     <Content Include="assets\js\ap\tp.js">
       <DependentUpon>tp.ts</DependentUpon>
-    </Content>
-    <Content Include="assets\js\ap\tp.js.map">
-      <DependentUpon>tp.js</DependentUpon>
     </Content>
     <Content Include="assets\js\npmlib\toastr.js" />
     <Content Include="assets\js\npmlib\toastr.js.map">
@@ -365,18 +342,9 @@
     <Content Include="assets\css\lib\parsley.less" />
     <Content Include="assets\css\lib\skeleton.less" />
     <Content Include="assets\css\lib\pure-forms.less" />
-    <Content Include="assets\js\lib\dwb-pubsub.js.map">
-      <DependentUpon>dwb-pubsub.js</DependentUpon>
-    </Content>
     <Content Include="assets\css\ap\ap-plant-displayedit.less" />
     <Content Include="assets\components\carousel-modal\css\ap-modal-carousel.less" />
-    <Content Include="assets\js\lib\rpk-utilities.js.map">
-      <DependentUpon>rpk-utilities.js</DependentUpon>
-    </Content>
     <Content Include="assets\components\carousel-modal\css\bootstrap-carousel-mod.less" />
-    <Content Include="assets\components\carousel-modal\js\ap-modal-carousel.js.map">
-      <DependentUpon>ap-modal-carousel.js</DependentUpon>
-    </Content>
     <Content Include="assets\components\font-awesome\fonts\fontawesome-webfont.eot" />
     <Content Include="assets\components\font-awesome\fonts\fontawesome-webfont.ttf" />
     <Content Include="assets\components\font-awesome\fonts\fontawesome-webfont.woff" />
@@ -402,9 +370,11 @@
     <None Include="compilerconfig.json.defaults">
       <DependentUpon>compilerconfig.json</DependentUpon>
     </None>
+    <Content Include="Models\_Generator\_NPocoT4.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <LastGenOutput>_NPocoT4.cs</LastGenOutput>
+    </Content>
     <Content Include="package.json" />
-    <None Include="Properties\PublishProfiles\crosserator-pkg.pubxml" />
-    <None Include="Properties\PublishProfiles\crosserator-prod.pubxml" />
     <Content Include="Models\_Generator\NPoco.Core.ttinclude" />
     <Content Include="Models\_Generator\NPoco.Gen.Enum.ttinclude" />
     <Content Include="Models\_Generator\NPoco.Gen.ITypeScript.ttinclude" />
@@ -414,10 +384,8 @@
     <Content Include="Models\_Generator\NPoco.Gen.RepoIdentity.ttinclude" />
     <Content Include="Models\_Generator\NPoco.Gen.RepoKeyed.ttinclude" />
     <Content Include="Models\_Generator\NPoco.Gen.RepoNoKey.ttinclude" />
-    <Content Include="Models\_Generator\_NPocoT4.tt">
-      <Generator>TextTemplatingFileGenerator</Generator>
-      <LastGenOutput>_NPocoT4.cs</LastGenOutput>
-    </Content>
+    <None Include="Properties\PublishProfiles\crosserator-pkg.pubxml" />
+    <None Include="Properties\PublishProfiles\crosserator-prod.pubxml" />
     <Content Include="Web.config">
       <SubType>Designer</SubType>
     </Content>
@@ -496,10 +464,9 @@
     <Compile Include="Models\ViewModels\PlantListFilterVM.cs" />
     <Compile Include="Models\ViewModels\UtilityVM.cs" />
     <Compile Include="Models\_Generator\_NPocoT4.cs">
-      <DependentUpon>_NPocoT4.tt</DependentUpon>
-      <SubType>Code</SubType>
-      <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>_NPocoT4.tt</DependentUpon>
     </Compile>
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Repositories\Core\RepositoryBase.cs" />

@@ -14,7 +14,8 @@ namespace Crosserator.Models
 	{
 				Live = 1,
 				Sold = 2,
-				Dead = 3
+				Dead = 3,
+				Planted = 4
 	}
 
 
@@ -29,6 +30,7 @@ namespace Crosserator.Models
 			lst.Add(new NameValueItem { Name = "Live", Value = "1" });
 			lst.Add(new NameValueItem { Name = "Sold", Value = "2" });
 			lst.Add(new NameValueItem { Name = "Dead", Value = "3" });
+			lst.Add(new NameValueItem { Name = "Planted", Value = "4" });
 
 			return lst;
 		}

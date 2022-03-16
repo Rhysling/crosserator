@@ -241,9 +241,9 @@ th {
   left: -1.85714286em;
 }
 .fa-border {
-  padding: .2em .25em .15em;
+  padding: 0.2em 0.25em 0.15em;
   border: solid 0.08em #eee;
-  border-radius: .1em;
+  border-radius: 0.1em;
 }
 .pull-right {
   float: right;
@@ -252,10 +252,10 @@ th {
   float: left;
 }
 .fa.pull-left {
-  margin-right: .3em;
+  margin-right: 0.3em;
 }
 .fa.pull-right {
-  margin-left: .3em;
+  margin-left: 0.3em;
 }
 .fa-spin {
   -webkit-animation: fa-spin 2s infinite linear;
@@ -2040,89 +2040,89 @@ th {
   }
   .sk-container .one.column,
   .sk-container .one.columns {
-    width: 4.66666666667%;
+    width: 4.66666667%;
   }
   .sk-container .two.columns {
-    width: 13.3333333333%;
+    width: 13.33333333%;
   }
   .sk-container .three.columns {
     width: 22%;
   }
   .sk-container .four.columns {
-    width: 30.6666666667%;
+    width: 30.66666667%;
   }
   .sk-container .five.columns {
-    width: 39.3333333333%;
+    width: 39.33333333%;
   }
   .sk-container .six.columns {
     width: 48%;
   }
   .sk-container .seven.columns {
-    width: 56.6666666667%;
+    width: 56.66666667%;
   }
   .sk-container .eight.columns {
-    width: 65.3333333333%;
+    width: 65.33333333%;
   }
   .sk-container .nine.columns {
-    width: 74.0%;
+    width: 74%;
   }
   .sk-container .ten.columns {
-    width: 82.6666666667%;
+    width: 82.66666667%;
   }
   .sk-container .eleven.columns {
-    width: 91.3333333333%;
+    width: 91.33333333%;
   }
   .sk-container .twelve.columns {
     width: 100%;
     margin-left: 0;
   }
   .sk-container .one-third.column {
-    width: 30.6666666667%;
+    width: 30.66666667%;
   }
   .sk-container .two-thirds.column {
-    width: 65.3333333333%;
+    width: 65.33333333%;
   }
   .sk-container .one-half.column {
     width: 48%;
   }
   .sk-container .row .offset-by-one {
-    margin-left: 8.66666666667%;
+    margin-left: 8.66666667%;
   }
   .sk-container .row .offset-by-two {
-    margin-left: 17.3333333333%;
+    margin-left: 17.33333333%;
   }
   .sk-container .row .offset-by-three {
     margin-left: 26%;
   }
   .sk-container .row .offset-by-four {
-    margin-left: 34.6666666667%;
+    margin-left: 34.66666667%;
   }
   .sk-container .row .offset-by-five {
-    margin-left: 43.3333333333%;
+    margin-left: 43.33333333%;
   }
   .sk-container .row .offset-by-six {
     margin-left: 52%;
   }
   .sk-container .row .offset-by-seven {
-    margin-left: 60.6666666667%;
+    margin-left: 60.66666667%;
   }
   .sk-container .row .offset-by-eight {
-    margin-left: 69.3333333333%;
+    margin-left: 69.33333333%;
   }
   .sk-container .row .offset-by-nine {
-    margin-left: 78.0%;
+    margin-left: 78%;
   }
   .sk-container .row .offset-by-ten {
-    margin-left: 86.6666666667%;
+    margin-left: 86.66666667%;
   }
   .sk-container .row .offset-by-eleven {
-    margin-left: 95.3333333333%;
+    margin-left: 95.33333333%;
   }
   .sk-container .row .offset-by-one-third {
-    margin-left: 34.6666666667%;
+    margin-left: 34.66666667%;
   }
   .sk-container .row .offset-by-two-thirds {
-    margin-left: 69.3333333333%;
+    margin-left: 69.33333333%;
   }
   .sk-container .row .offset-by-one-half {
     margin-left: 52%;
@@ -2155,7 +2155,7 @@ h6 {
 h1,
 .h1 {
   font-weight: 800;
-  font-size: 3.0rem;
+  font-size: 3rem;
   line-height: 1.2;
   letter-spacing: -0.1rem;
 }
@@ -2169,7 +2169,7 @@ h2,
 h3,
 .h3 {
   font-weight: 400;
-  font-size: 2.0rem;
+  font-size: 2rem;
   line-height: 1.3;
   letter-spacing: -0.1rem;
 }
@@ -2190,7 +2190,7 @@ h5,
 h6,
 .h6 {
   font-weight: 400;
-  font-size: 1.0rem;
+  font-size: 1rem;
   line-height: 1.6;
   letter-spacing: 0;
 }
@@ -2198,7 +2198,7 @@ h6,
 @media (min-width: 550px) {
   h1,
   .h1 {
-    font-size: 5.0rem;
+    font-size: 5rem;
   }
   h2,
   .h2 {
@@ -2210,7 +2210,7 @@ h6,
   }
   h4,
   .h4 {
-    font-size: 3.0rem;
+    font-size: 3rem;
   }
   h5,
   .h5 {
@@ -2249,7 +2249,7 @@ input[type="button"] {
   height: 38px;
   line-height: 38px;
   padding: 0 30px;
-  letter-spacing: .1rem;
+  letter-spacing: 0.1rem;
   text-transform: uppercase;
   white-space: nowrap;
   -moz-box-sizing: border-box;
@@ -2373,7 +2373,7 @@ label,
 legend {
   display: block;
   font-weight: 700;
-  margin-bottom: .5rem;
+  margin-bottom: 0.5rem;
 }
 fieldset {
   border-width: 0;
@@ -2386,7 +2386,7 @@ input[type="radio"] {
 label > .label-body {
   display: inline-block;
   font-weight: normal;
-  margin-left: .5rem;
+  margin-left: 0.5rem;
 }
 /* Lists
 –––––––––––––––––––––––––––––––––––––––––––––––––– */
@@ -2414,8 +2414,8 @@ li {
 /* Code
 –––––––––––––––––––––––––––––––––––––––––––––––––– */
 code {
-  padding: .2rem .5rem;
-  margin: 0 .2rem;
+  padding: 0.2rem 0.5rem;
+  margin: 0 0.2rem;
   font-size: 90%;
   background: #F1F1F1;
   border: 1px solid #E1E1E1;
@@ -2942,7 +2942,7 @@ since IE8 won't execute CSS that contains a CSS3 selector.
 .pure-button-active,
 .pure-button:active {
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15) inset, 0 0 6px rgba(0, 0, 0, 0.2) inset;
-  border-color: #000\9;
+  border-color: #000 \9;
 }
 .pure-button[disabled],
 .pure-button-disabled,
@@ -2954,7 +2954,7 @@ since IE8 won't execute CSS that contains a CSS3 selector.
   /* csslint ignore:start */
   filter: alpha(opacity=40);
   /* csslint ignore:end */
-  opacity: 0.40;
+  opacity: 0.4;
   cursor: not-allowed;
   box-shadow: none;
   pointer-events: none;
@@ -3796,7 +3796,7 @@ button.toast-close-button {
   }
 }
 .showSweetAlert {
-  -webkit-animation: showSweetAlert .3s;
+  -webkit-animation: showSweetAlert 0.3s;
   animation: showSweetAlert 0.3s;
 }
 .showSweetAlert[data-animation=none] {
@@ -3804,7 +3804,7 @@ button.toast-close-button {
   animation: none;
 }
 .hideSweetAlert {
-  -webkit-animation: hideSweetAlert .2s;
+  -webkit-animation: hideSweetAlert 0.2s;
   animation: hideSweetAlert 0.2s;
 }
 .hideSweetAlert[data-animation=none] {
@@ -3918,11 +3918,11 @@ button.toast-close-button {
   }
 }
 .animateSuccessTip {
-  -webkit-animation: animateSuccessTip .75s;
+  -webkit-animation: animateSuccessTip 0.75s;
   animation: animateSuccessTip 0.75s;
 }
 .animateSuccessLong {
-  -webkit-animation: animateSuccessLong .75s;
+  -webkit-animation: animateSuccessLong 0.75s;
   animation: animateSuccessLong 0.75s;
 }
 .icon.success.animate::after {
@@ -3954,7 +3954,7 @@ button.toast-close-button {
   }
 }
 .animateErrorIcon {
-  -webkit-animation: animateErrorIcon .5s;
+  -webkit-animation: animateErrorIcon 0.5s;
   animation: animateErrorIcon 0.5s;
 }
 @-webkit-keyframes animateXMark {
@@ -3998,7 +3998,7 @@ button.toast-close-button {
   }
 }
 .animateXMark {
-  -webkit-animation: animateXMark .5s;
+  -webkit-animation: animateXMark 0.5s;
   animation: animateXMark 0.5s;
 }
 @-webkit-keyframes pulseWarning {
@@ -4018,7 +4018,7 @@ button.toast-close-button {
   }
 }
 .pulseWarning {
-  -webkit-animation: pulseWarning .75s infinite alternate;
+  -webkit-animation: pulseWarning 0.75s infinite alternate;
   animation: pulseWarning 0.75s infinite alternate;
 }
 @-webkit-keyframes pulseWarningIns {
@@ -4038,7 +4038,7 @@ button.toast-close-button {
   }
 }
 .pulseWarningIns {
-  -webkit-animation: pulseWarningIns .75s infinite alternate;
+  -webkit-animation: pulseWarningIns 0.75s infinite alternate;
   animation: pulseWarningIns 0.75s infinite alternate;
 }
 .clearfix:before,
@@ -4156,7 +4156,7 @@ header .ap-title {
 }
 header .ap-title h6 {
   font-weight: bold;
-  line-height: 1.0;
+  line-height: 1;
 }
 .ap-main {
   flex: 1 auto;
@@ -4286,7 +4286,7 @@ footer {
   min-height: 28px;
 }
 .ap-manage .pure-form .pure-control-group .ap-values input {
-  height: 2.0rem;
+  height: 2rem;
   margin-bottom: 0;
   padding: 0.2rem 0.6rem;
 }
@@ -4400,7 +4400,7 @@ table tr.tr-crossstats table {
 }
 table tr.tr-crossstats th,
 table tr.tr-crossstats td {
-  font-size: 1.0rem;
+  font-size: 1rem;
   padding: 2px 8px;
   text-align: right;
   border-bottom: 1px solid #E1E1E1;
