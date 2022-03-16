@@ -36,3 +36,6 @@ _ReSharper*/
 OldVB
 packages/
 node_modules/
+
+# Visual Studio 2015 cache/options directory
+.vs/

@@ -2,7 +2,7 @@
 
 // 'ap' defined on Master Page and declared in common.d.ts
 
-!function (ap: Iap, $: JQueryStatic) {
+(function (ap: Iap, $: JQueryStatic) {
 	"use strict";
 
 	// Launch *******************************************
@@ -63,4 +63,4 @@
 	//	}
 	//]);
 
-} (ap, jQuery);
+} (ap, jQuery) );

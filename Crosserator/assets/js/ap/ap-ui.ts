@@ -6,7 +6,7 @@ ap.ui = function () {
 
 
 	// - ************ PRIVATE VARIABLES ************
-	var win: JQuery,
+	var win: JQuery<Window>,
 			divFilter: JQuery,
 			divFilterCover: JQuery,
 			divWrapper: JQuery,

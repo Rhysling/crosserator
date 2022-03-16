@@ -12,7 +12,7 @@ ap.modalCarousel = (function () {
 		divCarousel: JQuery,
 		carouselImages: JQuery,
 		btnModalClose: JQuery,
-		win: JQuery;
+		win: JQuery<Window>;
 
 	var winWidMax = 1160,
 		winWidMin = 500,

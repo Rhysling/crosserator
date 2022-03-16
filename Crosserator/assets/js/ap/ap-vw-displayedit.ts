@@ -67,16 +67,7 @@ ap.vwDisplayEdit = function () {
 	// Parsley data custom validators
 
 	var parsleyCustomValidators = function () {
-		ParsleyValidator
-			.addValidator("datetime", function (value) { return !isNaN(Date.parse(value)); }, 32)
-			.addMessage("en", "datetime", "Must be a valid date.")
-
-			.addValidator("uniquename", function (newname) {
-				return !_.find(plantDisplayEditVM.allIdsNames, function (item: INameValueItem) {
-					return ((+item.value != plantDisplayEditVM.plant.plantId) && (item.name == newname));
-				});
-			}, 32)
-			.addMessage("en", "uniquename", "This plant name is already used.");
+		                                                                 
 	};
 
 
@@ -247,7 +238,7 @@ ap.vwDisplayEdit = function () {
 					ap.events.publish("DisplayEditBuilt", null);
 					$("#frmEditPlant").parsley();
 					$("#inpNewPicture").change(function () {
-						newPictureFile = this.files[0];
+						newPictureFile = (<any>this).files[0];
 					});
 
 					ap.modalCarousel.init();

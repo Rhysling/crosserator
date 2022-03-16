@@ -11,7 +11,6 @@
 /// <reference path="../../node_modules/@types/lodash/index.d.ts" />
 /// <reference path="../../node_modules/@types/toastr/index.d.ts" />
 
-/// <reference path="../../node_modules/@types/es6-promise/index.d.ts" />
 
 declare var ap: Iap;
 

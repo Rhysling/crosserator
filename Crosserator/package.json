@@ -1,16 +1,15 @@
 {
-	"name": "Crosserator",
+	"name": "crosserator",
 	"version": "3.0.0",
 	"description": "Botanica plant corss manager",
 	"private": true,
 	"dependencies": {
-		"vue": "^2.2.4",
+		"@types/lodash": "",
+		"@types/toastr": "",
+		"@types/vue": "",
 		"jquery": "^3.2.0",
-		"lodash": "^4.17.4",
+		"lodash": "^4.17.11",
 		"toastr": "^2.1.2",
-			"@types/es6-promise": "",
-			"@types/lodash": "",
-			"@types/toastr": "",
-			"@types/vue": ""
+		"vue": "^2.6.9"
 	}
 }
