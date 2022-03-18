@@ -206,9 +206,11 @@
     <Content Include="assets\js\ap\ap-page-account-manage.js">
       <DependentUpon>ap-page-account-manage.ts</DependentUpon>
     </Content>
+    <Content Include="assets\js\ap\ap-page-account-manage.js.map" />
     <Content Include="assets\js\ap\ap-page-admin-picaudit.js">
       <DependentUpon>ap-page-admin-picaudit.ts</DependentUpon>
     </Content>
+    <Content Include="assets\js\ap\ap-page-admin-picaudit.js.map" />
     <Content Include="assets\js\ap\ap-ui.js">
       <DependentUpon>ap-ui.ts</DependentUpon>
     </Content>
@@ -366,6 +368,16 @@
     <Content Include="assets\css\ap\ap-account.less" />
     <Content Include="assets\css\lib\pure-buttons-core.less" />
     <Content Include="assets\css\lib\pure-buttons.less" />
+    <Content Include="assets\js\ap\ap-ui.js.map" />
+    <Content Include="assets\js\ap\ap-vw-crossedit.js.map" />
+    <Content Include="assets\js\ap\ap-vw-displayedit.js.map" />
+    <Content Include="assets\js\ap\ap-vw-filter.js.map" />
+    <Content Include="assets\js\ap\ap-vw-pollenlist.js.map" />
+    <Content Include="assets\js\ap\ap-vw-seedcrosslist.js.map" />
+    <Content Include="assets\js\ap\ap.js.map" />
+    <Content Include="assets\js\ap\tp.js.map" />
+    <Content Include="assets\js\lib\dwb-pubsub.js.map" />
+    <Content Include="assets\js\lib\rpk-utilities.js.map" />
     <None Include="compilerconfig.json" />
     <None Include="compilerconfig.json.defaults">
       <DependentUpon>compilerconfig.json</DependentUpon>
@@ -518,6 +530,7 @@
     <Content Include="Views\Home\Index.cshtml" />
     <Content Include="Views\Shared\Templates\PlantCrossBriefListTemplate.cshtml" />
     <Content Include="Views\Admin\PicAudit.cshtml" />
+    <Content Include="tsconfig.json" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -572,6 +585,7 @@
     <TypeScriptCompile Include="node_modules\vue\types\vue.d.ts" />
   </ItemGroup>
   <ItemGroup>
+    <Service Include="{4A0DDDB5-7A95-4FBF-97CC-616D07737A77}" />
     <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
   </ItemGroup>
   <ItemGroup>

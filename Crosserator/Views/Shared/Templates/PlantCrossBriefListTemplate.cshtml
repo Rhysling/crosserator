@@ -32,7 +32,9 @@
 						<template v-if="seedCrossList.length">
 							<tr v-for="c in seedCrossList">
 								<td :class="{ 'text-failed': c.isFailed }">{{ c.crossNumber }}</td>
-								<td><span :class="[(c.seedPlantStatusId > 1) ? 'text-failed' : '']">{{ c.seedPlantName }}</span>/<span :class="[(c.pollenPlantStatusId > 1) ? 'text-failed' : '']">{{ c.pollenPlantName }}</span></td>
+								<td><span
+									:class="{ 'text-sold': (c.seedPlantStatusId == 2), 'text-failed': (c.seedPlantStatusId == 3), 'text-planted': (c.seedPlantStatusId == 4) }">{{ c.seedPlantName }}</span>/<span
+									:class="{ 'text-sold': (c.pollenPlantStatusId == 2), 'text-failed': (c.pollenPlantStatusId == 3), 'text-planted': (c.pollenPlantStatusId == 4) }">{{ c.pollenPlantName }}</span></td>
 								<td>{{ c.crossDateDisp}}</td>
 								<td>{{ c.threadColor }}</td>
 							</tr>

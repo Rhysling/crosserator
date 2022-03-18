@@ -5,7 +5,7 @@
 			{{#seedSummaries:i}}
 			<tr class="ap-seedplant-row{{ (seedItemMode ? ((seedItemMode == "edit") ? " ap-row-edit" : " ap-row-display") : "") }}">
 				<td colspan="3">
-					<a href="#" class="js-plant-detail{{ (plantStatusId != 1)  ? " text-failed" : "" }}" data-plantid="{{plantId}}" data-setmode="display">{{plantName}}</a>
+					<a href="#" class="js-plant-detail{{ (plantStatusId == 4) ? "text-planted" : ((plantStatusId != 1)  ? " text-failed" : "") }}" data-plantid="{{plantId}}" data-setmode="display">{{plantName}}</a>
 					{{#if pictureIdsArray}}
 						{{#pictureIdsArray}}
 						<img src="/PlantPics/Thumbs/thm_{{.}}.jpg" alt="" />

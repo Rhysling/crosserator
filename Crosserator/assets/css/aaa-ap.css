@@ -4385,6 +4385,12 @@ footer {
 .text-failed {
   color: #a94442;
 }
+.text-sold {
+  color: #8a6d3b;
+}
+.text-planted {
+  color: #3c763d;
+}
 .small {
   font-size: 11px;
 }

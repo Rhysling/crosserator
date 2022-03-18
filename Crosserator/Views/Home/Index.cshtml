@@ -44,7 +44,9 @@
 							<template v-for="s in seedSummaries">
 								<tr :class="['ap-seedplant-row', (s.viewMode == 'edit') ? 'ap-row-edit':'', (s.viewMode == 'display') ? 'ap-row-display':'']">
 									<td colspan="3">
-										<a href="#" :class="{ 'text-failed': (s.plantStatusId != 1) }" :data-plantid="s.plantId" @@click.prevent="displayPlant">{{s.plantName}}</a>
+										<a href="#"
+										   :class="{ 'text-sold': (s.plantStatusId == 2), 'text-failed': (s.plantStatusId == 3), 'text-planted': (s.plantStatusId == 4) }"
+										   :data-plantid="s.plantId" @@click.prevent="displayPlant">{{s.plantName}}</a>
 										<template v-if="s.pictureIdsArray && s.pictureIdsArray.length">
 											<img v-for="p in s.pictureIdsArray" :src="'/PlantPics/Thumbs/thm_' + p + '.jpg'" alt="" />
 										</template>
