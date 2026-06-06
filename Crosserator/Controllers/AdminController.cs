@@ -1,17 +1,10 @@
-﻿using Microsoft.AspNet.Identity;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.Mvc;
+using Microsoft.AspNetCore.Mvc;
 
 namespace Crosserator.Controllers
 {
-	//[Authorize(Roles = "Admin")]
 	public class AdminController : Controller
 	{
-		// GET: PicAudit
-		public ActionResult PicAudit()
+		public IActionResult PicAudit()
 		{
 			return View();
 		}

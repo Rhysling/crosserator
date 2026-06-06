@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web.Mvc;
 using Crosserator.Models.Core;
 
 namespace Crosserator.Models
@@ -33,9 +32,5 @@ namespace Crosserator.Models
 			return lst;
 		}
 
-		public static List<SelectListItem> GetCrossNumberYearEnumPocoSL()
-		{
-			return GetCrossNumberYearEnumList().Select(a => new System.Web.Mvc.SelectListItem { Value = a.Value, Text = a.Name }).ToList();
-		}
 	}
 }

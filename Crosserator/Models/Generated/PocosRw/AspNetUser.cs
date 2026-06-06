@@ -1,10 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
-using Microsoft.AspNet.Identity;
 using NPoco;
 
 namespace Crosserator.Models
@@ -12,7 +10,7 @@ namespace Crosserator.Models
 	[TableName("AspNetUsers")]
 	[PrimaryKey("Id", AutoIncrement = true)]
 	[ExplicitColumns]
-	public partial class AspNetUser : CrosseratorDB.Record<AspNetUser>, IUser<int>
+	public partial class AspNetUser : CrosseratorDB.Record<AspNetUser>
 	{
 		[NPoco.Column]
 		public int Id { get; set; }

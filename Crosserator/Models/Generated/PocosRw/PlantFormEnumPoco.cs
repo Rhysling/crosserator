@@ -10,7 +10,7 @@ using Crosserator.Services.FiltersAttributes;
 namespace Crosserator.Models
 {
 	[TableName("PlantFormEnum")]
-	[PrimaryKey("Id", false)]
+	[PrimaryKey("Id", AutoIncrement = false)]
 	[ExplicitColumns]
 	public partial class PlantFormEnumPoco : CrosseratorDB.Record<PlantFormEnumPoco>, Repositories.Core.IKeyed<int>
 	{

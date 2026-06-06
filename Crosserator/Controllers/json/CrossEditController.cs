@@ -1,28 +1,28 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.Mvc;
-using Crosserator.Services.FiltersAttributes;
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Crosserator.Models;
 using Crosserator.Models.ViewModels;
 using Crosserator.Repositories;
+using Crosserator.Services.FiltersAttributes;
 using Crosserator.Services.MvcHelpers;
-using Microsoft.AspNet.Identity;
 
 namespace Crosserator.Controllers.json
 {
 	[AjaxOnly]
 	[Authorize]
-	[RoutePrefix("json/CrossEdit")]
+	[Route("json/CrossEdit")]
 	public class CrossEditController : Controller
 	{
-		// GET: json/CrossEdit/GetCross/?...
+		private int UserId => int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
+
 		[Route("GetCross")]
-		public ActionResult GetCross(int crossId, int genusId, int seedPlantId)
+		public IActionResult GetCross(int crossId, int genusId, int seedPlantId)
 		{
 			var vm = new CrossEditVM();
-			int userId = User.Identity.GetUserId<int>();
+			int userId = UserId;
 
 			using (var db = new PlantDb())
 			{
@@ -44,7 +44,6 @@ namespace Crosserator.Controllers.json
 					CrossNumberYear = yr,
 					CrossNumber = cn
 				};
-
 			}
 			else
 			{
@@ -56,47 +55,37 @@ namespace Crosserator.Controllers.json
 			return new JsonNetResult(vm);
 		}
 
-		// GET: json/CrossEdit/GetCrossBriefList/?crossYear=n
 		[Route("GetCrossBriefList")]
-		public ActionResult GetCrossBriefList(int crossYear)
+		public IActionResult GetCrossBriefList(int crossYear)
 		{
 			var vm = new CrossBriefListVM { CrossNumberYear = crossYear };
 
-			int userId = User.Identity.GetUserId<int>();
 			using (var db = new SeedCrossBriefDb())
-				vm.SeedCrossList = db.ForCrossYear(userId, crossYear);
+				vm.SeedCrossList = db.ForCrossYear(UserId, crossYear);
 
 			return new JsonNetResult(vm);
 		}
 
-		// GET: json/CrossEdit/GetNextCrossNumForYear/?crossYear=n
 		[Route("GetNextCrossNumForYear")]
-		public ActionResult GetNextCrossNumForYear(int crossYear)
+		public IActionResult GetNextCrossNumForYear(int crossYear)
 		{
-			int userId = User.Identity.GetUserId<int>();
 			int cn;
-
 			using (var db2 = new CrossDb())
-				cn = db2.GetNextCrossNumForYear(crossYear, userId);
+				cn = db2.GetNextCrossNumForYear(crossYear, UserId);
 
 			return new JsonNetResult(cn);
 		}
 
-
-		// GET: json/CrossEdit/Save (new ==> id == 0)
 		[HttpPost]
 		[Route("Save")]
 		public JsonNetResult Save(Cross cross)
 		{
-			//Test for supplemental errors.
-
 			using (var db = new CrossDb())
 			{
-				int userId = User.Identity.GetUserId<int>();
+				int userId = UserId;
 
 				if (!db.IsUniqueCrossNumber(userId, cross.CrossId, cross.CrossNumberYear, cross.CrossNumber))
 					ModelState.AddModelError("CrossNumber", "Duplicate Year-Cross Number combination.");
-
 
 				if (ModelState.IsValid)
 				{
@@ -106,15 +95,12 @@ namespace Crosserator.Controllers.json
 						cross.CreateDate = nw;
 
 					cross.ModifiedDate = nw;
-
 					cross.CrossId = db.Save(cross);
 
 					using (var db2 = new CrossSummaryDb())
 						return new JsonNetResult(new { IsSuccess = true, CrossSummary = db2.FindById(cross.CrossId) });
 				}
 			}
-
-			// Error
 
 			var Errors = new List<string>();
 			foreach (var ec in ModelState.Values)
@@ -124,11 +110,9 @@ namespace Crosserator.Controllers.json
 			return new JsonNetResult(new { IsSuccess = false, Errors = Errors });
 		}
 
-
-		// POST: json/CrossEdit/Delete (post crossId = 5)
 		[HttpPost]
 		[Route("Delete")]
-		public ActionResult Delete(int crossId)
+		public IActionResult Delete(int crossId)
 		{
 			using (var db = new CrossDb())
 				db.Delete(crossId);

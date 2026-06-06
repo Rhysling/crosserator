@@ -1,11 +1,12 @@
 ﻿using System;
+using Microsoft.Data.SqlClient;
 using NPoco;
 
 namespace Crosserator.Repositories.Core
 {
 	public abstract class RepositoryBase : IDisposable
 	{
-		protected NPoco.Database db = new NPoco.Database(Services.AppSettings.ConnectionString, DatabaseType.SqlServer2012);
+		protected NPoco.Database db = new NPoco.Database(Services.AppSettings.ConnectionString, DatabaseType.SqlServer2012, SqlClientFactory.Instance);
 		bool _disposed = false;
 
 		public void Dispose()

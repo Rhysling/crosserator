@@ -10,7 +10,7 @@ using Crosserator.Services.FiltersAttributes;
 namespace Crosserator.Models
 {
 	[TableName("CrossNumberYearEnum")]
-	[PrimaryKey("Id", false)]
+	[PrimaryKey("Id", AutoIncrement = false)]
 	[ExplicitColumns]
 	public partial class CrossNumberYearEnumPoco : CrosseratorDB.Record<CrossNumberYearEnumPoco>, Repositories.Core.IKeyed<int>
 	{

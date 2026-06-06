@@ -1,14 +1,15 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Microsoft.Data.SqlClient;
 using NPoco;
 using Crosserator.Models;
 
 namespace Crosserator.Repositories
 { 
-	public class AspNetUserDb : Repositories.Core.IIdentityRepository<AspNetUser>
+	public class AspNetUserDb
 	{
-		private NPoco.Database db = new NPoco.Database(Services.AppSettings.ConnectionString, DatabaseType.SqlServer2008) { Mapper = new Core.CustomTypeMapper() };
+		private NPoco.Database db = new NPoco.Database(Services.AppSettings.ConnectionString, DatabaseType.SqlServer2012, SqlClientFactory.Instance);
 
 		public int Save(AspNetUser entity)
 		{

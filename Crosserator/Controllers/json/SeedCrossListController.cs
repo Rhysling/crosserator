@@ -1,39 +1,32 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.Mvc;
-using Crosserator.Services.FiltersAttributes;
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Crosserator.Models.Core;
 using Crosserator.Repositories;
+using Crosserator.Services.FiltersAttributes;
 using Crosserator.Services.MvcHelpers;
-using Microsoft.AspNet.Identity;
 
 namespace Crosserator.Controllers.json
 {
 	[AjaxOnly]
 	[Authorize]
-	[RoutePrefix("json/SeedCrossList")]
+	[Route("json/SeedCrossList")]
 	public class SeedCrossListController : Controller
 	{
-		// GET: json/SeedCrossList/GetList - filter from uri
+		private int UserId => int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
+
 		[Route("GetList")]
 		public JsonNetResult GetList(PlantListFilter filter)
 		{
-			int userId = User.Identity.GetUserId<int>();
-
 			using (var db = new SeedCrossSummaryDb())
-				return new JsonNetResult(db.FilteredList(filter, userId));
+				return new JsonNetResult(db.FilteredList(filter, UserId));
 		}
 
-		// GET: json/SeedCrossList/GetListForPollenPlant/?pollenPlantId=99
 		[Route("GetListForPollenPlant")]
 		public JsonNetResult GetListForPollenPlant(int pollenPlantId)
 		{
 			using (var db = new SeedCrossSummaryDb())
 				return new JsonNetResult(db.ForPollenPlant(pollenPlantId));
 		}
-
-
 	}
 }

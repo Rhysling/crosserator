@@ -1,110 +1,53 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.Mvc;
-using SquishIt.Framework;
-using SquishIt.Mvc;
+using Microsoft.AspNetCore.Html;
 
 namespace Crosserator.Services
 {
-	public static class SquishBundles
-	{
-		public static MvcHtmlString BaseCss()
-		{
-			var bun = Bundle.Css()
-				//.Add("~/assets/components/bootstrap/less/aaa-bootstrap.css")
-				//.Add("~/assets/components/font-awesome/less/font-awesome.css")
+    // Replaces the old SquishIt bundler. Returns plain <script>/<link> tags;
+    // no server-side minification or concatenation — serve pre-compiled assets directly.
+    public static class SquishBundles
+    {
+        public static HtmlString BaseCss() =>
+            new HtmlString("<link rel=\"stylesheet\" href=\"/assets/css/aaa-ap.css\" />");
 
-				.Add("~/assets/css/aaa-ap.css");
+        public static HtmlString BaseJs()
+        {
+            string vue = AppSettings.IsProduction ? "vue.min.js" : "vue.js";
+            return new HtmlString(
+                Tag("script", "/assets/js/lib/rpk-utilities.js") +
+                Tag("script", "/assets/js/npmlib/jquery.js") +
+                Tag("script", "/assets/js/lib/dwb-pubsub.js") +
+                Tag("script", "/assets/js/npmlib/lodash.js") +
+                Tag("script", "/assets/js/lib/parsley-2.0.7.js") +
+                Tag("script", "/assets/components/sweet-alert/sweet-alert.js") +
+                Tag("script", "/assets/components/carousel-modal/js/bootstrap-carousel.js") +
+                Tag("script", "/assets/components/carousel-modal/js/ap-modal-carousel.js") +
+                Tag("script", "/assets/js/npmlib/toastr.js") +
+                Tag("script", $"/assets/js/npmlib/{vue}"));
+        }
 
-			if (AppSettings.IsProduction)
-			{
-				return bun.ForceRelease().MvcRender("~/assets/bundles/BaseCss_#.css");
-			}
-			else
-			{
-				return bun.ForceDebug().MvcRender("~/assets/bundles/BaseCss_#.css");
-			}
-		}
+        public static HtmlString ApJs() =>
+            new HtmlString(
+                Tag("script", "/assets/js/ap/ap-ui.js") +
+                Tag("script", "/assets/js/ap/ap-vw-seedcrosslist.js") +
+                Tag("script", "/assets/js/ap/ap-vw-displayedit.js") +
+                Tag("script", "/assets/js/ap/ap-vw-crossedit.js") +
+                Tag("script", "/assets/js/ap/ap-vw-pollenlist.js") +
+                Tag("script", "/assets/js/ap/ap-vw-filter.js") +
+                Tag("script", "/assets/js/ap/ap.js"));
 
-		public static MvcHtmlString BaseJs()
-		{
-			var bun = Bundle.JavaScript()
+        public static HtmlString ApAccountManageJs() =>
+            new HtmlString(
+                Tag("script", "/assets/js/ap/ap-page-account-manage.js") +
+                Tag("script", "/assets/js/ap/ap.js"));
 
-				// Global
-				.Add("~/assets/js/lib/rpk-utilities.js")
-				//.Add("~/assets/lib/json3-3.2.4.min.js")
-				//.Add("~/assets/lib/modernizr-2.8.1.custom.js")
+        public static HtmlString ApAdminJs() =>
+            new HtmlString(
+                Tag("script", "/assets/js/ap/ap-page-admin-picaudit.js") +
+                Tag("script", "/assets/js/ap/ap.js"));
 
-				// Libraries
-				.Add("~/assets/js/npmlib/jquery.js")
-				.Add("~/assets/js/lib/dwb-pubsub.js")
-				.Add("~/assets/js/npmlib/lodash.js")
-				//.Add("~/assets/js/lib/jquery.whenAll.js")
-				//.Add("~/assets/js/lib/ractive-0.8.1.js")
-				.Add("~/assets/js/lib/parsley-2.0.7.js")
-
-				.Add("~/assets/components/sweet-alert/sweet-alert.js")
-				.Add("~/assets/components/carousel-modal/js/bootstrap-carousel.js")
-				.Add("~/assets/components/carousel-modal/js/ap-modal-carousel.js")
-				//.Add("~/assets/lib/jquery.timeago-1.1.0.js")
-				//.Add("~/assets/lib/jquery.signalR-1.0.1.min.js")
-				.Add("~/assets/js/npmlib/toastr.js");
-
-
-
-			if (AppSettings.IsProduction)
-			{
-				bun.Add("~/assets/js/npmlib/vue.min.js");
-				return bun.ForceRelease().MvcRender("~/assets/bundles/BaseJs_#.js");
-			}
-			else
-			{
-				bun.Add("~/assets/js/npmlib/vue.js");
-				return bun.ForceDebug().MvcRender("~/assets/bundles/BaseJs_#.js");
-			}
-		}
-
-		public static MvcHtmlString ApJs()
-		{
-			var bun = Bundle.JavaScript()
-				.Add("~/assets/js/ap/ap-ui.js")
-				.Add("~/assets/js/ap/ap-vw-seedcrosslist.js")
-				.Add("~/assets/js/ap/ap-vw-displayedit.js")
-				.Add("~/assets/js/ap/ap-vw-crossedit.js")
-				.Add("~/assets/js/ap/ap-vw-pollenlist.js")
-				.Add("~/assets/js/ap/ap-vw-filter.js")
-				.Add("~/assets/js/ap/ap.js");
-
-			if (AppSettings.IsProduction)
-				return bun.ForceRelease().MvcRender("~/assets/bundles/Ap_#.js");
-			else
-				return bun.ForceDebug().MvcRender("~/assets/bundles/Ap_#.js");
-		}
-
-		public static MvcHtmlString ApAccountManageJs()
-		{
-			var bun = Bundle.JavaScript()
-				.Add("~/assets/js/ap/ap-page-account-manage.js")
-				.Add("~/assets/js/ap/ap.js");
-
-			if (AppSettings.IsProduction)
-				return bun.ForceRelease().MvcRender("~/assets/bundles/ApAccountManage_#.js");
-			else
-				return bun.ForceDebug().MvcRender("~/assets/bundles/ApAccountManage_#.js");
-		}
-
-		public static MvcHtmlString ApAdminJs()
-		{
-			var bun = Bundle.JavaScript()
-				.Add("~/assets/js/ap/ap-page-admin-picaudit.js")
-				.Add("~/assets/js/ap/ap.js");
-
-			if (AppSettings.IsProduction)
-				return bun.ForceRelease().MvcRender("~/assets/bundles/ApAdmin_#.js");
-			else
-				return bun.ForceDebug().MvcRender("~/assets/bundles/ApAdmin_#.js");
-		}
-	}
+        private static string Tag(string type, string path) =>
+            type == "script"
+                ? $"<script src=\"{path}\"></script>"
+                : $"<link rel=\"stylesheet\" href=\"{path}\" />";
+    }
 }

@@ -45,7 +45,7 @@ namespace Crosserator.Repositories
 				withClauses.Add($"(PlantStatusId = {filter.Status})");
 
 			if (withClauses.Any())
-				sql.Append("WHERE " + UtilitiesMaster.Sql.MakeSql.JoinClausesWith("AND", withClauses.ToArray<string>()));
+				sql.Append("WHERE " + String.Join(" AND ", withClauses));
 
 			sql.Append("ORDER BY PlantName;");
 
@@ -81,7 +81,7 @@ namespace Crosserator.Repositories
 			// Limit to SeedPlantIds
 			withClauses.Add($"(SeedPlantId IN ({ seedIds }))");
 
-			sql.Append("WHERE " + UtilitiesMaster.Sql.MakeSql.JoinClausesWith("AND", withClauses.ToArray<string>()));
+			sql.Append("WHERE " + String.Join(" AND ", withClauses));
 
 			var crossList = db.Fetch<CrossSummary>(sql.ToString());
 

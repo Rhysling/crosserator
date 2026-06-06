@@ -1,19 +1,14 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.Mvc;
-using Crosserator.Services.FiltersAttributes;
-using Crosserator.Models;
+using System;
+using System.Security.Claims;
+using System.Threading.Tasks;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
+using Crosserator.Identity;
 using Crosserator.Models.ViewModels;
-using Crosserator.Repositories;
+using Crosserator.Repositories.IdentityStore;
+using Crosserator.Services.FiltersAttributes;
 using Crosserator.Services.MvcHelpers;
 using UtilitiesMaster.ExtMethods.ExtString;
-using Microsoft.AspNet.Identity;
-using Crosserator.Identity;
-using Microsoft.AspNet.Identity.Owin;
-using System.Threading.Tasks;
-using Crosserator.Repositories.IdentityStore;
 
 namespace Crosserator.Controllers.json
 {
@@ -21,48 +16,11 @@ namespace Crosserator.Controllers.json
 	[Authorize]
 	public class AccountJsonController : Controller
 	{
-		private AppSignInManager _signInManager;
-		private AppUserManager _userManager;
+		private readonly AppUserManager _userManager;
 
-		public AccountJsonController()
+		public AccountJsonController(AppUserManager userManager)
 		{
-		}
-
-		public AccountJsonController(AppUserManager userManager, AppSignInManager signInManager)
-		{
-			UserManager = userManager;
-			SignInManager = signInManager;
-		}
-
-		public AppSignInManager SignInManager
-		{
-			get
-			{
-				return _signInManager ?? System.Web.HttpContext.Current.GetOwinContext().Get<AppSignInManager>();
-			}
-			private set
-			{
-				_signInManager = value;
-			}
-		}
-
-		public AppUserManager UserManager
-		{
-			get
-			{
-				return _userManager ?? HttpContext.GetOwinContext().GetUserManager<AppUserManager>();
-			}
-			private set
-			{
-				_userManager = value;
-			}
-		}
-
-
-		// GET: AccountJson
-		public ActionResult Index()
-		{
-				return View();
+			_userManager = userManager;
 		}
 
 		// POST: json/AccountJson/ChangeDisplayName (vm)
@@ -77,12 +35,11 @@ namespace Crosserator.Controllers.json
 			if (vm.NewValue.IsEmpty() || vm.NewValue.Length < 2)
 				result.Errors.Add("Your name must have at least 2 characters.");
 
-			//foreach (var ec in ModelState.Values)
-			//	foreach (var e in ec.Errors)
-			//		Errors.Add(e.ErrorMessage);
-
 			if (result.IsSuccess)
-				await UserManager.AddClaimAsync(vm.UserId, new System.Security.Claims.Claim("DisplayName", vm.NewValue));
+			{
+				var user = await _userManager.FindByIdAsync(vm.UserId.ToString());
+				await _userManager.AddClaimAsync(user, new System.Security.Claims.Claim("DisplayName", vm.NewValue));
+			}
 
 			return new JsonNetResult(result);
 		}
@@ -98,28 +55,25 @@ namespace Crosserator.Controllers.json
 
 			if (vm.NewValue.IsEmpty() || vm.NewValue.Length < 2)
 				result.Errors.Add("Email is missing.");
-			else
-				if (!UtilitiesMaster.TextClean.ValidateText.ValidateEmail(vm.NewValue))
-					result.Errors.Add("Not a valid email address.");
+			else if (!UtilitiesMaster.TextClean.ValidateText.ValidateEmail(vm.NewValue))
+				result.Errors.Add("Not a valid email address.");
 
 			if (result.IsSuccess)
 			{
-				// Test for unique email.
 				var us = new UserStore();
 				if (await us.IsUniqueEmailAsync(vm.UserId, vm.NewValue))
 					await us.UpdateUserNameEmailAsync(vm.UserId, vm.NewValue);
 				else
 					result.Errors.Add("Email is already registered.");
-
 				us.Dispose();
 			}
-				
+
 			return new JsonNetResult(result);
 		}
 
 		// POST: json/AccountJson/ChangePassword (vm)
 		[HttpPost]
-		public  JsonNetResult ChangePassword(AccountChangeValueViewModel vm)
+		public async Task<JsonNetResult> ChangePassword(AccountChangeValueViewModel vm)
 		{
 			var result = new ResultVM();
 
@@ -134,15 +88,15 @@ namespace Crosserator.Controllers.json
 
 			if (result.IsSuccess)
 			{
-				var res = UserManager.ChangePassword(vm.UserId, vm.OldValue, vm.NewValue);
+				var user = await _userManager.FindByIdAsync(vm.UserId.ToString());
+				var res = await _userManager.ChangePasswordAsync(user, vm.OldValue, vm.NewValue);
 
-				if (!res.Succeeded && (res.Errors != null))
-					foreach (string er in res.Errors)
-						result.Errors.Add(er);
+				if (!res.Succeeded)
+					foreach (var er in res.Errors)
+						result.Errors.Add(er.Description);
 			}
 
 			return new JsonNetResult(result);
 		}
-
 	}
 }

@@ -1,8 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web;
-using System.Web.Mvc;
 using System.ComponentModel;
 using System.ComponentModel.DataAnnotations;
 using NPoco;
@@ -37,9 +35,5 @@ namespace Crosserator.Models
 			return lst;
 		}
 
-		public static List<SelectListItem> GetPlantFormEnumPocoSL(string zeroItemText, string negOneItemText)
-		{
-			return GetPlantFormEnumList(zeroItemText, negOneItemText).Select(a => new System.Web.Mvc.SelectListItem { Value = a.Value, Text = a.Name }).ToList();
-		}
 	}
 }

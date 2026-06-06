@@ -1,24 +1,18 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
+using System.Threading;
 using System.Threading.Tasks;
-using Microsoft.AspNet.Identity;
-using Crosserator.Repositories.Core;
 using Crosserator.Models;
+using Crosserator.Repositories.Core;
+using Microsoft.AspNetCore.Identity;
 
 namespace Crosserator.Repositories.IdentityStore
 {
-	public partial class UserStore : RepositoryBase, IUserTwoFactorStore<AspNetUser, int>
-	{
-		// *** Plug to short circuit ***
-		public async Task<bool> GetTwoFactorEnabledAsync(AspNetUser user)
-		{
-			return await Task.FromResult(false);
-		}
+    // Two-factor auth is not used — short-circuit implementation.
+    public partial class UserStore : RepositoryBase, IUserTwoFactorStore<AspNetUser>
+    {
+        public Task<bool> GetTwoFactorEnabledAsync(AspNetUser user, CancellationToken ct) =>
+            Task.FromResult(false);
 
-		public async Task SetTwoFactorEnabledAsync(AspNetUser user, bool enabled)
-		{
-			await Task.FromResult(0);
-		}
-	}
+        public Task SetTwoFactorEnabledAsync(AspNetUser user, bool enabled, CancellationToken ct) =>
+            Task.CompletedTask;
+    }
 }

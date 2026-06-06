@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Microsoft.Data.SqlClient;
 using NPoco;
 using Crosserator.Models;
 
@@ -8,7 +9,7 @@ namespace Crosserator.Repositories
 { 
 	public class CrossListSummaryDb
 	{
-		private NPoco.Database db = new NPoco.Database(Services.AppSettings.ConnectionString, DatabaseType.SqlServer2008) { Mapper = new Core.CustomTypeMapper() };
+		private NPoco.Database db = new NPoco.Database(Services.AppSettings.ConnectionString, DatabaseType.SqlServer2012, SqlClientFactory.Instance);
 
 		public IEnumerable<CrossListSummary> All()
 		{

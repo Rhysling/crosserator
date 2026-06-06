@@ -1,23 +1,23 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.Web.Mvc;
-using Crosserator.Services.FiltersAttributes;
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Crosserator.Models;
 using Crosserator.Models.ViewModels;
 using Crosserator.Repositories;
+using Crosserator.Services.FiltersAttributes;
 using Crosserator.Services.MvcHelpers;
-using Microsoft.AspNet.Identity;
 
 namespace Crosserator.Controllers.json
 {
 	[AjaxOnly]
 	[Authorize]
-	[RoutePrefix("json/PlantDisplayEdit")]
+	[Route("json/PlantDisplayEdit")]
 	public class PlantDisplayEditController : Controller
 	{
-		// GET: json/PlantDisplayEdit/GetItem/5
+		private int UserId => int.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier));
+
 		[Route("GetItem/{id}")]
 		public JsonNetResult GetItem(int id)
 		{
@@ -32,10 +32,7 @@ namespace Crosserator.Controllers.json
 				vm.AllIdsNames = db.AllIdsNames();
 
 			if (id == 0)
-			{
 				vm.Plant = new PlantDetail { PlantStatusId = (int)PlantStatusEnum.Live, GenusId = (int)GeneraEnum.Hellebore };
-				//vm.Mode = "edit";
-			}
 			else
 			{
 				using (var db2 = new PlantDetailDb())
@@ -45,19 +42,13 @@ namespace Crosserator.Controllers.json
 			return new JsonNetResult(vm);
 		}
 
-		// GET: json/PlantDisplayEdit/GetIsUniqueName/?plantid=2&plantname=foo
 		[Route("GetIsUniqueName")]
 		public JsonNetResult GetIsUniqueName(int plantid, string plantname)
 		{
-			int userId = User.Identity.GetUserId<int>();
-
 			using (var db = new PlantDb())
-				return new JsonNetResult(db.IsUniquePlantName(plantid, userId, plantname));
+				return new JsonNetResult(db.IsUniquePlantName(plantid, UserId, plantname));
 		}
 
-
-
-		// GET: json/PlantDisplayEdit/Save (new ==> id == 0)
 		[HttpPost]
 		[Route("Save")]
 		public JsonNetResult Save(Plant plant)
@@ -67,7 +58,7 @@ namespace Crosserator.Controllers.json
 				DateTime nw = DateTime.Now;
 
 				if (plant.UserId == 0)
-					plant.UserId = User.Identity.GetUserId<int>();
+					plant.UserId = UserId;
 
 				if (plant.PlantId == 0)
 					plant.CreateDate = nw;
@@ -92,23 +83,11 @@ namespace Crosserator.Controllers.json
 			return new JsonNetResult(new { IsSuccess = false, Errors = Errors });
 		}
 
-
-
-		// POST: PlantEdit/Delete/5
 		[HttpPost]
 		[Route("Delete/{id}")]
-		public ActionResult Delete(int id, FormCollection collection)
+		public IActionResult Delete(int id)
 		{
-				try
-				{
-						// TODO: Add delete logic here
-
-						return RedirectToAction("Index");
-				}
-				catch
-				{
-						return View();
-				}
+			return RedirectToAction("Index");
 		}
 	}
 }

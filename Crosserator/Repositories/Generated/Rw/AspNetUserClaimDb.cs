@@ -1,14 +1,15 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Microsoft.Data.SqlClient;
 using NPoco;
 using Crosserator.Models;
 
 namespace Crosserator.Repositories
 { 
-	public class AspNetUserClaimDb : Repositories.Core.IIdentityRepository<AspNetUserClaim>
+	public class AspNetUserClaimDb
 	{
-		private NPoco.Database db = new NPoco.Database(Services.AppSettings.ConnectionString, DatabaseType.SqlServer2008) { Mapper = new Core.CustomTypeMapper() };
+		private NPoco.Database db = new NPoco.Database(Services.AppSettings.ConnectionString, DatabaseType.SqlServer2012, SqlClientFactory.Instance);
 
 		public int Save(AspNetUserClaim entity)
 		{

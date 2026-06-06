@@ -3,6 +3,8 @@
 @{
 	string controllerName = ViewContext.RouteData.Values["Controller"].ToString();
 	string actionName = ViewContext.RouteData.Values["Action"].ToString();
+	bool isMainPage = ViewBag.IsMainPage != null && (bool)ViewBag.IsMainPage;
+	string containerClass = isMainPage ? "ap-container" : "ap-container-utility";
 }
 <!DOCTYPE html>
 <html lang="en-us">
@@ -16,13 +18,6 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
 
 	@(Crosserator.Services.SquishBundles.BaseCss())
-	@{
-		bool isMainPage = false;
-		if (ViewBag.IsMainPage != null) {
-			isMainPage = (bool)ViewBag.IsMainPage;
-		}
-		string containerClass = isMainPage ? "ap-container" : "ap-container-utility";
-	}
 
 	<script type="text/javascript">
 		var ap = ap || {};
@@ -36,7 +31,7 @@
 	<div class="@containerClass">
 		<header>
 			<div style="width: 100%" class="clearfix">
-				@if (Request.IsAuthenticated)
+				@if (User.Identity.IsAuthenticated)
 				{
 					<a href="/"><img class="ap-banner" src="~/assets/images/crosserator-280x40.png" alt="Plant Cross Manager" /></a>
 				}
@@ -45,10 +40,9 @@
 					<img class="ap-banner" src="~/assets/images/crosserator-280x40.png" alt="Plant Cross Manager" />
 				}
 				<div class="ap-title">
-					@if (Request.IsAuthenticated)
+					@if (User.Identity.IsAuthenticated)
 					{
-						var prinicpal = (ClaimsPrincipal)System.Threading.Thread.CurrentPrincipal;
-						string displayName = prinicpal.Claims.Where(c => c.Type == "DisplayName").Select(c => c.Value).SingleOrDefault();
+						string displayName = User.Claims.Where(c => c.Type == "DisplayName").Select(c => c.Value).SingleOrDefault();
 						<h6>Welcome <span id="spnDisplayName">@displayName!</span></h6>
 						<a href="/Account/Manage">Account</a> <text>-</text> <a href="/Account/LogOff">Log out</a>
 					}

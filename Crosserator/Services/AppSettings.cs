@@ -1,159 +1,64 @@
-﻿using System;
-using System.Linq;
-using System.Configuration;
-using System.Web;
+using System;
 
 namespace Crosserator.Services
 {
-	public static class AppSettings
-	{
-		private static string _connectionString = null;
-		public static string ConnectionString
-		{
-			get
-			{
-				if (_connectionString == null)
-				{
-					if (IsProduction)
-					{
-						_connectionString = Environment.GetEnvironmentVariable("CROSSERATOR_DB_PROD");
+    public static class AppSettings
+    {
+        private static string _connectionString;
+        public static string ConnectionString =>
+            _connectionString ??= GetRequiredEnv(IsProduction ? "CROSSERATOR_DB_PROD" : "CROSSERATOR_DB");
 
-						if (_connectionString == null)
-							throw new ArgumentNullException("CROSSERATOR_DB_PROD environment variable is missing.");
-					}
-					else
-					{
-						_connectionString = Environment.GetEnvironmentVariable("CROSSERATOR_DB");
+        private static string _mailgunAuthValue;
+        public static string MailgunAuthValue =>
+            _mailgunAuthValue ??= GetRequiredEnv("MAILGUN_AUTH_VALUE");
 
-						if (_connectionString == null)
-							throw new ArgumentNullException("CROSSERATOR_DB environment variable is missing.");
-					}
-				}
-				return _connectionString;
-			}
-		}
+        private static string _mailgunFromDomain;
+        public static string MailgunFromDomain =>
+            _mailgunFromDomain ??= GetRequiredEnv("MAILGUN_FROM_DOMAIN");
 
+        private static string _mailgunFromAddress;
+        public static string MailgunFromAddress =>
+            _mailgunFromAddress ??= GetRequiredEnv("MAILGUN_FROM_ADDRESS");
 
-		private static string _mailgunAuthValue = null;
-		public static string MailgunAuthValue
-		{
-			get
-			{
-				if (_mailgunAuthValue == null)
-				{
-					_mailgunAuthValue = Environment.GetEnvironmentVariable("MAILGUN_AUTH_VALUE");
+        private static bool? _isProduction;
+        public static bool IsProduction
+        {
+            get
+            {
+                _isProduction ??= bool.Parse(GetRequiredEnv("IS_PRODUCTION"));
+                return _isProduction.Value;
+            }
+            set => _isProduction = value;
+        }
 
-					if (_mailgunAuthValue == null)
-						throw new ArgumentNullException("MAILGUN_AUTH_VALUE environment variable is missing.");
-				}
-				return _mailgunAuthValue;
-			}
-		}
+        private static int? _buildNumber;
+        public static int BuildNumber
+        {
+            get
+            {
+                if (_buildNumber == null)
+                {
+                    string val = Environment.GetEnvironmentVariable("BUILD_NUMBER");
+                    _buildNumber = val != null ? int.Parse(val) : -1;
+                }
+                return _buildNumber.Value;
+            }
+        }
 
-		private static string _mailgunFromDomain = null;
-		public static string MailgunFromDomain
-		{
-			get
-			{
-				if (_mailgunFromDomain == null)
-					_mailgunFromDomain = ConfigurationManager.AppSettings["mailgunFromDomain"];
+        private static string _apPath;
+        public static string ApPath =>
+            _apPath ??= GetRequiredEnv("AP_PATH");
 
-				return _mailgunFromDomain;
-			}
-		}
+        private static string _plantPicFilePath;
+        public static string PlantPicFilePath =>
+            _plantPicFilePath ??= GetRequiredEnv("PLANT_PIC_FILE_PATH");
 
-		private static string _mailgunFromAddress = null;
-		public static string MailgunFromAddress
-		{
-			get
-			{
-				if (_mailgunFromAddress == null)
-					_mailgunFromAddress = ConfigurationManager.AppSettings["mailgunFromAddress"];
-
-				return _mailgunFromAddress;
-			}
-		}
-
-
-		private static bool _isProductionIsSet = false;
-		private static bool _isProductionValue = false;
-		public static bool IsProduction
-		{
-			get
-			{
-				if (!_isProductionIsSet)
-				{
-					string isProductionVal = ConfigurationManager.AppSettings["isProduction"];
-
-					if (isProductionVal == null)
-						isProductionVal = Environment.GetEnvironmentVariable("IS_PRODUCTION");
-
-					if (isProductionVal == null)
-						throw new ArgumentNullException("IS_PRODUCTION environment variable is missing.");
-
-					_isProductionValue = Convert.ToBoolean(isProductionVal);
-					_isProductionIsSet = true;
-				}
-				return _isProductionValue;
-			}
-
-			set
-			{
-				_isProductionValue = value;
-				_isProductionIsSet = true;
-			}
-		}
-
-		private static int _buildNumber = 0;
-		public static int BuildNumber
-		{
-			get
-			{
-				if (_buildNumber == 0)
-				{
-					_buildNumber = Int32.Parse(ConfigurationManager.AppSettings["buildNumber"]);
-				}
-				return _buildNumber;
-			}
-		}
-
-
-		private static string _apPath = "";
-		public static string ApPath
-		{
-			get
-			{
-				if (_apPath == "")
-				{
-					_apPath = ConfigurationManager.AppSettings["apPath"];
-				}
-				return _apPath;
-			}
-		}
-
-
-		private static string _plantPicFilePath = "";
-		public static string PlantPicFilePath
-		{
-			get
-			{
-				if (_plantPicFilePath == "")
-				{
-					string root = ConfigurationManager.AppSettings["apFilePath"];
-
-					//if (String.IsNullOrEmpty(_root) && HttpContext.Current != null)
-					//	_root = HttpContext.Current.Request.PhysicalApplicationPath;
-
-					if (String.IsNullOrEmpty(root))
-						throw new ArgumentNullException("File path is missing.");
-
-					_plantPicFilePath = System.IO.Path.Combine(
-						root,
-						ConfigurationManager.AppSettings["plantPicFilePath"]);
-				}
-				return _plantPicFilePath;
-			}
-		}
-
-	}
+        private static string GetRequiredEnv(string name)
+        {
+            var value = Environment.GetEnvironmentVariable(name);
+            if (value == null)
+                throw new InvalidOperationException($"Environment variable '{name}' is required but not set.");
+            return value;
+        }
+    }
 }
