@@ -121,12 +121,12 @@ namespace Crosserator.Repositories.IdentityStore
 
         public async Task UpdateUserNameEmailAsync(int userId, string email)
         {
-            await db.ExecuteAsync("UPDATE AspNetUsers SET Email = @1, UserName = @1 WHERE (Id = @0)", userId, email);
+            await db.ExecuteAsync("UPDATE AspNetUsers SET Email = @1, UserName = @1 WHERE (Id = @0)", [userId, email]);
         }
 
         public async Task<bool> IsUniqueUserNameEmailAsync(int userId, string email) =>
             0 == await db.ExecuteScalarAsync<int>(
-                "SELECT COUNT(Id) FROM AspNetUsers WHERE (Id <> @0) AND (Email = @1)", userId, email);
+                "SELECT COUNT(Id) FROM AspNetUsers WHERE (Id <> @0) AND (Email = @1)", [userId, email]);
         #endregion
 
         #region IUserLockoutStore (lockout disabled — short-circuit)

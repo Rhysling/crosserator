@@ -6,7 +6,7 @@ namespace Crosserator.Models
 	[TypeScriptModel]
 	[TableName("SeedPlantStats")]
 	[ExplicitColumns]
-	public partial class SeedPlantStat : CrosseratorDB.Record<SeedPlantStat>
+	public partial class SeedPlantStat
 	{
 		[NPoco.Column]
 		public int UserId { get; set; }

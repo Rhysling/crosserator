@@ -4,7 +4,7 @@ namespace Crosserator.Models
 {
 	[TableName("PlantSupplemental")]
 	[ExplicitColumns]
-	public partial class PlantSupplemental : CrosseratorDB.Record<PlantSupplemental>
+	public partial class PlantSupplemental
 	{
 		[NPoco.Column]
 		public int PlantId { get; set; }

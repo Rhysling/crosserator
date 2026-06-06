@@ -14,7 +14,7 @@ namespace Crosserator.Models
 	[TableName("Crosses")]
 	[PrimaryKey("CrossId", AutoIncrement = true)]
 	[ExplicitColumns]
-	public partial class Cross : CrosseratorDB.Record<Cross>
+	public partial class Cross
 	{
 		private DateTime minDate = new DateTime(1910, 1, 1);
 

@@ -7,7 +7,7 @@ using Crosserator.Repositories.Core;
 
 namespace Crosserator.Repositories
 {
-	public class PlantPictureDb : RepositoryBase, IIdentityRepository<PlantPicture>
+	public class PlantPictureDb : RepositoryBase
 	{
 		// Custom Selects
 

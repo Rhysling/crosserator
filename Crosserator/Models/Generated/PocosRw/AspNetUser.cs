@@ -10,7 +10,7 @@ namespace Crosserator.Models
 	[TableName("AspNetUsers")]
 	[PrimaryKey("Id", AutoIncrement = true)]
 	[ExplicitColumns]
-	public partial class AspNetUser : CrosseratorDB.Record<AspNetUser>
+	public partial class AspNetUser
 	{
 		[NPoco.Column]
 		public int Id { get; set; }

@@ -7,7 +7,7 @@ namespace Crosserator.Models
 	[TableName("AspNetRoles")]
 	[PrimaryKey("Id", AutoIncrement = true)]
 	[ExplicitColumns]
-	public partial class AspNetRole : CrosseratorDB.Record<AspNetRole>
+	public partial class AspNetRole
 	{
 		[NPoco.Column]
 		public int Id { get; set; }

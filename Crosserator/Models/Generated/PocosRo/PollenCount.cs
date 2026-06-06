@@ -12,7 +12,7 @@ namespace Crosserator.Models
 	[TypeScriptModel]
 	[TableName("PollenCount")]
 	[ExplicitColumns]
-	public partial class PollenCount : CrosseratorDB.Record<PollenCount>
+	public partial class PollenCount
 	{
 		[NPoco.Column]
 		public int PlantId { get; set; }

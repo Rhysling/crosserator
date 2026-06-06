@@ -1,5 +1,5 @@
 ﻿using System;
-using Should;
+using Shouldly;
 
 namespace Crosserator.Tests
 {
@@ -8,7 +8,7 @@ namespace Crosserator.Tests
 		public void Example_ShouldAdd()
 		{
 			int i = 1 + 2;
-			i.ShouldEqual(3);
+			i.ShouldBe(3);
 		}
 	}
 }

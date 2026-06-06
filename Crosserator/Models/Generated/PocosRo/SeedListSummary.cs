@@ -12,7 +12,7 @@ namespace Crosserator.Models
 	[TypeScriptModel]
 	[TableName("SeedListSummary")]
 	[ExplicitColumns]
-	public partial class SeedListSummary : CrosseratorDB.Record<SeedListSummary>
+	public partial class SeedListSummary
 	{
 		[NPoco.Column]
 		public int GenusId { get; set; }

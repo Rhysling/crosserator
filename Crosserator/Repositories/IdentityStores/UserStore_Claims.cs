@@ -1,12 +1,13 @@
+using Crosserator.Models;
+using Crosserator.Repositories.Core;
+using Microsoft.AspNetCore.Identity;
+using NPoco;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Security.Claims;
 using System.Threading;
 using System.Threading.Tasks;
-using Crosserator.Models;
-using Crosserator.Repositories.Core;
-using Microsoft.AspNetCore.Identity;
 
 namespace Crosserator.Repositories.IdentityStore
 {
@@ -38,10 +39,12 @@ namespace Crosserator.Repositories.IdentityStore
 
         public async Task RemoveClaimsAsync(AspNetUser user, IEnumerable<Claim> claims, CancellationToken ct)
         {
-            foreach (var claim in claims)
-                await db.ExecuteAsync(
-                    "DELETE FROM AspNetUserClaims WHERE (UserId = @0) AND (ClaimType = @1)",
-                    user.Id, claim.Type).ConfigureAwait(false);
+					foreach (var claim in claims)
+						await db.ExecuteAsync(
+							"DELETE FROM AspNetUserClaims WHERE (UserId = @0) AND (ClaimType = @1)",
+							[user.Id, claim.Type],
+							default
+						).ConfigureAwait(false);
         }
 
         public async Task ReplaceClaimAsync(AspNetUser user, Claim claim, Claim newClaim, CancellationToken ct)

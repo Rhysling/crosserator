@@ -1,12 +1,6 @@
-
-
+using Crosserator.Models.Core;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.ComponentModel;
-using System.ComponentModel.DataAnnotations;
-using NPoco;
-using Crosserator.Models.Core;
 
 namespace Crosserator.Models
 {

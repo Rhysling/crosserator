@@ -1,11 +1,5 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.ComponentModel;
-using System.ComponentModel.DataAnnotations;
-using NPoco;
 using Crosserator.Services.FiltersAttributes;
+using NPoco;
 
 namespace Crosserator.Models
 {
@@ -13,7 +7,7 @@ namespace Crosserator.Models
 	[TableName("PlantPictures")]
 	[PrimaryKey("Id", AutoIncrement = true)]
 	[ExplicitColumns]
-	public partial class PlantPicture : CrosseratorDB.Record<PlantPicture>, Repositories.Core.IIdentity
+	public partial class PlantPicture
 	{
 		[NPoco.Column]
 		public int Id { get; set; }

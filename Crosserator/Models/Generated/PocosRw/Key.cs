@@ -12,7 +12,7 @@ namespace Crosserator.Models
 	[TableName("Keys")]
 	[PrimaryKey("KeyId", AutoIncrement = false)]
 	[ExplicitColumns]
-	public partial class Key : CrosseratorDB.Record<Key>
+	public partial class Key
 	{
 		[NPoco.Column]
 		[StringLength(50)]

@@ -1,18 +1,12 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
-using System.ComponentModel;
-using System.ComponentModel.DataAnnotations;
 using NPoco;
-using Crosserator.Services.FiltersAttributes;
+using System.ComponentModel.DataAnnotations;
 
 namespace Crosserator.Models
 {
 	[TableName("PlantFormEnum")]
 	[PrimaryKey("Id", AutoIncrement = false)]
 	[ExplicitColumns]
-	public partial class PlantFormEnumPoco : CrosseratorDB.Record<PlantFormEnumPoco>, Repositories.Core.IKeyed<int>
+	public partial class PlantFormEnumPoco
 	{
 		[NPoco.Column] 
 		public int Id { get; set; }

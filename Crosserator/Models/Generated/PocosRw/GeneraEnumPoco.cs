@@ -12,7 +12,7 @@ namespace Crosserator.Models
 	[TableName("GeneraEnum")]
 	[PrimaryKey("Id", AutoIncrement = false)]
 	[ExplicitColumns]
-	public partial class GeneraEnumPoco : CrosseratorDB.Record<GeneraEnumPoco>, Repositories.Core.IKeyed<int>
+	public partial class GeneraEnumPoco
 	{
 		[NPoco.Column] 
 		public int Id { get; set; }

@@ -11,7 +11,7 @@ namespace Crosserator.Models
 {
 	[TableName("CrossListSummary")]
 	[ExplicitColumns]
-	public partial class CrossListSummary : CrosseratorDB.Record<CrossListSummary>
+	public partial class CrossListSummary
 	{
 		[NPoco.Column] 
 		public int CrossId { get; set; }

@@ -12,7 +12,7 @@ namespace Crosserator.Models
 	[TypeScriptModel]
 	[TableName("SeedCrossSummary")]
 	[ExplicitColumns]
-	public partial class SeedCrossSummary : CrosseratorDB.Record<SeedCrossSummary>
+	public partial class SeedCrossSummary
 	{
 		private DateTime minDate = new DateTime(1910, 1, 1);
 

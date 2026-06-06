@@ -12,7 +12,7 @@ namespace Crosserator.Models
 	[TypeScriptModel]
 	[TableName("CrossSummary")]
 	[ExplicitColumns]
-	public partial class CrossSummary : CrosseratorDB.Record<CrossSummary>
+	public partial class CrossSummary
 	{
 		public CrossSummary()
 		{

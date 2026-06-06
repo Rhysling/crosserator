@@ -12,7 +12,7 @@ namespace Crosserator.Models
 	[TableName("PlantStatusEnum")]
 	[PrimaryKey("Id", AutoIncrement = false)]
 	[ExplicitColumns]
-	public partial class PlantStatusEnumPoco : CrosseratorDB.Record<PlantStatusEnumPoco>, Repositories.Core.IKeyed<int>
+	public partial class PlantStatusEnumPoco
 	{
 		[NPoco.Column] 
 		public int Id { get; set; }

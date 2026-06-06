@@ -11,7 +11,7 @@ namespace Crosserator.Models
 	[TableName("PlantStatus")]
 	[PrimaryKey("PlantStatusId", AutoIncrement = false)]
 	[ExplicitColumns]
-	public partial class PlantStatus : CrosseratorDB.Record<PlantStatus>
+	public partial class PlantStatus
 	{
 		[NPoco.Column]
 		public int PlantStatusId { get; set; }

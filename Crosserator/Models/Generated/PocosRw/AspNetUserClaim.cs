@@ -11,7 +11,7 @@ namespace Crosserator.Models
 	[TableName("AspNetUserClaims")]
 	[PrimaryKey("Id", AutoIncrement = true)]
 	[ExplicitColumns]
-	public partial class AspNetUserClaim : CrosseratorDB.Record<AspNetUserClaim>
+	public partial class AspNetUserClaim
 	{
 		[NPoco.Column]
 		public int Id { get; set; }

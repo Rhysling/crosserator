@@ -12,7 +12,7 @@ namespace Crosserator.Models
 	[TableName("CrossNumberYearEnum")]
 	[PrimaryKey("Id", AutoIncrement = false)]
 	[ExplicitColumns]
-	public partial class CrossNumberYearEnumPoco : CrosseratorDB.Record<CrossNumberYearEnumPoco>, Repositories.Core.IKeyed<int>
+	public partial class CrossNumberYearEnumPoco
 	{
 		[NPoco.Column] 
 		public int Id { get; set; }

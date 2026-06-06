@@ -11,7 +11,7 @@ namespace Crosserator.Models
 	[TableName("AspNetUserLogins")]
 	[PrimaryKey("LoginProvider,ProviderKey,UserId")]
 	[ExplicitColumns]
-	public partial class AspNetUserLogin : CrosseratorDB.Record<AspNetUserLogin>
+	public partial class AspNetUserLogin
 	{
 		[NPoco.Column]
 		[StringLength(127)]
