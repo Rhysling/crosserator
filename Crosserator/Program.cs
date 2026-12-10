@@ -65,6 +65,7 @@ app.UseAuthorization();
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}");
+    pattern: "{controller=Home}/{action=Index}/{id?}")
+    .AllowAnonymous(); // TEMP: disable auth for dev/debug
 
 app.Run();

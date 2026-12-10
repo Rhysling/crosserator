@@ -6,7 +6,7 @@ namespace Crosserator.Services
     {
         private static string _connectionString;
         public static string ConnectionString =>
-            _connectionString ??= GetRequiredEnv(IsProduction ? "CROSSERATOR_DB_PROD" : "CROSSERATOR_DB");
+            _connectionString ??= (IsProduction ? GetRequiredEnv("CROSSERATOR_DB_PROD") : "Server=localhost;Database=CrosseratorDb;Trusted_Connection=True;TrustServerCertificate=True");
 
         private static string _mailgunAuthValue;
         public static string MailgunAuthValue =>
