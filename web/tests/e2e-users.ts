@@ -2,6 +2,7 @@
 
 export const E2E_DATA_DIR = 'data-e2e';
 export const E2E_OUTBOX_DIR = `${E2E_DATA_DIR}/outbox`;
+export const E2E_BACKUP_DIR = `${E2E_DATA_DIR}/backup`;
 
 export const E2E_USERS = {
 	/** Logs in and out, checks redirects and pages. Never modified. */

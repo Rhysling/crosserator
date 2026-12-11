@@ -1,5 +1,5 @@
 import { defineConfig } from '@playwright/test';
-import { E2E_DATA_DIR, E2E_OUTBOX_DIR } from './tests/e2e-users.ts';
+import { E2E_BACKUP_DIR, E2E_DATA_DIR, E2E_OUTBOX_DIR } from './tests/e2e-users.ts';
 
 export default defineConfig({
 	testDir: 'tests',
@@ -16,6 +16,6 @@ export default defineConfig({
 		command: 'node scripts/seed-e2e.ts && npm run build && npm run preview',
 		port: 4173,
 		reuseExistingServer: false,
-		env: { DATA_DIR: E2E_DATA_DIR, MAIL_OUTBOX_DIR: E2E_OUTBOX_DIR }
+		env: { DATA_DIR: E2E_DATA_DIR, MAIL_OUTBOX_DIR: E2E_OUTBOX_DIR, BACKUP_DIR: E2E_BACKUP_DIR }
 	}
 });

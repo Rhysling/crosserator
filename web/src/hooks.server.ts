@@ -1,8 +1,14 @@
 import { error, redirect } from '@sveltejs/kit';
-import type { Handle } from '@sveltejs/kit/hooks';
+import type { Handle, ServerInit } from '@sveltejs/kit/hooks';
+import { backupPendingInBackground } from '#lib/server/backup/index.ts';
 import { deleteSessionCookie, SESSION_COOKIE, setSessionCookie } from '#lib/server/auth/cookies.ts';
 import { validateSessionToken } from '#lib/server/auth/sessions.ts';
 import { getDb } from '#lib/server/db/index.ts';
+
+/** On start, retry photo backups that failed before the app last stopped. */
+export const init: ServerInit = () => {
+	void backupPendingInBackground();
+};
 
 /** Paths that work without logging in. Everything else requires a session. */
 function isPublicPath(pathname: string): boolean {

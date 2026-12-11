@@ -1,4 +1,5 @@
 import { error, fail, redirect } from '@sveltejs/kit';
+import { backupNewPhotos, backupPendingInBackground } from '#lib/server/backup/index.ts';
 import { getDb } from '#lib/server/db/index.ts';
 import { formText, parseId } from '#lib/server/forms.ts';
 import { photoRoot } from '#lib/server/photos/index.ts';
@@ -50,6 +51,10 @@ export const actions: Actions = {
 		);
 		const result = await addPhotos(getDb(), photoRoot(), user.id, plantId, uploads);
 		if (!result) error(404, 'Plant not found.');
+
+		// Copy the new photos to the backup bucket now, then retry any earlier failures.
+		await backupNewPhotos(result.added);
+		void backupPendingInBackground();
 
 		const upload = { added: result.added.length, errors: result.errors };
 		return result.errors.length ? fail(400, { upload }) : { upload };

@@ -209,10 +209,25 @@ Logic carried over from the existing controllers and repositories:
   - An S3 download to rebuild the photo folders.
   - Tested once on the test site before cutover.
 
+**As built:**
+- Litestream 0.5.20, configured in `web/deploy/litestream.yml`. It uses one `replica:` with a URL of the form `s3://${BUCKET_NAME}/db?endpoint=fly.storage.tigris.dev&region=auto`. The endpoint goes in the URL so that Litestream applies its Tigris settings.
+- Photos go in the same bucket, under `photos/`. If `BUCKET_NAME` is unset, backups are off. `BACKUP_DIR` swaps the bucket for a folder, which the tests use.
+- `web/deploy/start.sh` is the machine's entry point:
+  - It restores the database on an empty volume.
+  - It does a deliberate restore when a `/data/RESTORE` marker file exists. The marker may hold a point-in-time timestamp, and the current files are moved aside rather than deleted.
+  - It then runs `litestream replicate -exec "node build"`.
+- `npm run photos:sync` does a full reconcile. `--restore` downloads photos that are missing on disk.
+- The runbook is in [restore.md](restore.md).
+
 ### Phase 6: Fly.io test site
 
 - Fly app `crosserator` (or `crosserator-web` if the name is taken), region `sjc`.
 - Multi-stage `Dockerfile` based on `node:24-slim`, including the Litestream binary.
+- The image includes:
+  - `deploy/start.sh` as the entry point
+  - `deploy/litestream.yml` at `/etc/litestream.yml`
+  - `scripts/` and `src/lib/server/` for `sync-photos.ts`, which runs as TypeScript under Node 24
+- Check the exact name of the Litestream linux amd64 release asset.
 - `fly.toml` settings:
   - A 1 GB volume `data` mounted at `/data`.
   - `auto_stop_machines = "stop"`, `auto_start_machines = true`, `min_machines_running = 0`.

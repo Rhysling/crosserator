@@ -1,6 +1,8 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import sharp from 'sharp';
-import { E2E_USERS } from './e2e-users.ts';
+import fs from 'node:fs';
+import path from 'node:path';
+import { E2E_BACKUP_DIR, E2E_USERS } from './e2e-users.ts';
 import { addPlant, logIn, open } from './helpers.ts';
 
 // Phase 4: uploading, viewing and deleting photos, and the photo audit.
@@ -175,6 +177,11 @@ test('the photo audit lists photos and missing files', async ({ page }) => {
 
 	const row = page.getByTestId('audit-rows').locator(`tr[data-picture-id="${id}"]`);
 	await expect(row).toContainText('Pat Audit Plant');
+	// Uploads are backed up straight away (to a folder in tests, Tigris in production).
+	await expect(row.locator('td').last()).toHaveText('Yes');
+	for (const file of [`pics/${id}.jpg`, `thumbs/thm_${id}.jpg`, `display/disp_${id}.jpg`]) {
+		expect(fs.existsSync(path.join(E2E_BACKUP_DIR, 'photos', file)), file).toBe(true);
+	}
 	await expect(row).toContainText(pat.displayName);
 	await expect(row.getByRole('link', { name: 'Pat Audit Plant' })).toBeVisible();
 
@@ -182,4 +189,5 @@ test('the photo audit lists photos and missing files', async ({ page }) => {
 	await filter.getByLabel('Show').selectOption({ label: 'Missing files' });
 	await expect(page.getByTestId('audit-summary')).toContainText(/Missing original\s*0/);
 	await expect(page.getByRole('heading', { name: 'Photos with missing files (0)' })).toBeVisible();
+	await expect(page.getByTestId('audit-summary')).toContainText(/Not backed up\s*0/);
 });

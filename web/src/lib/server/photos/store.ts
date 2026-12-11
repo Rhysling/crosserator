@@ -17,8 +17,26 @@ const LAYOUT: Record<PhotoKind, { dir: string; name: (id: number) => string; pat
 
 export const PHOTO_KINDS = Object.keys(LAYOUT) as PhotoKind[];
 
+/** The file's path relative to the photo folder, with '/' separators, e.g. 'thumbs/thm_7.jpg'. */
+export function photoKey(kind: PhotoKind, id: number): string {
+	return `${LAYOUT[kind].dir}/${LAYOUT[kind].name(id)}`;
+}
+
+/** The reverse of photoKey, or null for anything that isn't a photo file. */
+export function parsePhotoKey(key: string): { kind: PhotoKind; id: number } | null {
+	const [dir, name, ...rest] = key.split('/');
+	if (rest.length || !name) return null;
+	for (const kind of PHOTO_KINDS) {
+		const match = LAYOUT[kind].dir === dir && LAYOUT[kind].pattern.exec(name);
+		if (match && name === LAYOUT[kind].name(Number(match[1]))) {
+			return { kind, id: Number(match[1]) };
+		}
+	}
+	return null;
+}
+
 export function photoPath(root: string, kind: PhotoKind, id: number): string {
-	return path.join(root, LAYOUT[kind].dir, LAYOUT[kind].name(id));
+	return path.join(root, ...photoKey(kind, id).split('/'));
 }
 
 /** Writes via a temporary file and rename, so a half-written file is never served. */

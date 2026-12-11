@@ -1,0 +1,11 @@
+# Litestream: continuously copies the SQLite database to the Tigris bucket (under db/).
+# Installed as /etc/litestream.yml in the Fly image (Phase 6). deploy/start.sh runs the app as
+#   litestream replicate -exec "node build"
+# so the database is replicated while the app runs and flushed when the machine stops.
+# BUCKET_NAME, AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY come from `fly storage create`.
+# The endpoint is given here, not through AWS_ENDPOINT_URL_S3, so Litestream applies its
+# Tigris settings. Restoring: see docs/restore.md.
+dbs:
+  - path: /data/crosserator.db
+    replica:
+      url: s3://${BUCKET_NAME}/db?endpoint=fly.storage.tigris.dev&region=auto
