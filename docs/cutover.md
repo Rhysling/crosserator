@@ -10,12 +10,14 @@ The backup and restore procedures are in [restore.md](restore.md).
 
 These can happen any time and change nothing for users of the old site.
 
-1. **Certificates in advance (you).** In Cloudflare, add these two records, set to *DNS only* (grey cloud). Fly can then issue the HTTPS certificates before any traffic moves, so there is no window of certificate errors at cutover.
+1. **Certificates in advance (you)** *(done 2026-12-11; both certificates issued)*. In Cloudflare, add these two records, set to *DNS only* (grey cloud). Fly can then issue the HTTPS certificates before any traffic moves, so there is no window of certificate errors at cutover.
 
    | Type | Name | Target |
    |---|---|---|
    | CNAME | `_acme-challenge` | `crosserator.com.ldng992.flydns.net` |
    | CNAME | `_acme-challenge.www` | `www.crosserator.com.ldng992.flydns.net` |
+
+   Keep these records after cutover: Fly uses them to renew the certificates.
 
    Then check until both say the certificate is issued *(Claude can do this)*:
    ```
