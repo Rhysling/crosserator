@@ -15,7 +15,8 @@
 	const navLinks = [
 		{ route: '/(collection)', href: '/', label: 'Plants' },
 		{ route: '/account', href: '/account', label: 'Account' },
-		{ route: '/admin/users', href: '/admin/users', label: 'Users' }
+		{ route: '/admin/users', href: '/admin/users', label: 'Users' },
+		{ route: '/admin/pic-audit', href: '/admin/pic-audit', label: 'Photo audit' }
 	] as const;
 
 	const isCurrent = (href: string) =>

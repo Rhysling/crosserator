@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { E2E_USERS } from './e2e-users.ts';
-import { logIn, open } from './helpers.ts';
+import { addPlant, logIn, open } from './helpers.ts';
 
 // Phase 3: the plant list, plant pages and cross editing.
 // Alice owns "Seed Plant" × "Pollen Plant" cross 2024-1 (scripts/seed-e2e.ts) and is never
@@ -13,17 +13,6 @@ const seedList = (page: Page) => page.getByTestId('seed-list');
 const seedRows = (page: Page) => page.getByTestId('seed-row');
 const filter = (page: Page) => page.getByTestId('list-filter');
 const plantForm = (page: Page) => page.locator('form[method="POST"]', { hasText: 'Plant name' });
-
-async function addPlant(page: Page, name: string, fields: Record<string, string> = {}) {
-	await open(page, '/plants/new');
-	await page.getByLabel('Plant name').fill(name);
-	for (const [label, value] of Object.entries(fields)) {
-		await page.getByLabel(label, { exact: true }).fill(value);
-	}
-	await page.getByRole('button', { name: 'Add plant' }).click();
-	await expect(page.getByRole('heading', { level: 1, name })).toBeVisible();
-	return page.url();
-}
 
 test.describe('plant list filter', () => {
 	test('filters by name, genus and status, and the URL can be bookmarked', async ({ page }) => {

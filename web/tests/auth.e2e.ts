@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { E2E_USERS } from './e2e-users.ts';
-import { expectLoggedInAs, lastEmailTo, logIn } from './helpers.ts';
+import { expectLoggedInAs, lastEmailTo, logIn, open } from './helpers.ts';
 
 const { alice, dana, lee } = E2E_USERS;
 
@@ -11,7 +11,7 @@ test('health check works without logging in', async ({ request }) => {
 });
 
 test('pages redirect to login, then back after logging in', async ({ page }) => {
-	await page.goto('/account');
+	await open(page, '/account');
 	await expect(page).toHaveURL(/\/login\?redirectTo=%2Faccount$/);
 
 	await page.getByLabel('Email').fill(alice.email);
@@ -43,7 +43,7 @@ test('logging out ends the session', async ({ page }) => {
 
 	await page.getByRole('button', { name: 'Log out' }).click();
 	await expect(page).toHaveURL(/\/login$/);
-	await page.goto('/');
+	await open(page, '/');
 	await expect(page).toHaveURL(/\/login$/);
 });
 
@@ -64,7 +64,7 @@ test('five failed attempts lock the account for a while', async ({ page }) => {
 });
 
 test('forgot password: email link sets a new password once', async ({ page }) => {
-	await page.goto('/login');
+	await open(page, '/login');
 	await page.getByRole('link', { name: 'Forgot your password?' }).click();
 	await expect(page.getByRole('heading', { name: 'Forgot your password?' })).toBeVisible();
 	await page.getByLabel('Email').fill(dana.email);
@@ -76,7 +76,7 @@ test('forgot password: email link sets a new password once', async ({ page }) =>
 	const link = /https?:\/\/\S+\/reset-password\/\S+/.exec(email?.text ?? '')?.[0];
 	expect(link).toBeTruthy();
 
-	await page.goto(link!);
+	await open(page, link!);
 	await page.getByLabel('New password', { exact: true }).fill('dana-new-pass');
 	await page.getByLabel('Confirm new password').fill('dana-new-pass');
 	await page.getByRole('button', { name: 'Save password' }).click();
@@ -87,12 +87,12 @@ test('forgot password: email link sets a new password once', async ({ page }) =>
 	await logIn(page, dana.email, 'dana-new-pass');
 	await expectLoggedInAs(page, dana.displayName);
 
-	await page.goto(link!);
+	await open(page, link!);
 	await expect(page.getByText('This link has expired or was already used.')).toBeVisible();
 });
 
 test('forgot password gives the same answer for unknown addresses', async ({ page }) => {
-	await page.goto('/forgot-password');
+	await open(page, '/forgot-password');
 	await page.getByLabel('Email').fill('nobody@example.test');
 	await page.getByRole('button', { name: 'Send reset link' }).click();
 	await expect(page.getByText('sent it a link to reset', { exact: false })).toBeVisible();

@@ -16,6 +16,8 @@ export const E2E_USERS = {
 	ada: { email: 'ada@example.test', displayName: 'Ada Admin', password: 'ada-pass-1' },
 	/** Plants and crosses: creates, edits and deletes their own records. */
 	cleo: { email: 'cleo@example.test', displayName: 'Cleo Grower', password: 'cleo-pass-1' },
-	/** Tries to read and change Alice's records. */
+	/** Photos: uploads, views and deletes photos. */
+	pat: { email: 'pat@example.test', displayName: 'Pat Photographer', password: 'pat-pass-1' },
+	/** Tries to read and change other users' records (Alice's plants, Pat's photos). */
 	mal: { email: 'mal@example.test', displayName: 'Mal Snoop', password: 'mal-pass-1' }
 } as const;

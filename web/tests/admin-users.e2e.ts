@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { E2E_USERS } from './e2e-users.ts';
-import { expectLoggedInAs, logIn } from './helpers.ts';
+import { expectLoggedInAs, logIn, open } from './helpers.ts';
 
 const { ada } = E2E_USERS;
 const erin = { email: 'erin@example.test', displayName: 'Erin New', password: 'erin-pass-1' };
@@ -12,7 +12,7 @@ test.describe.configure({ mode: 'serial' });
 
 test('add a user, who can then log in', async ({ page }) => {
 	await logIn(page, ada.email, ada.password);
-	await page.goto('/admin/users');
+	await open(page, '/admin/users');
 
 	const form = page.locator('form', { hasText: 'Add a user' });
 	await form.getByLabel('Name').fill(erin.displayName);
@@ -35,7 +35,7 @@ test('add a user, who can then log in', async ({ page }) => {
 
 test("set another user's password", async ({ page }) => {
 	await logIn(page, ada.email, ada.password);
-	await page.goto('/admin/users');
+	await open(page, '/admin/users');
 	const row = userRow(page, erin.email);
 	await row.getByLabel('New password').fill('erin-pass-2');
 	await row.getByRole('button', { name: 'Set password' }).click();
@@ -52,7 +52,7 @@ test('disable a user, who can no longer log in, then enable them', async ({ page
 	await expectLoggedInAs(erinPage, erin.displayName);
 
 	await logIn(page, ada.email, ada.password);
-	await page.goto('/admin/users');
+	await open(page, '/admin/users');
 	const row = userRow(page, erin.email);
 	await row.getByRole('button', { name: 'Disable' }).click();
 	await expect(row.getByText('Disabled', { exact: true })).toBeVisible();
@@ -72,7 +72,7 @@ test('disable a user, who can no longer log in, then enable them', async ({ page
 
 test('you cannot disable yourself', async ({ page }) => {
 	await logIn(page, ada.email, ada.password);
-	await page.goto('/admin/users');
+	await open(page, '/admin/users');
 	const self = userRow(page, ada.email);
 	await expect(self.getByText('You', { exact: true })).toBeVisible();
 	await expect(self.getByRole('button', { name: 'Disable' })).toHaveCount(0);

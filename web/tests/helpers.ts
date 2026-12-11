@@ -40,3 +40,15 @@ export function lastEmailTo(to: string): { to: string; subject: string; text: st
 		.filter((email) => email.to === to);
 	return emails.at(-1) ?? null;
 }
+
+/** Adds a plant through the form and returns its page's URL. */
+export async function addPlant(page: Page, name: string, fields: Record<string, string> = {}) {
+	await open(page, '/plants/new');
+	await page.getByLabel('Plant name').fill(name);
+	for (const [label, value] of Object.entries(fields)) {
+		await page.getByLabel(label, { exact: true }).fill(value);
+	}
+	await page.getByRole('button', { name: 'Add plant' }).click();
+	await expect(page.getByRole('heading', { level: 1, name })).toBeVisible();
+	return page.url();
+}

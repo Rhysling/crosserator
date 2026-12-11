@@ -1,13 +1,13 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
-	import Thumb from '#lib/components/Thumb.svelte';
+	import PhotoGallery from '#lib/components/PhotoGallery.svelte';
 	import { crossLabel } from '#lib/cross-years.ts';
 	import { formatDate } from '#lib/dates.ts';
 	import { genusName, plantFormName, plantStatusName } from '#lib/lookups.ts';
 	import { plantStatusClass } from '#lib/plant-status-style.ts';
 	import type { PageProps } from './$types';
 
-	let { data }: PageProps = $props();
+	let { data, form }: PageProps = $props();
 	const plant = $derived(data.plant);
 	const plantId = $derived(String(plant.id));
 
@@ -47,13 +47,7 @@
 		</div>
 	</header>
 
-	{#if plant.pictureIds.length}
-		<div class="flex flex-wrap gap-2" aria-label="Photos">
-			{#each plant.pictureIds as pictureId (pictureId)}
-				<Thumb {pictureId} size="h-24" />
-			{/each}
-		</div>
-	{/if}
+	<PhotoGallery pictureIds={plant.pictureIds} plantName={plant.plantName} upload={form?.upload} />
 
 	<dl class="grid gap-x-6 gap-y-2 text-sm sm:grid-cols-[10rem_1fr]" data-testid="plant-fields">
 		{#each fields as [label, value] (label)}
