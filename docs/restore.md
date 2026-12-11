@@ -8,7 +8,7 @@ How Crosserator's data is backed up, and how to get it back. The app runs on one
 
 | What | Where it lives | Backup | How current |
 |---|---|---|---|
-| Database | `/data/crosserator.db` | Litestream copies it continuously to the Tigris bucket under `db/` | About 1 second behind. On a clean stop, Litestream syncs the last changes first. |
+| Database | `/data/crosserator.db` | Litestream copies it continuously to the Tigris bucket, under the folder named by the `DB_REPLICA_PATH` secret (default `db`) | About 1 second behind. On a clean stop, Litestream syncs the last changes first. |
 | Photos | `/data/photos/pics`, `thumbs`, `display` | The app copies each photo to the bucket under `photos/` right after upload | Immediate. A failed copy is retried after the next upload and when the app starts. |
 | Whole volume | `/data` | Fly volume snapshots | Daily, kept 5 days |
 
@@ -29,19 +29,27 @@ The bucket's name and keys are Fly secrets set by `fly storage create`: `BUCKET_
 
 Use this when records were lost or damaged, for example after a bad edit or a bug. You can restore the latest backup or the database as it was at a given time.
 
+The restored database starts a new backup history in a new folder of the bucket, set by the `DB_REPLICA_PATH` secret, e.g. `db-20270301`. This keeps it from being written over the old history. The old history stays in the bucket, so you can still restore from it later.
+
 1. Choose the time, in UTC, e.g. `2027-03-01T18:30:00Z`. Leave it out to get the latest backup. A timestamp restores to just before that moment.
 2. Leave the restore instruction on the volume:
    ```
    fly ssh console -C "sh -c 'echo 2027-03-01T18:30:00Z > /data/RESTORE'"
    ```
    For the latest backup, write an empty file instead: `sh -c ': > /data/RESTORE'`.
-3. Restart the machine: `fly machine restart <machine-id>` (run `fly machine list` for the id). Litestream syncs the latest changes as the app stops. On start, `deploy/start.sh` then:
+3. Set a new backup path. This restarts the machine:
+   ```
+   fly secrets set DB_REPLICA_PATH=db-20270301
+   ```
+   Litestream syncs the latest changes as the app stops. On start, `deploy/start.sh`:
    - moves the current database files to `/data/pre-restore-<time>/`,
-   - restores the backup,
+   - restores from the backup path the database was last replicating to (recorded in `/data/.replica-path`),
    - deletes `/data/RESTORE`,
-   - starts the app.
-4. Check the app. `fly logs` shows `Restored /data/crosserator.db ...`.
+   - starts the app, replicating to the new path.
+4. Check the app. `fly logs` shows `Restored /data/crosserator.db from ...`.
 5. When you're satisfied, delete the old copy: `fly ssh console -C "rm -r /data/pre-restore-<time>"`.
+
+If you skip step 3, the machine won't start and `fly logs` asks for a new `DB_REPLICA_PATH`. Set one and the restore goes ahead.
 
 **If the restore fails,** the machine keeps restarting, because `/data/RESTORE` is still there. Nothing has been lost: the previous database is in `/data/pre-restore-<time>/`. To go back to it:
 1. Run `fly machine stop <machine-id>`.
@@ -50,6 +58,36 @@ Use this when records were lost or damaged, for example after a bad edit or a bu
 4. Start the app machine again.
 
 Photo rows that were added after the restore point are lost with the restored database. Their files remain on the volume and in the bucket, and Photo audit lists them as orphaned files.
+
+## Import a database
+
+Use this to load the dev data onto the test site, or the production data at cutover. The steps:
+- upload the database and photos
+- set a new backup path, which restarts the machine; on start, `deploy/start.sh` puts the uploaded database in place and moves the old one aside
+- push the photos to the bucket
+
+1. Make a consistent copy of the database. Don't copy the file while something is writing to it:
+   ```
+   node -e "require('better-sqlite3')('data/crosserator.db').backup('import.db')"
+   ```
+2. Upload it, and the photo folder if the volume has none yet:
+   ```
+   fly ssh sftp put import.db /data/IMPORT.db
+   fly ssh sftp put data/photos /data/photos --recursive
+   ```
+   `put` never overwrites. If `/data/photos` already exists, upload into a new folder and move the files over with `fly ssh console`.
+3. Set a new backup path, which restarts the machine and imports:
+   ```
+   fly secrets set DB_REPLICA_PATH=db-20270301
+   ```
+4. Push the photos to the bucket and mark them backed up:
+   ```
+   fly ssh console -C "node scripts/sync-photos.ts --db /data/crosserator.db"
+   ```
+5. Imported users have no password. Set one for each user, typing it at the prompt:
+   ```
+   fly ssh console -C "node scripts/set-password.ts --db /data/crosserator.db --email someone@example.com"
+   ```
 
 ## Rebuild after losing the volume
 
@@ -60,7 +98,7 @@ Use this if the volume is gone or unusable, or the app is moving to a new machin
    fly volumes create data --region sjc --size 1
    fly deploy --ha=false
    ```
-   On first start, `deploy/start.sh` finds no database and restores the latest backup automatically. This uses `restore -if-db-not-exists`.
+   On first start, `deploy/start.sh` finds no database. It restores the latest backup from the current `DB_REPLICA_PATH` automatically, using `restore -if-db-not-exists`. Secrets belong to the app, not the volume, so the path is still set.
 2. Copy the photos back from the bucket:
    ```
    fly ssh console -C "node scripts/sync-photos.ts --db /data/crosserator.db --restore"
@@ -81,7 +119,7 @@ Use this as a fallback when the bucket itself is damaged, or to get back the exa
    Destroy the old machine afterwards: `fly machine destroy <old-machine-id>`. There must be exactly one machine.
 4. Once the app is running, run `node scripts/sync-photos.ts --db /data/crosserator.db` to push any photos that the bucket lacks.
 
-The restored database starts a new Litestream backup history from the snapshot's state.
+Before starting the app on the snapshot's database, set a new backup path: `fly secrets set DB_REPLICA_PATH=db-<date>`. The snapshot's database then starts a new backup history instead of continuing an old one.
 
 ## Full photo reconcile
 

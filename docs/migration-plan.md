@@ -212,6 +212,7 @@ Logic carried over from the existing controllers and repositories:
 **As built:**
 - Litestream 0.5.20, configured in `web/deploy/litestream.yml`. It uses one `replica:` with a URL of the form `s3://${BUCKET_NAME}/db?endpoint=fly.storage.tigris.dev&region=auto`. The endpoint goes in the URL so that Litestream applies its Tigris settings.
 - Photos go in the same bucket, under `photos/`. If `BUCKET_NAME` is unset, backups are off. `BACKUP_DIR` swaps the bucket for a folder, which the tests use.
+- Replacing the database (an import or a point-in-time restore) requires a new `DB_REPLICA_PATH` secret. New backup history is then never written over old history. Phase 6 replaced the `/data/RESTORE` restart step with this.
 - `web/deploy/start.sh` is the machine's entry point:
   - It restores the database on an empty volume.
   - It does a deliberate restore when a `/data/RESTORE` marker file exists. The marker may hold a point-in-time timestamp, and the current files are moved aside rather than deleted.
