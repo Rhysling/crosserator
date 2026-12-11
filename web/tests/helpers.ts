@@ -3,8 +3,15 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { E2E_OUTBOX_DIR } from './e2e-users.ts';
 
+/** Opens a page and waits until it is hydrated, so typing into its forms isn't lost. */
+export async function open(page: Page, url: string) {
+	const response = await page.goto(url);
+	await page.locator('html[data-hydrated]').waitFor({ state: 'attached' });
+	return response;
+}
+
 export async function logIn(page: Page, email: string, password: string) {
-	await page.goto('/login');
+	await open(page, '/login');
 	await page.getByLabel('Email').fill(email);
 	await page.getByLabel('Password').fill(password);
 	await page.getByRole('button', { name: 'Log in' }).click();

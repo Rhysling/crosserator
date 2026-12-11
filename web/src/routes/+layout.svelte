@@ -6,10 +6,16 @@
 
 	let { children, data }: LayoutProps = $props();
 
+	// Lets end-to-end tests wait until the page is interactive before typing; typing earlier
+	// is lost when hydration sets the inputs' values.
+	$effect(() => {
+		document.documentElement.dataset.hydrated = '';
+	});
+
 	const navLinks = [
-		{ href: '/', label: 'Plants' },
-		{ href: '/account', label: 'Account' },
-		{ href: '/admin/users', label: 'Users' }
+		{ route: '/(collection)', href: '/', label: 'Plants' },
+		{ route: '/account', href: '/account', label: 'Account' },
+		{ route: '/admin/users', href: '/admin/users', label: 'Users' }
 	] as const;
 
 	const isCurrent = (href: string) =>
@@ -23,12 +29,14 @@
 
 <div class="min-h-screen bg-stone-50 text-stone-900">
 	<header class="border-b border-stone-200 bg-white">
-		<nav class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
-			<a href={resolve('/')} class="text-lg font-semibold text-emerald-800">Crosserator</a>
+		<nav class="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
+			<a href={resolve('/(collection)')} class="text-lg font-semibold text-emerald-800">
+				Crosserator
+			</a>
 			{#if data.user}
 				{#each navLinks as link (link.href)}
 					<a
-						href={resolve(link.href)}
+						href={resolve(link.route)}
 						class="text-sm {isCurrent(link.href)
 							? 'font-semibold text-stone-900'
 							: 'text-stone-600 hover:text-stone-900'}"
@@ -47,7 +55,7 @@
 		</nav>
 	</header>
 
-	<main class="mx-auto max-w-6xl px-4 py-6">
+	<main class="mx-auto max-w-7xl px-4 py-6">
 		{@render children()}
 	</main>
 </div>

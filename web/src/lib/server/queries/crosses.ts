@@ -1,3 +1,4 @@
+import { NO_YEAR, nextCrossNumber } from '../../cross-years.ts';
 import { plantStatusName } from '../../lookups.ts';
 import type { Db } from '../db/open.ts';
 import { escapeLike, parseIdList, pictureIdsOf, pollenCrossCountOf } from './sql.ts';
@@ -48,6 +49,25 @@ export function getCrossSummary(db: Db, userId: number, crossId: number): CrossS
 		)
 		.get({ userId, crossId });
 	return row ? toCrossSummary(row) : null;
+}
+
+/** A seed plant's non-deleted crosses, for the plant page. */
+export function getCrossesForSeedPlant(
+	db: Db,
+	userId: number,
+	seedPlantId: number
+): CrossSummary[] {
+	return db.$client
+		.prepare<{ userId: number; seedPlantId: number }, CrossSummaryRow>(
+			`SELECT ${CROSS_SUMMARY_COLUMNS}
+			   FROM crosses c
+			   JOIN plants sp ON sp.id = c.seed_plant_id
+			   JOIN plants pp ON pp.id = c.pollen_plant_id
+			  WHERE c.seed_plant_id = @seedPlantId AND sp.user_id = @userId AND c.is_deleted = 0
+			  ORDER BY c.cross_number_year DESC, c.cross_number DESC, c.id DESC`
+		)
+		.all({ userId, seedPlantId })
+		.map(toCrossSummary);
 }
 
 export interface SeedListFilter {
@@ -248,19 +268,78 @@ export function getCrossBriefsForYear(db: Db, userId: number, year: number): Cro
 		}));
 }
 
-/** Next unused cross number for a year (highest non-deleted number + 1). */
-export function getNextCrossNumber(db: Db, userId: number, year: number): number {
-	const row = db.$client
-		.prepare<{ userId: number; year: number }, { maxNumber: number | null }>(
-			`SELECT max(c.cross_number) AS maxNumber
+/**
+ * Next unused cross number for each year that has crosses (highest non-deleted number + 1).
+ * Years with no crosses start at 1; see nextCrossNumber.
+ */
+export function getNextCrossNumbers(db: Db, userId: number): Record<number, number> {
+	const rows = db.$client
+		.prepare<{ userId: number }, { year: number; maxNumber: number }>(
+			`SELECT c.cross_number_year AS year, max(c.cross_number) AS maxNumber
 			   FROM crosses c JOIN plants sp ON sp.id = c.seed_plant_id
-			  WHERE sp.user_id = @userId AND c.cross_number_year = @year AND c.is_deleted = 0`
+			  WHERE sp.user_id = @userId AND c.is_deleted = 0 AND c.cross_number_year <> 0
+			  GROUP BY c.cross_number_year`
 		)
-		.get({ userId, year });
-	return (row?.maxNumber ?? 0) + 1;
+		.all({ userId });
+	return Object.fromEntries(rows.map((r) => [r.year, r.maxNumber + 1]));
 }
 
-/** True if no other non-deleted cross of this user has the same year and number. */
+/** Next unused cross number for one year (0 for "No year"). */
+export function getNextCrossNumber(db: Db, userId: number, year: number): number {
+	return nextCrossNumber(getNextCrossNumbers(db, userId), year);
+}
+
+export interface CrossForEdit {
+	id: number;
+	seedPlantId: number;
+	seedPlantName: string;
+	genusId: number;
+	pollenPlantId: number;
+	pollenPlantName: string;
+	pollenPlantIsDeleted: boolean;
+	crossNumberYear: number;
+	crossNumber: number;
+	crossDate: string;
+	threadColor: string | null;
+	crossNotes: string | null;
+	outcomeNotes: string | null;
+	isFailed: boolean;
+	createdAt: string;
+	modifiedAt: string;
+}
+
+/** A non-deleted cross of the user's, with its seed plant's name and genus. */
+export function getCrossForEdit(db: Db, userId: number, crossId: number): CrossForEdit | null {
+	const row = db.$client
+		.prepare<
+			{ userId: number; crossId: number },
+			Omit<CrossForEdit, 'isFailed' | 'pollenPlantIsDeleted'> & {
+				isFailed: number;
+				pollenPlantIsDeleted: number;
+			}
+		>(
+			`SELECT c.id, c.seed_plant_id AS seedPlantId, sp.plant_name AS seedPlantName,
+			        sp.genus_id AS genusId, c.pollen_plant_id AS pollenPlantId,
+			        pp.plant_name AS pollenPlantName, pp.is_deleted AS pollenPlantIsDeleted,
+			        c.cross_number_year AS crossNumberYear, c.cross_number AS crossNumber,
+			        c.cross_date AS crossDate, c.thread_color AS threadColor,
+			        c.cross_notes AS crossNotes, c.outcome_notes AS outcomeNotes,
+			        c.is_failed AS isFailed, c.created_at AS createdAt, c.modified_at AS modifiedAt
+			   FROM crosses c
+			   JOIN plants sp ON sp.id = c.seed_plant_id
+			   JOIN plants pp ON pp.id = c.pollen_plant_id
+			  WHERE c.id = @crossId AND sp.user_id = @userId AND c.is_deleted = 0`
+		)
+		.get({ userId, crossId });
+	return row
+		? { ...row, isFailed: row.isFailed === 1, pollenPlantIsDeleted: row.pollenPlantIsDeleted === 1 }
+		: null;
+}
+
+/**
+ * True if no other non-deleted cross of this user has the same year and number.
+ * "No year" crosses aren't numbered, so they never clash.
+ */
 export function isUniqueCrossNumber(
 	db: Db,
 	userId: number,
@@ -268,6 +347,7 @@ export function isUniqueCrossNumber(
 	crossNumber: number,
 	excludeCrossId = 0
 ): boolean {
+	if (year === NO_YEAR) return true;
 	const row = db.$client
 		.prepare<
 			{ userId: number; year: number; crossNumber: number; excludeCrossId: number },

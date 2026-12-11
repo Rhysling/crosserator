@@ -13,5 +13,9 @@ export const E2E_USERS = {
 	/** Lockout after repeated failures. */
 	lee: { email: 'lee@example.test', displayName: 'Lee Tester', password: 'lee-pass-1' },
 	/** Users admin page: the acting admin. */
-	ada: { email: 'ada@example.test', displayName: 'Ada Admin', password: 'ada-pass-1' }
+	ada: { email: 'ada@example.test', displayName: 'Ada Admin', password: 'ada-pass-1' },
+	/** Plants and crosses: creates, edits and deletes their own records. */
+	cleo: { email: 'cleo@example.test', displayName: 'Cleo Grower', password: 'cleo-pass-1' },
+	/** Tries to read and change Alice's records. */
+	mal: { email: 'mal@example.test', displayName: 'Mal Snoop', password: 'mal-pass-1' }
 } as const;
