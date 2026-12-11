@@ -1,2 +1,4 @@
-# Shell scripts run on Linux (the Fly image); keep LF endings on Windows checkouts.
-*.sh text eol=lf
+* text=auto eol=lf
+*.ico binary
+*.jpg binary
+*.png binary
