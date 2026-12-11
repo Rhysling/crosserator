@@ -32,3 +32,22 @@ cp .env.example .env       # then edit as needed
 - Import from `src/lib` with `#lib/...` (`$lib` is deprecated).
 - Environment variables are declared in `src/env.ts` with `defineEnvVars` and read from `$app/env/private` (`$env/*` modules are deprecated). They are validated when the app starts.
 - adapter-node still reads `ORIGIN`, `PORT` and `BODY_SIZE_LIMIT` (default 512K) from the environment.
+
+## Database
+
+SQLite at `DATA_DIR/crosserator.db`, accessed with Drizzle ORM over better-sqlite3. The schema is in `src/lib/server/db/schema.ts`; after changing it, run `npm run db:generate` to write a migration to `drizzle/`. Migrations are applied automatically when the database is opened.
+
+Read queries (ports of the old SQL Server views) are in `src/lib/server/queries/`. Every query takes the logged-in user's id and returns only that user's rows.
+
+## Importing data from SQL Server
+
+Run on Windows, against a SQL Server you can reach with Windows authentication. For production, first restore the Azure `.bacpac` into local SQL Server.
+
+```sh
+npm run db:export -- -Database CrosseratorDb      # 1. SQL Server -> data/export/*.json
+npm run db:import -- --photos ../Crosserator/PlantPics --force
+                                                  # 2. JSON -> data/crosserator.db + data/photos/
+npm run db:verify                                 # 3. compare new queries with the old views
+```
+
+The import keeps all ids (including soft-deleted rows) and leaves passwords empty; they are set with a script in Phase 2.

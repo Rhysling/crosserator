@@ -76,36 +76,46 @@ Versions are the current releases on npm as of 2026-12-10. The project is create
 
 **Done when:** `npm run dev`, `npm run check`, `npm test` and `npx playwright test` all run green on a placeholder page.
 
-### Phase 1: SQLite schema and data import
+### Phase 1: SQLite schema and data import ✅ done 2026-12-10
 
-**Schema** (Drizzle, `web/src/lib/server/db/schema.ts`). Existing integer ids are kept so the imported data keeps its links.
+**Schema** (Drizzle, `web/src/lib/server/db/schema.ts`, migration `web/drizzle/0000_initial.sql`). Existing integer ids are kept so the imported data keeps its links. Ids use `AUTOINCREMENT`, so a picture id (and its file name) is never reused.
 
 | Table | Source | Changes |
 |---|---|---|
-| `users` | `AspNetUsers` | Keep `id`, `email`, `display_name`. Add `password_hash` (null until set), `is_disabled`, `created_at`. All other Identity columns are dropped. |
-| `sessions` | new | `id` (SHA-256 of the cookie token), `user_id`, `expires_at`. |
-| `password_resets` | new | `token_hash`, `user_id`, `expires_at`, `used_at`. |
-| `plants` | `Plants` | Same columns. Dates stored as ISO-8601 text, bits as 0/1 integers. The `1900-01-01` default dates are kept as they are. |
-| `crosses` | `Crosses` | Same columns. Add an index on (`cross_number_year`, `cross_number`). |
-| `plant_pictures` | `PlantPictures` | Same columns. Add a `backed_up_at` column for photo backup tracking. |
+| `users` | `AspNetUsers` + `AspNetUserClaims` | Keep `id` and `email`. `display_name` comes from the `DisplayName` claim, where the old app stored it. Add `password_hash` (null until set), `is_disabled`, `created_at`. Email is unique, ignoring case. All other Identity columns are dropped. |
+| `plants` | `Plants` | Same columns, in snake_case; `CreateDate`/`ModifiedDate` become `created_at`/`modified_at`. Dates are ISO-8601 text and bits are 0/1 integers. Old timestamps are kept exactly as recorded, including the `1900-01-01` defaults; new ones are UTC. |
+| `crosses` | `Crosses` | Same columns. Indexes on seed plant, pollen plant, and (`cross_number_year`, `cross_number`). |
+| `plant_pictures` | `PlantPictures` | Same columns. Adds `backed_up_at` for photo backup tracking (Phase 5). |
+
+`sessions`, `password_resets` and login-attempt tracking are added with the auth code in Phase 2.
 
 **Not migrated:**
-- `AspNetRoles`, `AspNetUserRoles`, `AspNetUserClaims` and `AspNetUserLogins`: there are no roles anymore, since all users are admins.
+- `AspNetRoles`, `AspNetUserRoles` and `AspNetUserLogins`: there are no roles anymore, since all users are admins.
 - The three enum tables: they become constants in `web/src/lib/lookups.ts` (Genus 1–8, Form 0/1/2/3/99, Status 1–4).
+- `Keys` (two rows: a saved filter and a `LoadImages` flag): not referenced anywhere in the code.
+- `sysdiagrams`.
 
-**SQL Server views:** `CrossCount`, `PollenCount`, `CrossStats`, `CrossSummary`, `PlantDetail`, `SeedCrossBrief`, `SeedCrossSummary`, `SeedListSummary`, `SeedPlantStats` and `SeedPlantSummary` are rewritten as typed Drizzle queries in `web/src/lib/server/queries/`. Every query takes `userId` as a required parameter. Translations:
-- `ISNULL` → `COALESCE`
-- `dbo.fnPlantPicturesArray_ByPlant` → `group_concat(id ORDER BY id)` (needs SQLite 3.44 or later, which better-sqlite3 bundles)
+**SQL Server views:** the ones the app uses are rewritten in `web/src/lib/server/queries/` as SQL run through better-sqlite3 (`plants.ts`, `crosses.ts`, `stats.ts`). Every query takes `userId` and returns only that user's rows. Notes:
+- `dbo.fnPlantPicturesArray_ByPlant` → `group_concat(id, ',' ORDER BY id)`. better-sqlite3 13.2 bundles SQLite 3.54.
+- `CrossCount`, `PollenCount`, `SeedListSummary` and `SeedPlantSummary` became subqueries or helpers. `CrossListSummary` is unused and was dropped.
+- **Deliberate differences from the old app:**
+  - The main seed list now excludes deleted crosses. The old `CrossSummary` view didn't filter them, so they could appear in the list.
+  - Seed plant stats gain a Planted column, a status the old view left out.
+  - The name filter is a proper parameter; the old app pasted user text straight into the SQL.
+  - Every query checks ownership.
 
-**Import script** (`web/scripts/import-mssql.ts`):
-- Reads from a SQL Server connection string and writes a fresh SQLite file.
-- Inserts tables in foreign-key order inside one transaction.
-- Prints source and target row counts for each table, and fails if they differ.
-- Copies `PlantPics/Pics` and `PlantPics/Thumbs` into `DATA_DIR/photos/` with the same file names (`{id}.jpg`, `thm_{id}.jpg`).
-- Can be run again any time; each run rebuilds the target.
-- For production, the Azure `.bacpac` is first restored into local SQL Server (SqlPackage or SSMS "Import Data-tier Application"). The same script then runs against it.
+**Migration scripts** (`web/scripts/`, run with `npm run db:export`, `db:import` and `db:verify`):
+1. `export-mssql.ps1` (Windows PowerShell, Windows login) writes each table and snapshots of the old views to `data/export/*.json` using `FOR JSON`. The usual Node SQL Server driver can't use Windows login, so the export runs in PowerShell instead.
+2. `import-export.ts` builds a fresh `crosserator.db` in one transaction, checks row counts, and optionally copies `PlantPics/Pics` and `PlantPics/Thumbs` into `photos/pics` and `photos/thumbs`, reporting pictures without files.
+3. `verify-import.ts` compares the new queries with the old view snapshots, field by field.
 
-**Done when:** the script imports the local dev database. Vitest tests check row counts and spot-check `PlantDetail`, `SeedCrossSummary` and `CrossStats` results against hand-checked values from SQL Server.
+For production, the Azure `.bacpac` is first restored into local SQL Server, and the same three steps run against it.
+
+**Result on dev data:**
+- 2 users, 1,075 plants, 2,374 crosses (24 deleted) and 1,759 pictures imported, with matching counts.
+- `db:verify` compared 5,795 rows against `PlantDetail`, `CrossStats`, `SeedPlantStats`, `SeedCrossBrief` and `SeedCrossSummary`, and all values match. A deliberately altered copy was correctly flagged.
+- Local photos are only a sample (12 of 1,650 active pictures have files); the full set comes from Azure.
+- 22 Vitest unit tests cover the queries against in-memory fixtures, including cross-user isolation.
 
 ### Phase 2: Authentication and user admin
 
