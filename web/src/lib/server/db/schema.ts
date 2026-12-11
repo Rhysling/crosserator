@@ -94,6 +94,48 @@ export const plantPictures = sqliteTable(
 	(t) => [index('plant_pictures_plant_idx').on(t.plantId)]
 );
 
+// ---- Auth (Phase 2). Times are Unix epoch milliseconds. ----
+
+export const sessions = sqliteTable(
+	'sessions',
+	{
+		/** SHA-256 (hex) of the token in the session cookie; the token itself is never stored. */
+		id: text('id').primaryKey(),
+		userId: integer('user_id')
+			.notNull()
+			.references(() => users.id),
+		expiresAt: integer('expires_at').notNull()
+	},
+	(t) => [index('sessions_user_idx').on(t.userId)]
+);
+
+export const passwordResets = sqliteTable(
+	'password_resets',
+	{
+		/** SHA-256 (hex) of the token in the emailed link. */
+		tokenHash: text('token_hash').primaryKey(),
+		userId: integer('user_id')
+			.notNull()
+			.references(() => users.id),
+		expiresAt: integer('expires_at').notNull(),
+		usedAt: integer('used_at')
+	},
+	(t) => [index('password_resets_user_idx').on(t.userId)]
+);
+
+/** Recent login failures and reset requests, for lockout and rate limiting. */
+export const authAttempts = sqliteTable(
+	'auth_attempts',
+	{
+		id: integer('id').primaryKey({ autoIncrement: true }),
+		kind: text('kind', { enum: ['login', 'reset'] }).notNull(),
+		/** Lower-cased email address the attempt was for. */
+		email: text('email').notNull(),
+		attemptedAt: integer('attempted_at').notNull()
+	},
+	(t) => [index('auth_attempts_lookup_idx').on(t.kind, t.email, t.attemptedAt)]
+);
+
 export type User = typeof users.$inferSelect;
 export type Plant = typeof plants.$inferSelect;
 export type NewPlant = typeof plants.$inferInsert;

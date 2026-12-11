@@ -26,7 +26,8 @@
 		"db:generate": "drizzle-kit generate",
 		"db:export": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/export-mssql.ps1",
 		"db:import": "node scripts/import-export.ts",
-		"db:verify": "node scripts/verify-import.ts"
+		"db:verify": "node scripts/verify-import.ts",
+		"user:set-password": "node scripts/set-password.ts"
 	},
 	"devDependencies": {
 		"@eslint/js": "^10.0.1",
@@ -58,6 +59,7 @@
 		"vitest-browser-svelte": "^3.1.0"
 	},
 	"dependencies": {
+		"@node-rs/argon2": "^2.2.2",
 		"better-sqlite3": "^13.2.0",
 		"drizzle-orm": "^0.45.4"
 	},

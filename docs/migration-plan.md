@@ -117,7 +117,7 @@ For production, the Azure `.bacpac` is first restored into local SQL Server, and
 - Local photos are only a sample (12 of 1,650 active pictures have files); the full set comes from Azure.
 - 22 Vitest unit tests cover the queries against in-memory fixtures, including cross-user isolation.
 
-### Phase 2: Authentication and user admin
+### Phase 2: Authentication and user admin ✅ done 2026-12-10
 
 - **Sessions:**
   - The login cookie holds a random 32-byte token; the database stores only its SHA-256 hash.
@@ -138,6 +138,22 @@ For production, the Azure `.bacpac` is first restored into local SQL Server, and
 - **CSRF:** handled by SvelteKit's built-in origin check on form actions. `ORIGIN` must be set in production.
 
 **Done when:** there are Vitest tests for hashing, tokens and lockout, and Playwright tests for login, logout, reset (with Mailgun mocked), adding and disabling users, and the last-active-user guard.
+
+**As built:**
+- **Tables:** migration `0001_auth` adds `sessions`, `password_resets` and `auth_attempts`. Times are stored as epoch milliseconds.
+- **Code layout:**
+  - The auth logic lives in `src/lib/server/auth/` and `src/lib/server/users.ts`, with no SvelteKit imports, so scripts and unit tests can use it directly.
+  - The pages are `/login`, `/logout` (POST), `/forgot-password`, `/reset-password/[token]`, `/account` and `/admin/users`.
+- **Passwords:** at least 8 characters. Unknown emails still cost one hash check, so response time doesn't reveal which accounts exist. A wrong password, unknown email, missing password and disabled account all give the same message.
+- **Sessions:** extended to 30 days when less than 15 days remain. Changing your own password keeps the current session and ends the others; an admin setting someone's password, or a reset link, ends all of that user's sessions.
+- **Rate limits:** password reset emails are limited to 3 per address per hour. Responses also carry `X-Frame-Options: DENY`, `nosniff` and `Referrer-Policy: same-origin`, the last of which keeps reset tokens out of Referer headers.
+- **Users page:** users can't disable themselves (the button isn't shown, and the server refuses), and the last active user can't be disabled.
+- **Email:** without `MAILGUN_API_KEY`, emails are written to the server log. Tests set `MAIL_OUTBOX_DIR`, so emails are saved as JSON files that Playwright reads.
+- **Script:** `npm run user:set-password -- --email … [--create --name …]` reads the password from a hidden prompt or `CROSSERATOR_PASSWORD`. It also re-enables the user and clears any lockout.
+- **Tests:**
+  - 53 Vitest unit tests.
+  - 16 Playwright tests, run against a freshly seeded database (`scripts/seed-e2e.ts`) with one worker.
+  - CI retries a failed test once, and Playwright reports a test that passes only on retry as flaky. This was added after one unexplained failure in "set another user's password" that didn't recur in later full runs.
 
 ### Phase 3: Plants, crosses and lists
 

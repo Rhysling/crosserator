@@ -51,3 +51,16 @@ npm run db:verify                                 # 3. compare new queries with 
 ```
 
 The import keeps all ids (including soft-deleted rows) and leaves passwords empty; they are set with a script in Phase 2.
+
+## Logins
+
+Email + password (Argon2id). Sessions are 30-day cookies whose tokens are stored only as SHA-256 hashes; every page except `/login`, `/forgot-password`, `/reset-password/*` and `/healthz` requires a session (`src/hooks.server.ts`). All users are admins and can add, disable and set passwords for any user at `/admin/users`.
+
+Set a password (or create a user) from the command line:
+
+```sh
+npm run user:set-password -- --email someone@example.com             # prompts for the password
+npm run user:set-password -- --email new@example.com --create --name "New Person"
+```
+
+Without `MAILGUN_API_KEY`, password reset emails are printed to the server log instead of sent.
