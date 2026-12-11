@@ -8,6 +8,11 @@ export const variables = defineEnvVars({
 		description: 'Directory holding the SQLite database and photo folders. /data on Fly.',
 		schema: (value) => value || './data'
 	},
+	CANONICAL_HOST: {
+		description:
+			"The site's one hostname (crosserator.com after cutover). Requests for any other host are redirected to it. Unset: no redirects.",
+		schema: optional
+	},
 	MAILGUN_API_KEY: {
 		description: 'Mailgun sending API key. When unset, emails are logged instead of sent.',
 		schema: optional

@@ -18,8 +18,8 @@ export interface BackupTarget {
 	put(key: string, bytes: Buffer): Promise<void>;
 	/** The object's bytes, or null if there is none. */
 	get(key: string): Promise<Buffer | null>;
-	/** Every key in the target. */
-	list(): Promise<Set<string>>;
+	/** Every key in the target, with its size in bytes. */
+	list(): Promise<Map<string, number>>;
 }
 
 /** Photos are kept under this prefix; Litestream writes the database under 'db/'. */
@@ -59,8 +59,8 @@ export class S3Target implements BackupTarget {
 		}
 	}
 
-	async list(): Promise<Set<string>> {
-		const keys = new Set<string>();
+	async list(): Promise<Map<string, number>> {
+		const keys = new Map<string, number>();
 		let token: string | undefined;
 		do {
 			const page = await this.client.send(
@@ -71,7 +71,7 @@ export class S3Target implements BackupTarget {
 				})
 			);
 			for (const object of page.Contents ?? []) {
-				if (object.Key) keys.add(object.Key.slice(PHOTO_PREFIX.length));
+				if (object.Key) keys.set(object.Key.slice(PHOTO_PREFIX.length), object.Size ?? 0);
 			}
 			token = page.IsTruncated ? page.NextContinuationToken : undefined;
 		} while (token);
@@ -108,17 +108,17 @@ export class DirTarget implements BackupTarget {
 		}
 	}
 
-	async list(): Promise<Set<string>> {
+	async list(): Promise<Map<string, number>> {
 		const photos = path.join(this.dir, PHOTO_PREFIX);
-		if (!fs.existsSync(photos)) return new Set();
+		if (!fs.existsSync(photos)) return new Map();
 		const entries = await fsp.readdir(photos, { recursive: true, withFileTypes: true });
-		return new Set(
-			entries
-				.filter((e) => e.isFile())
-				.map((e) =>
-					path.relative(photos, path.join(e.parentPath, e.name)).split(path.sep).join('/')
-				)
-		);
+		const keys = new Map<string, number>();
+		for (const e of entries) {
+			if (!e.isFile()) continue;
+			const file = path.join(e.parentPath, e.name);
+			keys.set(path.relative(photos, file).split(path.sep).join('/'), fs.statSync(file).size);
+		}
+		return keys;
 	}
 }
 

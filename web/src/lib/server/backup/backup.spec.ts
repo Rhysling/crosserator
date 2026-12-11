@@ -82,9 +82,10 @@ describe('backupPhotos', () => {
 			missingOriginal: 0,
 			failed: 0
 		});
-		expect(await target.list()).toEqual(
-			new Set([photoKey('original', id), photoKey('thumb', id), photoKey('display', id)])
+		expect([...(await target.list()).keys()].sort()).toEqual(
+			[photoKey('display', id), photoKey('original', id), photoKey('thumb', id)].sort()
 		);
+		expect((await target.list()).get(photoKey('original', id))).toBe(jpeg.length);
 		expect((await target.get(photoKey('original', id)))!.equals(jpeg)).toBe(true);
 		expect(backedUpAt(id)).not.toBeNull();
 		expect(auditPhotos(db, root, 0, 'notBackedUp').rows).toEqual([]);
@@ -146,6 +147,14 @@ describe('syncPhotos and restorePhotoFiles', () => {
 		expect(fs.existsSync(photoPath(root, 'thumb', 999))).toBe(true);
 		expect(await restorePhotoFiles(root, target)).toBe(0);
 	});
+
+	it('replaces a backed-up file whose size differs from the one on disk', async () => {
+		writePhotoFile(root, 'original', 5, jpeg);
+		await target.put(photoKey('original', 5), Buffer.from('a different, older file'));
+		expect((await syncPhotos(db, root, target)).uploaded).toBe(1);
+		expect((await target.get(photoKey('original', 5)))!.equals(jpeg)).toBe(true);
+		expect((await syncPhotos(db, root, target)).uploaded).toBe(0);
+	});
 });
 
 describe('S3Target', () => {
@@ -175,7 +184,9 @@ describe('S3Target', () => {
 					const start = Number(command.input.ContinuationToken ?? 0);
 					const next = start + 2;
 					return Promise.resolve({
-						Contents: keys.slice(start, next).map((Key) => ({ Key })),
+						Contents: keys
+							.slice(start, next)
+							.map((Key) => ({ Key, Size: objects.get(Key)!.length })),
 						IsTruncated: next < keys.length,
 						NextContinuationToken: String(next)
 					});
@@ -194,7 +205,13 @@ describe('S3Target', () => {
 			await s3.put(key, Buffer.from(key));
 		}
 		expect(sent[0]).toBe('put crosserator/photos/pics/1.jpg');
-		expect(await s3.list()).toEqual(new Set(['pics/1.jpg', 'thumbs/thm_1.jpg', 'pics/2.jpg']));
+		expect(await s3.list()).toEqual(
+			new Map([
+				['pics/1.jpg', 10],
+				['pics/2.jpg', 10],
+				['thumbs/thm_1.jpg', 16]
+			])
+		);
 		expect((await s3.get('pics/2.jpg'))!.toString()).toBe('pics/2.jpg');
 		expect(await s3.get('pics/3.jpg')).toBeNull();
 		expect(s3.name).toBe('s3://crosserator/photos/');

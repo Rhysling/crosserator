@@ -77,7 +77,7 @@ export async function backupPhotos(
 }
 
 export interface SyncReport {
-	/** Local files copied to the target. */
+	/** Local files copied to the target: missing there, or there with a different size. */
 	uploaded: number;
 	/** Photos newly marked as backed up. */
 	marked: number;
@@ -87,7 +87,8 @@ export interface SyncReport {
 
 /**
  * Full reconcile, for the first push of imported photos and for repairs: copies every photo
- * file on disk that the target lacks, then marks each photo whose files are all in the target.
+ * file on disk that the target lacks or holds at a different size (e.g. a test-site photo with
+ * the same id as an imported one), then marks each photo whose files are all in the target.
  */
 export async function syncPhotos(
 	db: Db,
@@ -102,14 +103,18 @@ export async function syncPhotos(
 	for (const kind of PHOTO_KINDS) {
 		for (const id of listPhotoFileIds(root, kind)) {
 			const key = photoKey(kind, id);
+			const file = photoPath(root, kind, id);
+			const size = fs.statSync(file).size;
 			local.add(key);
-			if (remote.has(key)) continue;
-			if (!dryRun) await target.put(key, fs.readFileSync(photoPath(root, kind, id)));
-			remote.add(key);
+			if (remote.get(key) === size) continue;
+			if (!dryRun) await target.put(key, fs.readFileSync(file));
+			remote.set(key, size);
 			report.uploaded++;
 		}
 	}
-	report.remoteOnly = [...remote].filter((key) => parsePhotoKey(key) && !local.has(key)).sort();
+	report.remoteOnly = [...remote.keys()]
+		.filter((key) => parsePhotoKey(key) && !local.has(key))
+		.sort();
 
 	const unmarked = db
 		.select({ id: plantPictures.id })
@@ -140,7 +145,7 @@ export async function restorePhotoFiles(
 	{ dryRun = false } = {}
 ): Promise<number> {
 	let restored = 0;
-	for (const key of await target.list()) {
+	for (const key of (await target.list()).keys()) {
 		const photo = parsePhotoKey(key);
 		if (!photo || fs.existsSync(photoPath(root, photo.kind, photo.id))) continue;
 		if (!dryRun) {

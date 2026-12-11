@@ -32,3 +32,7 @@ playwright-report
 *.db-shm
 *.db-wal
 /data-e2e
+
+# Cutover working files (docs/cutover.md)
+/data-prod
+/import.db

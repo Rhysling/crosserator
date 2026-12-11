@@ -4,6 +4,8 @@ import { backupPendingInBackground } from '#lib/server/backup/index.ts';
 import { deleteSessionCookie, SESSION_COOKIE, setSessionCookie } from '#lib/server/auth/cookies.ts';
 import { validateSessionToken } from '#lib/server/auth/sessions.ts';
 import { getDb } from '#lib/server/db/index.ts';
+import { canonicalRedirect } from '#lib/server/canonical-host.ts';
+import { CANONICAL_HOST } from '$app/env/private';
 
 /** On start, retry photo backups that failed before the app last stopped. */
 export const init: ServerInit = () => {
@@ -21,6 +23,15 @@ function isPublicPath(pathname: string): boolean {
 }
 
 export const handle: Handle = async ({ event, resolve }) => {
+	const canonical = canonicalRedirect(
+		CANONICAL_HOST,
+		event.request.headers.get('host'),
+		event.url.pathname,
+		event.url.search
+	);
+	// 308 keeps the method, so a form posted to the old address still arrives.
+	if (canonical) redirect(308, canonical);
+
 	event.locals.user = null;
 	event.locals.sessionToken = null;
 

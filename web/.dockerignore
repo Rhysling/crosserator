@@ -8,3 +8,5 @@ playwright-report
 .env
 .env.*
 !.env.example
+data-prod
+import.db
