@@ -25,7 +25,7 @@ These can happen any time and change nothing for users of the old site.
    fly certs check www.crosserator.com
    ```
 2. **Mailgun key (you)** *(done 2026-12-11)*. Run `fly secrets set MAILGUN_API_KEY=<key>`. The key is for the Mailgun account that owns `polson.com`. Emails are sent from `Crosserator <noreply@polson.com>`, set in `fly.toml`.
-3. **Try the test site (you).**
+3. **Try the test site (you).** *(Password set and reset email received 2026-12-11.)*
    1. Set your password:
       ```
       fly ssh console -C "node scripts/set-password.ts --db /data/crosserator.db --email <you>"
