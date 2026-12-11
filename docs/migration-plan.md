@@ -53,11 +53,17 @@ Versions are the current releases on npm as of 2026-12-10. The project is create
 | Data import | `mssql` | current | Used only by the one-time import script. |
 | Tests | `vitest`, `@playwright/test` | 5.1, 1.66 | |
 
-Before scaffolding, the SvelteKit 3 and adapter-node 6 release notes will be read and the rest of this plan checked against them, for example the setting name for the request body size limit.
+**SvelteKit 3 differences that affect this plan** (checked against the installed packages in Phase 0):
+
+- Configuration is in `vite.config.ts`, passed to the `sveltekit()` plugin. There is no `svelte.config.js`.
+- `src/lib` is imported as `#lib/...` through package.json subpath imports. `$lib` is deprecated.
+- Environment variables are declared in `src/env.ts` with `defineEnvVars` and read from `$app/env/private`. They are validated when the app starts. `$env/dynamic/private` and the other `$env/*` modules are deprecated. Each phase adds its variables to `src/env.ts`.
+- adapter-node 6 still reads `ORIGIN`, `PORT` and `BODY_SIZE_LIMIT` (default `512K`) from the environment, so the upload limit plan is unchanged.
+- Form actions, `hooks.server.ts`, `cookies` and the CSRF origin check work as in Kit 2. The `csrf.checkOrigin` option was removed; the check is always on unless overridden with `trustedOrigins`.
 
 ## Phases
 
-### Phase 0: Scaffold
+### Phase 0: Scaffold ✅ done 2026-12-10
 
 1. Create the `web/` SvelteKit project (TypeScript, ESLint, Prettier, Vitest, Playwright, Tailwind).
 2. Config comes from environment variables, with a `.env.example` committed:
