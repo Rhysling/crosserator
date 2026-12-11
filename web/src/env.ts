@@ -19,11 +19,11 @@ export const variables = defineEnvVars({
 	},
 	MAILGUN_DOMAIN: {
 		description: 'Mailgun sending domain (US region).',
-		schema: (value) => value || 'mg.crosserator.com'
+		schema: (value) => value || 'polson.com'
 	},
 	MAILGUN_FROM: {
 		description: 'From address for app emails.',
-		schema: (value) => value || 'Crosserator <noreply@mg.crosserator.com>'
+		schema: (value) => value || 'Crosserator <noreply@polson.com>'
 	},
 	BUCKET_NAME: {
 		description:

@@ -11,7 +11,7 @@ export interface Email {
 export interface MailConfig {
 	/** Mailgun API key. Without it (and without outboxDir), emails are only logged. */
 	apiKey?: string;
-	/** Sending domain, e.g. mg.crosserator.com. */
+	/** Sending domain, e.g. polson.com. */
 	domain: string;
 	from: string;
 	/** Tests: write each email as a JSON file here instead of sending it. */

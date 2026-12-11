@@ -19,7 +19,7 @@ Moving Crosserator from ASP.NET Core (.NET 10) + SQL Server on Azure to **Svelte
 | Lookup lists | Genus, plant form and plant status become hard-coded constants with the current numeric ids. |
 | Scope | Keep Admin PicAudit. Drop `Crosserator.Runner` and `Crosserator.Tests`. Restyling is allowed; phone use is occasional. |
 | Hosting | Fly.io, San Jose (`sjc`), one machine that stops when idle. Test site at `crosserator.fly.dev` before cutover. |
-| Domain | `crosserator.com`, DNS at Cloudflare. The Mailgun records on `mg.crosserator.com` are left as they are. |
+| Domain | `crosserator.com`, DNS at Cloudflare. Emails are sent from `polson.com` (decided 2026-12-11); the old `mg.crosserator.com` Mailgun records are only used by the Azure app. |
 | Tooling | npm, Vitest, Playwright. |
 | Old code | Deleted at go-live. It stays reachable through a `dotnet-final` git tag. |
 
@@ -128,7 +128,7 @@ For production, the Azure `.bacpac` is first restored into local SQL Server, and
 - **Login:** email + password checked with Argon2id. Disabled users are rejected. After 5 failures in 15 minutes, that email is locked out for 15 minutes (recorded in SQLite).
 - **Forgot password:**
   - Always shows the same confirmation message, so it doesn't reveal which emails exist.
-  - Emails a single-use link that expires after 1 hour, sent through the Mailgun US API from `noreply@mg.crosserator.com`.
+  - Emails a single-use link that expires after 1 hour, sent through the Mailgun US API from `noreply@polson.com`.
 - **Account page** (`/account`): change your own display name, email and password. It also shows the seed-plant and cross stats the current Manage page shows.
 - **Users admin** (`/admin/users`):
   - Lists users and lets you add a user (email, display name, initial password).

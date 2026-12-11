@@ -24,7 +24,7 @@ These can happen any time and change nothing for users of the old site.
    fly certs check crosserator.com
    fly certs check www.crosserator.com
    ```
-2. **Mailgun key (you).** Run `fly secrets set MAILGUN_API_KEY=<key>`. The sending domain (`mg.crosserator.com`) and From address already have the right defaults.
+2. **Mailgun key (you)** *(done 2026-12-11)*. Run `fly secrets set MAILGUN_API_KEY=<key>`. The key is for the Mailgun account that owns `polson.com`. Emails are sent from `Crosserator <noreply@polson.com>`, set in `fly.toml`.
 3. **Try the test site (you).**
    1. Set your password:
       ```
@@ -91,7 +91,7 @@ These can happen any time and change nothing for users of the old site.
    | A | `www` | `66.241.124.246` |
    | AAAA | `www` | `2a09:8280:1::24d:519:0` |
 
-   Leave the `mg` records and any MX and TXT records alone; Mailgun needs them.
+   Leave the MX and TXT records alone. The new app sends email from `polson.com`, so the `mg` records are only for the old app. They can go once Azure is shut down.
 2. **Make crosserator.com the address (Claude).** In `fly.toml`, under `[env]`:
    ```toml
    ORIGIN = "https://crosserator.com"
