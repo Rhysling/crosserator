@@ -237,6 +237,18 @@ Logic carried over from the existing controllers and repositories:
 - Secrets: `ORIGIN`, `MAILGUN_API_KEY`, `MAILGUN_DOMAIN`, `MAILGUN_FROM`, plus the Tigris secrets.
 - Work in progress is deployed to `https://crosserator.fly.dev`, loaded with imported dev data, for you to try. It is redeployed at the end of each phase from Phase 2 onward.
 
+**As built (2026-12-11):**
+- **App and machine:** app `crosserator` on the personal org. One machine, `shared-cpu-1x` with 512 MB, in `sjc`. Volume `data` (1 GB). Shared IPv4 and a dedicated IPv6.
+- **Bucket:** Tigris bucket `crosserator-backup`. Its five secrets were set by `fly storage create`.
+- **Dev data:** imported with `IMPORT.db` and `DB_REPLICA_PATH=db-20261211`: 2 users, 1,075 plants, 2,374 crosses and 1,759 photo records. Photos were pushed with `sync-photos.ts`.
+- **Restore tests:** both passed.
+  - Latest backup into `db-20261211-r1`.
+  - Point in time into `db-20261211-r2` and `-r3`; a change written 2 s after the chosen time was correctly left out.
+  - The live database now replicates to `db-20261211-r3`. Older paths stay in the bucket; they are small.
+- **Shutdown:** on SIGTERM, Litestream shuts down cleanly with exit code 0.
+- **Images on the machine:** the HEIC sample converted in 0.6 s using 146 MB.
+- **Still to do by the user:** set `MAILGUN_API_KEY` as a secret, and set passwords for the imported users with `set-password.ts`.
+
 ### Phase 7: Cutover
 
 1. **Dry run:** a fresh Azure export is imported onto the test site and checked end to end. The restore runbook is tested.

@@ -2,7 +2,16 @@
 
 How Crosserator's data is backed up, and how to get it back. The app runs on one Fly.io machine. The database and photos live on its volume, mounted at `/data`.
 
-> **Status:** written in Phase 5. Every procedure below is tried on the test site (`crosserator.fly.dev`) in Phase 6, before cutover. Steps marked *(check in Phase 6)* haven't been run yet.
+> **Status:** tried on the test site (`crosserator.fly.dev`) on 2026-12-11. These worked:
+> - the import
+> - restoring the latest backup
+> - a point-in-time restore
+> - the restore dry run
+> - the photo sync
+>
+> Steps marked *(not yet tried)* haven't been run.
+
+**From Git Bash on Windows,** run `export MSYS_NO_PATHCONV=1` first. Otherwise Git Bash rewrites remote paths such as `/data/IMPORT.db` into Windows paths (`C:/Program Files/Git/data/...`). PowerShell and cmd don't have this problem.
 
 ## What is backed up
 
@@ -19,7 +28,7 @@ The bucket's name and keys are Fly secrets set by `fly storage create`: `BUCKET_
 ## Checking that backups are working
 
 - **Photos:** open **Photo audit** in the app. *Not backed up* should be 0. The *Not backed up* view lists any photo that hasn't been copied yet. If the count stays above 0, look in `fly logs` for `Photo backup` errors.
-- **Database:** `fly logs` shows Litestream's replication messages. To confirm a backup can actually be restored, run a dry run on the machine *(check in Phase 6)*:
+- **Database:** `fly logs` shows Litestream's replication messages. To confirm a backup can actually be restored, run a dry run on the machine. It lists the backup files a restore would fetch:
   ```
   fly ssh console -C "litestream restore -dry-run -o /tmp/check.db /data/crosserator.db"
   ```
@@ -31,7 +40,7 @@ Use this when records were lost or damaged, for example after a bad edit or a bu
 
 The restored database starts a new backup history in a new folder of the bucket, set by the `DB_REPLICA_PATH` secret, e.g. `db-20270301`. This keeps it from being written over the old history. The old history stays in the bucket, so you can still restore from it later.
 
-1. Choose the time, in UTC, e.g. `2027-03-01T18:30:00Z`. Leave it out to get the latest backup. A timestamp restores to just before that moment.
+1. Choose the time, in UTC, e.g. `2027-03-01T18:30:00Z`. Leave it out to get the latest backup. The restore includes changes up to that moment. Judge times by the server's clock, `fly ssh console -C date`, not your computer's: the two can differ by a second or more.
 2. Leave the restore instruction on the volume:
    ```
    fly ssh console -C "sh -c 'echo 2027-03-01T18:30:00Z > /data/RESTORE'"
@@ -53,7 +62,7 @@ If you skip step 3, the machine won't start and `fly logs` asks for a new `DB_RE
 
 **If the restore fails,** the machine keeps restarting, because `/data/RESTORE` is still there. Nothing has been lost: the previous database is in `/data/pre-restore-<time>/`. To go back to it:
 1. Run `fly machine stop <machine-id>`.
-2. Start a temporary machine with the volume attached and a shell *(check in Phase 6)*.
+2. Start a temporary machine with the volume attached and a shell *(not yet tried)*.
 3. Move the files back and delete `/data/RESTORE`.
 4. Start the app machine again.
 
@@ -93,7 +102,7 @@ Use this to load the dev data onto the test site, or the production data at cuto
 
 Use this if the volume is gone or unusable, or the app is moving to a new machine or region.
 
-1. Create a new 1 GB volume named `data` in `sjc` and deploy *(check in Phase 6)*:
+1. Create a new 1 GB volume named `data` in `sjc` and deploy *(not yet tried; restoring at start from the current path is the same step the restore test used)*:
    ```
    fly volumes create data --region sjc --size 1
    fly deploy --ha=false
@@ -108,7 +117,7 @@ Use this if the volume is gone or unusable, or the app is moving to a new machin
 
 ## Restore from a volume snapshot
 
-Use this as a fallback when the bucket itself is damaged, or to get back the exact state of a recent day *(check in Phase 6)*.
+Use this as a fallback when the bucket itself is damaged, or to get back the exact state of a recent day *(not yet tried)*.
 
 1. `fly volumes list`, then `fly volumes snapshots list <volume-id>`. Pick a snapshot.
 2. Create a volume from it: `fly volumes create data --snapshot-id <snapshot-id> --region sjc --size 1`.
