@@ -127,4 +127,5 @@ These can happen any time and change nothing for users of the old site.
    - Tag the last .NET commit `dotnet-final`.
    - Delete the .NET projects.
    - Rewrite `CLAUDE.md` for the new stack.
+   - Upgrade the GitHub Actions in `.github/workflows/web.yml` that target Node.js 20, which GitHub has deprecated: `actions/checkout@v4`, `actions/setup-node@v4` and `actions/upload-artifact@v4`, each to its current major version. Check that CI still passes.
    - Open the pull request into `master`. **You** merge it.
