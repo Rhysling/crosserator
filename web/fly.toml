@@ -9,7 +9,9 @@ kill_timeout = "30s"
 
 [env]
   DATA_DIR = "/data"
-  ORIGIN = "https://crosserator.fly.dev"
+  ORIGIN = "https://crosserator.com"
+  # Other hosts (www, crosserator.fly.dev) redirect here, keeping the path.
+  CANONICAL_HOST = "crosserator.com"
   # adapter-node's default is 512 KB; this covers a photo upload request.
   BODY_SIZE_LIMIT = "25M"
   PORT = "3000"
