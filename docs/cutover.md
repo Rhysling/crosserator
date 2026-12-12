@@ -39,6 +39,16 @@ These can happen any time and change nothing for users of the old site.
 
    The restore runbook was already tested on the test site on 2026-12-11: the latest backup and a point-in-time restore.
 
+   *(2026-12-12: the old site was made read-only before this export, so the dry run became the real import. Sections B and C.1–C.5 are done; the database is replicating to `DB_REPLICA_PATH=dryrun-20261212`. The 2 active pictures with no original on Azure, 980 and 983, show as missing files in Photo audit and are the only ones not backed up; `7015.jpg` shows as an orphan. The machine runs always on for now (`auto_stop_machines = "off"` in `fly.toml`).)*
+
+   The bucket still holds 144 test-site photo files (70 pics, 74 thumbs) with no production counterpart. **Do not run `sync-photos.ts --restore`** until they are deleted (step F.2): it would download them into the production photo folder.
+
+   Lessons from the run, for any later import:
+   - **Keep the machine awake** during uploads: SSH and SFTP do not count as traffic, so it stops when idle and the upload breaks. Load the site every 30 seconds while uploading.
+   - **Set `DB_REPLICA_PATH` straight after uploading `IMPORT.db`.** If the machine restarts while `IMPORT.db` waits with the old path, the app refuses to start until the path is set.
+   - **Uploads run at about 0.36 MB/s** (home upload speed): about 75 minutes for the 1.6 GB of photos. Upload them as a handful of tar files, unpacked on the server, so a dropped connection costs one file. Run `fly` from `web/` or pass `-a crosserator`.
+   - The volume was extended to 5 GB for the photos.
+
 ## B. Cutover day: freeze and export
 
 1. **Freeze (you).** Both users stop editing on the old site.
@@ -112,7 +122,7 @@ These can happen any time and change nothing for users of the old site.
 ## F. Afterwards
 
 1. **Azure (you):** keep it running, unused, for about 2 weeks as a fallback, then shut it down.
-2. **Clean up the volume (Claude), once you're happy:** delete `/data/photos-test-*` and `/data/pre-import-*`.
+2. **Clean up the volume (Claude), once you're happy:** delete `/data/photos-test-*` and `/data/pre-import-*`, and the 144 test-site files in the bucket's `photos/` that `sync-photos.ts --dry-run` reports as only in the backup. Decide whether to switch auto-stop back on.
 3. **Clean up the repo (Claude, when you say so):**
    - Tag the last .NET commit `dotnet-final`.
    - Delete the .NET projects.
