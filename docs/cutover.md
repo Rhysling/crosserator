@@ -115,6 +115,7 @@ These can happen any time and change nothing for users of the old site.
 - Log in as each user.
 - Compare counts with the old site, on the Account page's stats and the plant list.
 - Open some plants with photos, and upload one photo.
+- **You:** check that the seed and pollen relationships show correctly in the UI. On some crosses and plants, compare the seed and pollen parents with the old site.
 - Run a password reset.
 - Check that www and fly.dev redirect.
 - Check that Photo audit shows *Not backed up 0*.
