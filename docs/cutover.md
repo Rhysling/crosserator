@@ -123,7 +123,7 @@ These can happen any time and change nothing for users of the old site.
 ## F. Afterwards
 
 1. **Azure (you):** keep it running, unused, for about 2 weeks as a fallback, then shut it down.
-2. **Clean up the volume (Claude), once you're happy:** delete `/data/photos-test-*` and `/data/pre-import-*`, and the 144 test-site files in the bucket's `photos/` that `sync-photos.ts --dry-run` reports as only in the backup. Decide whether to switch auto-stop back on.
+2. **Clean up the volume (Claude), once you're happy:** delete `/data/photos-test-*` and `/data/pre-import-*`, and the 144 test-site files in the bucket's `photos/` that `sync-photos.ts --dry-run` reports as only in the backup.
 3. **Clean up the repo (Claude, when you say so):**
    - Tag the last .NET commit `dotnet-final`.
    - Delete the .NET projects.
